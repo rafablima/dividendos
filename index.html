@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dividendos Gate, Bitget e MEXC até 05/12</title>
+<title>Dividendos Gate, Bitget e MEXC até 01/12</title>
 <style>
   :root { --bg:#fafaf8; --fg:#1f1f1d; --muted:#6b6b66; --line:#e3e3dd; --card:#fff; --accent:#2b5fd9; --ok:#2e7d4f; --warn:#b26a00; }
   @media (prefers-color-scheme: dark) {
@@ -52,7 +52,7 @@
 <body>
 <div class="wrap">
   <h1>Dividendos – Gate, Bitget e MEXC</h1>
-  <p class="sub">Eventos de 28/11 a 05/12/2026 · horários em Brasília (UTC-3) · levantamento de 28/11/2026</p>
+  <p class="sub">Eventos de 28/11 a 01/12/2026 (hoje + 3 dias) · horários em Brasília (UTC-3) · dados do levantamento de 28/11/2026; nesta execução as corretoras não puderam ser reabertas</p>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t1" aria-selected="true" data-p="p1">Calendário</button>
@@ -69,6 +69,7 @@
       </table>
     </div>
     <ul class="notes">
+      <li><strong>Atenção (execução automática de 28/11, 13:47 UTC):</strong> o ambiente bloqueou o acesso a Gate, MEXC, Bitget, BingX, XT e Aster (falha de DNS), então nenhuma fonte foi relida. A janela foi apenas reduzida para hoje a 01/12 usando os dados já lidos nos anúncios oficiais em 28/11. Anúncios novos ou mudanças de horário/valor desde então não foram verificados.</li>
       <li>Somente contratos perpétuos USDT de ações. Saíram da tabela os eventos liquidados antes de 28/11: Gate (NEE e STRC, 27/11 às 05:00), MEXC (NEE, 26/11 às 22:00), Bitget (CSX e NOC, 27/11 às 19:00, pregão reduzido pós-Ação de Graças) e os avisos da BingX de 26/11 (NEE, SKHYNIX e HYUNDAI). Nada liquida hoje (sábado): o primeiro evento é no domingo, 29/11 às 22:00 (MEXC: CDE, CCJ, NOC, EL, ALL e SKHY; Bitget: SKHY).</li>
       <li>Bitget: anúncio novo de 28/11 para MCD, KO, LMT, IBKR, HLT, WEN e NKE (US$ por ação no anúncio; liquidação em 01/12 às 09:00 de UTC+8 = 30/11 às 22:00 de Brasília). SKHY: anúncio de 27/11 (US$ 1,49; 30/11 às 09:00 de UTC+8 = 29/11 às 22:00). Os anúncios da Bitget não trazem rendimento %: uso o da MEXC quando existe o mesmo ativo ("ref. MEXC"). Sem anúncio da Bitget até hoje para as demais moedas da MEXC e da Gate (CCJ, CDE, EL, ALL, NVDA, GS, LRCX, ITUB, SLB e as de 03 e 04/12) e para STRC. Ações coreanas não têm dividendo por regra.</li>
       <li>BingX: nenhum aviso de ajuste novo desde 26/11 (o mais recente na central, aba Product Updates, é o de SKHYNIX, HYUNDAI e NEE, já passado), então sem linha. Lembrete: os avisos de ajuste dizem que os contratos de ações da BingX não participam do dividendo, e nos testes reais a BingX não pagou. Se sair aviso novo, a moeda entra como "A definir (aviso diz que não participa)".</li>
@@ -173,6 +174,8 @@ var LINKS = [];
   function k(s){ return s.slice(3,5)+s.slice(0,2); }
   LINKS.sort(function(a,b){ var x=k(a[1]), y=k(b[1]); return x<y?-1:x>y?1:a[0]<b[0]?-1:a[0]>b[0]?1:0; });
 })();
+ROWS = ROWS.filter(function(r){ var p=r[0].split('/'); return (p[2]+p[1]+p[0]) <= '20261201'; });
+LINKS = LINKS.filter(function(g){ return g[1].slice(3,5)+g[1].slice(0,2) <= '1201' || g[0]==='STRC'; });
 var KEY = "div-checks-v3";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)||"{}"); } catch(e){ return {}; } }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
