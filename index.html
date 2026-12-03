@@ -16,7 +16,7 @@
   }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
-  .wrap { max-width:960px; margin:0 auto; padding:28px 16px 56px; }
+  .wrap { width:100%; max-width:1600px; margin:0 auto; padding:28px clamp(12px,3.5vw,48px) 56px; }
   header { margin-bottom:18px; }
   h1 { font-size:26px; letter-spacing:.14em; margin:0; font-weight:700; }
   .sub { color:var(--muted); font-size:13px; margin:4px 0 0; }
@@ -46,7 +46,13 @@
   /* calendário */
   .bar { display:flex; justify-content:space-between; align-items:center; margin:0 0 6px; font-size:13px; color:var(--muted); }
   .btn { font:inherit; font-size:13px; background:none; border:1px solid var(--line); color:var(--fg); border-radius:8px; padding:4px 12px; cursor:pointer; }
-  .day { margin-top:14px; }
+  .day { margin-top:16px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px 8px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; padding:3px 10px 3px 7px; border:1px solid var(--line); border-radius:999px; background:var(--bg); font-size:13px; cursor:pointer; white-space:nowrap; }
+  .chip.done { opacity:.55; text-decoration:line-through; }
+  .chip input { width:15px; height:15px; margin:0; }
+  .chip .tag { border:0; background:none; padding:0; }
+  .live { font-size:11px; background:var(--accent); color:#fff; border-radius:999px; padding:1px 8px; font-weight:600; }
   .day h3 { margin:0 0 6px; font-size:15px; display:flex; align-items:baseline; gap:8px; }
   .day h3 small { color:var(--muted); font-weight:400; font-size:12.5px; }
   .scroll { overflow-x:auto; }
@@ -93,6 +99,17 @@
   .neg { color:var(--no); font-weight:600; } .posv { color:var(--pay); font-weight:600; }
   tr.total td { font-weight:700; background:var(--bg); }
   .links td[rowspan] { border-right:1px solid var(--line); background:var(--card); }
+  .day table { table-layout:fixed; }
+  .day th:nth-child(1) { width:17%; } .day th:nth-child(2) { width:19%; } .day th:nth-child(3) { width:12%; }
+  @media (max-width:720px) {
+    .day thead { display:none; }
+    .day table, .day tbody { display:block; }
+    .day tr { display:grid; grid-template-columns:1fr auto auto; gap:2px 14px; align-items:baseline; padding:10px 12px; border-bottom:1px solid var(--line); }
+    .day tr:last-child { border-bottom:0; }
+    .day td { display:block; border:0; padding:0; }
+    .day td:nth-child(4) { grid-column:1 / -1; padding-top:8px; }
+    .day td:nth-child(2), .day td:nth-child(3) { text-align:right; font-size:13.5px; }
+  }
 </style>
 </head>
 <body>
@@ -112,9 +129,6 @@
   <section class="panel" id="p1">
     <div class="alert" id="alerta"><strong>Fonte não lida por completo:</strong>
       <ul><li>Aster: a página de anúncios está parada em setembro de 2025. Confira a <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">documentação</a> à mão.</li></ul></div>
-
-    <h2>Semana</h2>
-    <div class="week" id="week"></div>
 
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><button class="btn" id="reset" type="button">Limpar marcações</button></div>
@@ -339,39 +353,42 @@ function dayLabel(d){
   return {name: WD[dt.getDay()]+", "+d, today: today};
 }
 function render(){
-  var items = ROWS.map(function(r,i){ var t = parseTime(r[1]); return {r:r, i:i, d:t.d, h:t.h}; });
-  function key(d){ return d ? d.slice(3,5)+d.slice(0,2) : "9999"; }
   var ord = {Bitget:0, MEXC:1, Gate:2, BingX:3, XT:4, Aster:5};
-  items.sort(function(a,b){
-    var x=key(a.d), y=key(b.d); if (x!==y) return x<y?-1:1;
-    if (a.h!==b.h) return a.h<b.h?-1:1;
-    var o1=ord[a.r[3]]===undefined?9:ord[a.r[3]], o2=ord[b.r[3]]===undefined?9:ord[b.r[3]]; if (o1!==o2) return o1-o2;
-    return a.r[2]<b.r[2]?-1:a.r[2]>b.r[2]?1:0;
+  function ymd(d){ return d.slice(6)+d.slice(3,5)+d.slice(0,2); }
+  var byEx = {}, n = 0;
+  ROWS.forEach(function(r,i){
+    var t = parseTime(r[1]), ex = r[0];
+    var g = byEx[ex] || (byEx[ex] = {}); var c = g[r[2]] || (g[r[2]] = []);
+    c.push({r:r, i:i, d:t.d, h:t.h});
   });
-  var days = [], idx = {};
-  items.forEach(function(it){ if (!(it.d in idx)) { idx[it.d] = days.length; days.push({d:it.d, rows:[]}); } days[idx[it.d]].rows.push(it); });
-  var n = 0, html = "", wk = "";
-  days.forEach(function(g){
-    var lab = g.d ? dayLabel(g.d) : {name:"Sem horário confirmado", today:false};
-    var cnt = {}; g.rows.forEach(function(it){ cnt[it.r[3]] = (cnt[it.r[3]]||0)+1; });
-    var chips = Object.keys(cnt).map(function(b){ return '<span class="tag '+esc(b)+'">'+esc(b)+' · '+cnt[b]+'</span>'; }).join(" ");
-    wk += '<div class="card wk"><b>'+esc(lab.name)+(lab.today?'<span class="today">hoje</span>':'')+'</b>'+chips+'</div>';
-    html += '<div class="day"><h3>'+esc(lab.name)+(lab.today?' <span class="today" style="font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px">hoje</span>':'')+'</h3><div class="card scroll"><table><thead><tr><th></th><th>Moeda</th><th>Corretora</th><th>Hora</th><th>Dividendo</th><th>Rend. est.</th></tr></thead><tbody>';
-    g.rows.forEach(function(it){
-      var r = it.r, i = it.i;
-      var done = (state[i] !== undefined) ? !!state[i] : (r[6] === "Já liquidou"); if (done) n++;
-      var sub = "ex "+r[0].slice(0,5);
-      if (r[6] !== "Pendente" && r[6] !== "Já liquidou") sub += " · "+r[6];
-      var hora = it.h || "n/c";
-      html += '<tr class="'+(done?'done':'')+'"><td class="chk"><input type="checkbox" data-i="'+i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"></td>'
-        + '<td><strong>'+esc(r[2])+'</strong><small>'+esc(sub)+'</small></td>'
-        + '<td><span class="tag '+esc(r[3])+'">'+esc(r[3])+'</span></td>'
-        + '<td>'+esc(hora)+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td></tr>';
+  var html = "";
+  Object.keys(byEx).sort(function(a,b){ return ymd(a)<ymd(b)?-1:1; }).forEach(function(ex){
+    var coins = byEx[ex], names = Object.keys(coins).sort();
+    var lab = dayLabel(ex.slice(0,5)), hoje = false;
+    names.forEach(function(c){ coins[c].forEach(function(it){ if (it.d && dayLabel(it.d).today) hoje = true; }); });
+    html += '<div class="day"><h3>'+esc(lab.name)+' <small>data ex</small>'+(hoje?' <span class="live">liquida hoje</span>':'')+'</h3><div class="card scroll"><table><thead><tr><th>Moeda</th><th>Dividendo</th><th>Rend. est.</th><th>Corretoras · liquidação</th></tr></thead><tbody>';
+    names.forEach(function(c){
+      var its = coins[c].slice().sort(function(a,b){
+        var o1=ord[a.r[3]]===undefined?9:ord[a.r[3]], o2=ord[b.r[3]]===undefined?9:ord[b.r[3]];
+        return o1-o2; });
+      var divs = {}, rend = "—", notes = [];
+      its.forEach(function(it){
+        var d = it.r[4]; (divs[d] = divs[d] || []).push(it.r[3]);
+        var y = it.r[5].replace(" (ref. MEXC)", ""); if (rend === "—" && y !== "—") rend = y;
+        if (it.r[6] !== "Pendente" && it.r[6] !== "Já liquidou" && notes.indexOf(it.r[6]) < 0) notes.push(it.r[6]);
+      });
+      var dk = Object.keys(divs);
+      var divTxt = dk.length === 1 ? esc(dk[0]) : dk.map(function(d){ return esc(d)+' <small style="display:inline">('+esc(divs[d].join(", "))+')</small>'; }).join("<br>");
+      var chips = its.map(function(it){
+        var done = (state[it.i] !== undefined) ? !!state[it.i] : (it.r[6] === "Já liquidou"); if (done) n++;
+        var when = it.d ? it.d+" "+(it.h||"n/c") : "n/c";
+        return '<label class="chip'+(done?' done':'')+'"><input type="checkbox" data-i="'+it.i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"><span class="tag '+esc(it.r[3])+'">'+esc(it.r[3])+'</span><span>'+esc(when)+'</span></label>';
+      }).join("");
+      html += '<tr><td><strong>'+esc(c)+'</strong>'+(notes.length?'<small>'+esc(notes.join(" · "))+'</small>':'')+'</td><td>'+divTxt+'</td><td>'+esc(rend)+'</td><td><div class="chips">'+chips+'</div></td></tr>';
     });
     html += '</tbody></table></div></div>';
   });
   document.getElementById("days").innerHTML = html;
-  document.getElementById("week").innerHTML = wk;
   document.getElementById("count").textContent = n + " de " + ROWS.length + " liquidados";
 }
 document.getElementById("days").addEventListener("change", function(e){
