@@ -139,7 +139,7 @@
     <div class="card pad">
       <ul class="rules" style="padding:0 0 0 18px">
         <li><strong>MEXC</strong> pode antecipar o horário (em 26/11 creditou às 20:00 em vez de 22:00). Confira no app.</li>
-        <li><strong>XT</strong> cobrou short sem aviso em SKHY e WEN. Sem anúncio não quer dizer que não cobra.</li>
+        <li><strong>XT</strong> cobrou sem aviso em SKHY e WEN e, em 02/12, cobrou QCOM mas não HD. Cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
         <li><strong>BingX</strong> diz que não participa, mas a GS mostrou FR Special em 01/12 (sem posição real).</li>
       </ul>
     </div>
@@ -322,11 +322,11 @@ var RES_DET = [
  "n/a até 06/12.",
  "Na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve (30/11). Desdobramentos de ações são ajustados (ex.: SNDK em 20/11). Em dividendos muito grandes, avalia caso a caso e pode liquidar e retirar o contrato.",
  L("https://www.okx.com/en-us/help/stock-perpetuals-faq","FAQ")+" · "+L("https://www.okx.com/en-us/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp","Pequenos dividendos (07/12)"),"Alta (confirmado por você em 30/11); ajuste de dividendos pequenos começa em 07/12 (UTC)"],
-["XT","unk","A confirmar","22:00 da véspera (EUA)","Regra oficial desde 02/12; ainda sem teste depois dela",
+["XT","unk","Cobra em parte","22:00 da véspera (EUA)","Cobrou QCOM e não cobrou HD (noite de 02/12, depois do comunicado)",
  "FR especial único −D÷M sobre a posição real na liquidação; short paga, long recebe, separado do FR normal, sem entrega de ações; só nos contratos indicados na página de negociação. No anúncio de SKHYNIX: valor = |posição líquida| × valor de face × dividendo por unidade, convertido em USDT pela taxa de 1 hora antes do snapshot; cada contrato liquida sozinho.",
  "EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 26/11 às 21:00.",
- "No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). O primeiro teste depois do comunicado é o que confirma.",
- L(XT_URL,"Comunicado de 02/12")+" · "+L(XT_URL0,"Anúncio SKHYNIX"),"Média: regra oficial lida; sem teste depois dela"],
+ "No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). Depois do comunicado (noite de 02/12): cobrou QCOM e não cobrou HD (observação do usuário no histórico da XT); ZM, LIN e CI não existem na XT. Ou seja, cobra só em alguns contratos.",
+ L(XT_URL,"Comunicado de 02/12")+" · "+L(XT_URL0,"Anúncio SKHYNIX"),"Média: regra oficial lida e 1 de 2 contratos cobrados depois dela"],
 ["Aster","unk","A confirmar","22:00 da véspera (EUA)","Documentação diz que paga; sem teste",
  "Funding especial negativo logo após o funding normal, fora dos limites normais: comprado recebe, vendido paga. Dividendo em dinheiro: −D/(M−D). Intervalo de 1 hora e reduce-only 30 min antes.",
  "EUA: 22:00 da véspera (20:00 de NY, nov a mar). Coreia: 20:00 da véspera (08:00 KST da data ex). Hong Kong: 22:00 da véspera (09:00 HKT). Conversões minhas a partir da documentação.",
