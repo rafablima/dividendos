@@ -128,8 +128,6 @@
   </div>
 
   <section class="panel" id="p1">
-    <div class="alert" id="alerta"><strong>Fonte não lida por completo:</strong>
-      <ul><li>Aster: a página de anúncios está parada em setembro de 2025. Confira a <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">documentação</a> à mão.</li></ul></div>
 
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
@@ -170,7 +168,7 @@
       <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">Bitget</a> ·
       <a href="https://bingx.com/en/support/notice-center/11256997796495" target="_blank" rel="noopener">BingX</a> ·
       <a href="https://xtsupport.zendesk.com/hc/en-us/search?query=dividend+settlement" target="_blank" rel="noopener">XT</a> ·
-      <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">Aster</a> ·
+      <a href="https://www.asterdex.com/en/announcement" target="_blank" rel="noopener">Aster</a> ·
       <a href="https://www.bitget.com/support/articles/12560603884677" target="_blank" rel="noopener">Regras da Bitget</a></p>
   </section>
 
@@ -327,11 +325,11 @@ var RES_DET = [
  "EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 26/11 às 21:00.",
  "No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). Depois do comunicado (noite de 02/12): cobrou QCOM e não cobrou HD (observação do usuário no histórico da XT); ZM, LIN e CI não existem na XT. Ou seja, cobra só em alguns contratos.",
  L(XT_URL,"Comunicado de 02/12")+" · "+L(XT_URL0,"Anúncio SKHYNIX"),"Média: regra oficial lida e 1 de 2 contratos cobrados depois dela"],
-["Aster","unk","A confirmar","22:00 da véspera (EUA)","Documentação diz que paga, mas sem FR especial em QCOM e HD (02/12)",
- "Funding especial negativo logo após o funding normal, fora dos limites normais: comprado recebe, vendido paga. Dividendo em dinheiro: −D/(M−D). Intervalo de 1 hora e reduce-only 30 min antes.",
- "EUA: 22:00 da véspera (20:00 de NY, nov a mar). Coreia: 20:00 da véspera (08:00 KST da data ex). Hong Kong: 22:00 da véspera (09:00 HKT). Conversões minhas a partir da documentação.",
- "Sem teto de taxa nessa liquidação. A página de product releases está parada em setembro de 2025, então não há anúncio por contrato. Em 02/12 (noite) o histórico de FR da Aster não mostrou FR especial em QCOM nem em HD (observação do usuário, sem posição real). Não confirma que a Aster não paga: pode não listar o contrato como dividendo.",
- L("https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures","Documentação"),"Baixa: documentação diz que paga, mas o histórico não mostrou FR em 2 contratos"],
+["Aster","unk","Paga só com aviso","22:00 da véspera (EUA)","Avisos por contrato: SKHY e SKHYNIX; sem aviso para QCOM e HD",
+ "FR especial único logo após o funding normal, fora do limite de taxa: vendido paga, comprado recebe. Só nos contratos com aviso: SKHYUSDT (27/11, US$ 1,49 por ação) e SKHYNIXUSDT/USD1 (26/11, US$ 14,89 por ação).",
+ "Cada aviso traz o horário. SKHYNIX: 26/11 às 23:00 UTC = 20:00 de Brasília. SKHY: 30/11 às 01:00 UTC = 22:00 de Brasília de 29/11. Reduce-only 30 min antes e funding de 1 hora desde 4 h antes.",
+ "A página de anúncios só abre pelo Chrome (WebFetch vem vazio). Sem teste com posição real. Em 02/12 o histórico não mostrou FR especial em QCOM nem em HD, e não havia aviso deles: o padrão é só liquidar com aviso. O aviso de NVDA (02/12) é de bStocks à vista (NVDAB), não do perpétuo.",
+ L("https://www.asterdex.com/en/announcement","Anúncios da Aster")+" · "+L("https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures","Documentação"),"Média: avisos oficiais lidos; sem teste com posição real"],
 ["Phemex","unk","A confirmar","—","Blog diz que não paga; sem teste",
  "\"Sem pagamento de dividendo separado\"; efeito só via preço.","n/a","Sem teste (nenhuma moeda de hoje listada em 30/11).",
  L("https://phemex.com/blogs/what-tradfi-futures-are-and-what-they-are-not","Blog Phemex"),"Média: só blog oficial"],
