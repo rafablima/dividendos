@@ -3,86 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dividendos Gate, Bitget e MEXC até 10/12</title>
+<title>DIVIDENDOS</title>
 <style>
-  :root { --bg:#fafaf8; --fg:#1f1f1d; --muted:#6b6b66; --line:#e3e3dd; --card:#fff; --accent:#2b5fd9; --ok:#2e7d4f; --warn:#b26a00; }
+  :root {
+    --bg:#f6f6f3; --card:#ffffff; --fg:#1c1c1a; --muted:#6f6f68; --line:#e6e6e0; --accent:#2b5fd9;
+    --pay:#1f7a4a; --paybg:#e6f4ec; --no:#b3261e; --nobg:#fbeceb; --unk:#9a5b00; --unkbg:#fdf2de;
+    --shadow:0 1px 2px rgba(0,0,0,.04);
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#1a1a18; --fg:#ececE8; --muted:#9a9a93; --line:#33332f; --card:#232321; --accent:#7aa2ff; --ok:#5ec48a; --warn:#e0a24a; }
+    :root { --bg:#161614; --card:#212120; --fg:#ededE8; --muted:#9d9d95; --line:#33332f; --accent:#7aa2ff;
+      --pay:#5ec48a; --paybg:#1a2d22; --no:#f08a82; --nobg:#33201f; --unk:#e0a24a; --unkbg:#33291a; --shadow:none; }
   }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; }
-  .wrap { max-width:1000px; margin:0 auto; padding:24px 16px 48px; }
-  h1 { font-size:20px; margin:0 0 4px; }
-  .sub { color:var(--muted); margin:0 0 16px; font-size:13px; }
-  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--line); margin-bottom:16px; }
-  .tab { background:none; border:0; padding:10px 16px; cursor:pointer; color:var(--muted); font:inherit; border-bottom:2px solid transparent; margin-bottom:-1px; }
-  .tab[aria-selected="true"] { color:var(--fg); border-bottom-color:var(--accent); font-weight:600; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:28px 16px 56px; }
+  header { margin-bottom:18px; }
+  h1 { font-size:26px; letter-spacing:.14em; margin:0; font-weight:700; }
+  .sub { color:var(--muted); font-size:13px; margin:4px 0 0; }
+  a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+  .tabs { display:flex; gap:6px; flex-wrap:wrap; margin:0 0 18px; }
+  .tab { font:inherit; font-size:14px; background:var(--card); color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:7px 16px; cursor:pointer; }
+  .tab[aria-selected="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); font-weight:600; }
   .panel[hidden] { display:none; }
-  .scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  table { border-collapse:collapse; width:100%; min-width:860px; }
-  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--bg); position:sticky; top:0; }
-  tr:last-child td { border-bottom:0; }
-  td.chk { width:56px; text-align:center; }
-  input[type=checkbox] { width:18px; height:18px; cursor:pointer; accent-color:var(--ok); }
-  tr.done td:not(.chk) { text-decoration:line-through; color:var(--muted); }
-  .tag { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; border:1px solid var(--line); }
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:26px 0 10px; font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); }
+  .pad { padding:14px 16px; }
+  .alert { background:var(--unkbg); color:var(--fg); border:1px solid var(--unk); border-radius:10px; padding:9px 14px; font-size:13.5px; margin-bottom:14px; }
+  .alert strong { color:var(--unk); }
+  .alert ul { margin:4px 0 0; padding-left:18px; }
+  /* semana */
+  .week { display:grid; gap:8px; }
+  .wk { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 14px; }
+  .wk b { min-width:112px; font-weight:600; }
+  .wk .today { font-size:11px; background:var(--accent); color:#fff; border-radius:999px; padding:1px 8px; margin-left:6px; font-weight:600; }
+  /* tags */
+  .tag { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; border:1px solid var(--line); background:var(--bg); white-space:nowrap; }
   .tag.Gate { color:#1a8f6b; } .tag.Bitget { color:#2b5fd9; } .tag.MEXC { color:#8a4fd1; }
-  #links td[rowspan] { border-right:1px solid var(--line); background:var(--card); }
-  .unk { color:var(--warn); }
-  .tag.BingX { color:#1f6fd0; } .tag.OKX { color:#555; } .tag.Aster { color:#c2410c; } .tag.XT { color:#0e7490; }
-  .rules { margin:0 0 20px; padding:14px 18px 14px 34px; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  .rules li { margin:6px 0; }
-  h2 { font-size:15px; margin:20px 0 10px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; }
-  .card h3 { margin:0 0 8px; font-size:15px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
-  .badge { font-size:11px; padding:1px 8px; border-radius:10px; border:1px solid var(--line); font-weight:600; }
-  .badge.sim { color:var(--ok); } .badge.nao { color:var(--muted); } .badge.caso { color:var(--warn); }
-  .card dl { margin:0; font-size:13.5px; }
-  .card dt { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.04em; margin-top:8px; }
-  .card dd { margin:2px 0 0; }
-  .notes { margin-top:16px; color:var(--muted); font-size:13px; }
-  .notes li { margin:3px 0; }
-  a { color:var(--accent); }
-  .alert { background:color-mix(in srgb,var(--warn) 14%,var(--card)); border:1px solid var(--warn); border-radius:8px; padding:10px 14px; margin-bottom:12px; font-size:13.5px; }
-  .alert strong { color:var(--warn); }
-  .alert ul { margin:6px 0 0; padding-left:20px; }
-  .bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:13px; color:var(--muted); }
-  .bar button { font:inherit; font-size:13px; background:none; border:1px solid var(--line); color:var(--fg); border-radius:6px; padding:4px 10px; cursor:pointer; }
-  :root { --pay:#2e7d4f; --paybg:#e8f4ec; --no:#b3261e; --nobg:#fbeceb; --unk:#a86400; --unkbg:#fdf3e0; }
-  @media (prefers-color-scheme: dark) { :root { --pay:#5ec48a; --paybg:#1b2d22; --no:#f08a82; --nobg:#33201f; --unk:#e0a24a; --unkbg:#33291a; } }
-  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; align-items:start; }
-  .col { background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; }
-  .col h2 { margin:0; padding:10px 14px; font-size:14px; }
-  .col.pay h2 { background:var(--paybg); color:var(--pay); }
-  .col.no h2 { background:var(--nobg); color:var(--no); }
-  .col.unk h2 { background:var(--unkbg); color:var(--unk); }
-  .col h2 small { display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:2px; }
-  .item { padding:10px 14px; border-top:1px solid var(--line); }
-  .item strong { display:block; }
-  .item span { color:var(--muted); font-size:13px; }
-  .scroll { overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; }
-  table { border-collapse:collapse; width:100%; min-width:760px; }
-  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:14px; }
-  th { font-size:12px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); background:var(--bg); position:sticky; top:0; }
-  tr:last-child td { border-bottom:0; }
-  td.c { text-align:center; }
-  .b { display:inline-block; padding:1px 9px; border-radius:10px; font-size:12px; font-weight:600; border:1px solid var(--line); white-space:nowrap; }
+  .tag.BingX { color:#1f6fd0; } .tag.OKX { color:#666; } .tag.Aster { color:#c2410c; } .tag.XT { color:#0e7490; }
+  @media (prefers-color-scheme: dark) { .tag.OKX { color:#bbb; } .tag.MEXC { color:#b58cf0; } .tag.Gate { color:#4cc7a0; } }
+  .b { display:inline-block; padding:1px 9px; border-radius:999px; font-size:12px; font-weight:600; white-space:nowrap; }
   .b.pay { color:var(--pay); background:var(--paybg); } .b.no { color:var(--no); background:var(--nobg); } .b.unk { color:var(--unk); background:var(--unkbg); }
-  .tip { margin:14px 0 0; padding:12px 14px; background:var(--card); border:1px solid var(--line); border-radius:8px; font-size:14px; }
-  .tip ul { margin:6px 0 0; padding-left:20px; } .tip li { margin:4px 0; }
-  .notes { margin-top:14px; color:var(--muted); font-size:13px; } .notes li { margin:3px 0; }
-  a { color:var(--accent); }
+  /* calendário */
+  .bar { display:flex; justify-content:space-between; align-items:center; margin:0 0 6px; font-size:13px; color:var(--muted); }
+  .btn { font:inherit; font-size:13px; background:none; border:1px solid var(--line); color:var(--fg); border-radius:8px; padding:4px 12px; cursor:pointer; }
+  .day { margin-top:14px; }
+  .day h3 { margin:0 0 6px; font-size:15px; display:flex; align-items:baseline; gap:8px; }
+  .day h3 small { color:var(--muted); font-weight:400; font-size:12.5px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--line); vertical-align:middle; font-size:14px; }
+  th { font-size:11.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:600; }
+  tr:last-child td { border-bottom:0; }
+  td.chk { width:44px; text-align:center; }
+  input[type=checkbox] { width:17px; height:17px; cursor:pointer; accent-color:var(--pay); }
+  tr.done td:not(.chk) { color:var(--muted); text-decoration:line-through; }
+  td small { display:block; color:var(--muted); font-size:12px; }
+  .note { color:var(--muted); font-size:13px; }
+  details.more { margin-top:16px; }
+  details.more > summary { cursor:pointer; color:var(--muted); font-size:13px; }
+  details.more ul { margin:8px 0 0; padding-left:18px; color:var(--muted); font-size:13px; }
+  details.more li { margin:4px 0; }
+  /* corretoras */
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:12px; align-items:start; }
+  .col { overflow:hidden; }
+  .col h3 { margin:0; padding:10px 14px; font-size:14px; }
+  .col.pay h3 { background:var(--paybg); color:var(--pay); } .col.no h3 { background:var(--nobg); color:var(--no); } .col.unk h3 { background:var(--unkbg); color:var(--unk); }
+  .col h3 small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+  .item { padding:9px 14px; border-top:1px solid var(--line); font-size:13.5px; }
+  .item b { display:block; font-size:14px; }
+  .item span { color:var(--muted); }
+  .tips { margin:12px 0 0; padding:12px 16px; font-size:14px; }
+  .tips ul { margin:4px 0 0; padding-left:18px; } .tips li { margin:3px 0; }
   .sel { display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap; }
-  .sel button { font:inherit; font-size:13px; background:none; border:1px solid var(--line); color:var(--fg); border-radius:14px; padding:3px 12px; cursor:pointer; }
-  .sel button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .sel button { font:inherit; font-size:13px; background:var(--card); border:1px solid var(--line); color:var(--fg); border-radius:999px; padding:4px 14px; cursor:pointer; }
+  .sel button[aria-pressed="true"] { background:var(--fg); color:var(--bg); border-color:var(--fg); }
+  .brk { border-bottom:1px solid var(--line); } .brk:last-child { border-bottom:0; }
+  .brk > summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:150px 150px 1fr 20px; gap:10px; align-items:center; padding:11px 14px; }
+  .brk > summary::-webkit-details-marker { display:none; }
+  .brk > summary::after { content:"+"; color:var(--muted); text-align:right; font-size:18px; line-height:1; }
+  .brk[open] > summary::after { content:"–"; }
+  .brk .nm { font-weight:600; } .brk .rs { color:var(--muted); font-size:13.5px; }
+  .brk .det { padding:2px 14px 14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px 22px; font-size:13.5px; }
+  .brk .det h4 { margin:0 0 2px; font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); font-weight:600; }
+  .brk .det p { margin:0; }
+  @media (max-width:640px) { .brk > summary { grid-template-columns:1fr 20px; } .brk .hr, .brk .rs { grid-column:1; } .brk > summary::after { grid-row:1; grid-column:2; } }
+  /* regras e testes */
+  .rules { margin:0; padding:14px 18px 14px 34px; } .rules li { margin:6px 0; }
+  .mut { color:var(--muted); }
+  .neg { color:var(--no); font-weight:600; } .posv { color:var(--pay); font-weight:600; }
+  tr.total td { font-weight:700; background:var(--bg); }
+  .links td[rowspan] { border-right:1px solid var(--line); background:var(--card); }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Dividendos – Gate, Bitget e MEXC</h1>
-  <p class="sub">Eventos de 03/12 a 10/12/2026 (hoje + 7 dias) · horários em Brasília (UTC-3) · levantamento de 03/12/2026, 08:40 de Brasília (XT, BingX e MEXC conferidas depois no Chrome)</p>
+  <header>
+    <h1>DIVIDENDOS</h1>
+    <p class="sub" id="sub">03/12 a 10/12/2026 · horários de Brasília (UTC-3) · leitura de 03/12</p>
+  </header>
 
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="t1" aria-selected="true" data-p="p1">Calendário</button>
@@ -92,111 +110,111 @@
   </div>
 
   <section class="panel" id="p1">
-    <div class="alert" id="alerta"><strong>Fontes ainda não lidas por completo (XT, BingX e MEXC páginas 2 e 3 foram conferidas depois, no Chrome, em 03/12):</strong>
-      <ul><li>Aster: a página de product releases está parada em setembro de 2025 (conferida no Chrome em 03/12), então não serve como fonte de anúncios por contrato; verifique manualmente a <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">documentação de dividendos</a>.</li></ul></div>
-    <div class="bar"><span id="count"></span><button id="reset" type="button">Limpar marcações</button></div>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Liquidou</th><th>Data ex</th><th>Horário (Brasília)</th><th>Moeda</th><th>Corretora</th><th>Dividendo/ação</th><th>Rend. est.</th><th>Situação</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+    <div class="alert" id="alerta"><strong>Fonte não lida por completo:</strong>
+      <ul><li>Aster: a página de anúncios está parada em setembro de 2025. Confira a <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">documentação</a> à mão.</li></ul></div>
+
+    <h2>Semana</h2>
+    <div class="week" id="week"></div>
+
+    <h2>Eventos</h2>
+    <div class="bar"><span id="count"></span><button class="btn" id="reset" type="button">Limpar marcações</button></div>
+    <div id="days"></div>
+
+    <h2>Atenção</h2>
+    <div class="card pad">
+      <ul class="rules" style="padding:0 0 0 18px">
+        <li><strong>MEXC</strong> pode antecipar o horário (em 26/11 creditou às 20:00 em vez de 22:00). Confira no app.</li>
+        <li><strong>XT</strong> cobrou short sem aviso em SKHY e WEN. Sem anúncio não quer dizer que não cobra.</li>
+        <li><strong>BingX</strong> diz que não participa, mas a GS mostrou FR Special em 01/12 (sem posição real).</li>
+      </ul>
     </div>
-    <ul class="notes">
-      <li><strong>Leitura de 03/12 (quinta, ~08:40 de Brasília):</strong> Gate (lista oficial lida, sem anúncio novo desde 30/11), MEXC (página 1 lida no navegador, sem dividendo novo; páginas 2 e 3 não lidas), Bitget (lista oficial lida pelo WebFetch; último anúncio é o de 02/12, GOOGL, UNH e ADI). Atualização no Chrome (03/12): MEXC páginas 1 a 3 lidas, sem evento novo além dos já listados (as páginas 2 e 3 só trazem os eventos de hoje: WDC, PYPL, BAC, PEP, WM, KMB, GMSTOCK, UNP, EBAY, ELV, TPR e TT); BingX lida (aviso mais novo de 01/12, sem aviso de dividendo na janela); XT lida pela API da central de ajuda (nenhum aviso de dividendo por contrato na janela; só o comunicado de 02/12 sobre o mecanismo); Aster: ver alerta acima. Janela: 03/12 a 10/12.</li>
-      <li>Somente contratos perpétuos USDT de ações. Saíram da tabela os eventos liquidados antes de hoje: Gate de 02/12 (05:00), MEXC e Bitget de 02/12 às 22:00 (data ex 03/12) e BingX de 02/12 (reduce-only 21:30). Já liquidou hoje: Gate HD, LIN, QCOM, STRC e ZM (05:00). Liquidam hoje às 22:00: MEXC (WDC, PYPL, BAC, PEP, WM, KMB, GMSTOCK, UNP, EBAY, ELV, TPR, TT) e Bitget (WDC, BAC, PYPL, EBAY, KMB, PEP).</li>
-      <li>Mudou desde ontem: nenhum anúncio novo localizado em Gate, MEXC (página 1) e Bitget. Só saíram da tabela os eventos que já liquidaram. A Bitget ainda não tem anúncio para SLB, TSN, MCK, CI, UNP, ELV, TPR, TT, GM, WM e STRC (anúncio da Bitget não encontrado); as ações coreanas não têm dividendo por regra. Os anúncios da Bitget não trazem rendimento %: uso o da MEXC quando existe ("ref. MEXC").</li>
-      <li>Bitget GOOGL (US$ 0,22), UNH (US$ 2,32) e ADI (US$ 1,10): data ex 07/12, liquidação em 05/12 às 09:00 de UTC+8 = 04/12 às 22:00 de Brasília (anúncio de 02/12). Sem rendimento %.</li>
-      <li>BingX: sem linha hoje, pois os avisos de ajuste que li (até 01/12) tratam de liquidações de 02/12 ou antes, já passadas, e não consegui confirmar avisos novos (ver alerta). Os avisos da BingX dizem que os contratos de ações não participam do dividendo; nos testes reais a BingX não pagou. Atenção: o aviso de 30/11 (NVDA, ITUB, HAL, LRCX, SLB e GS) repete que o contrato não participa, mas o histórico de FR da GS em 01/12 mostrou um FR Special de −0,5891% às 22:00:01 de Brasília. Sem posição real, não dá para dizer se cobrou. Nunca conte com pagamento da BingX sem crédito comprovado.</li>
-      <li>XT: lida no Chrome em 03/12; sem aviso de dividendo por contrato na janela. Em 02/12 a XT publicou o mecanismo oficial de ajuste de dividendos (FR especial −D÷M; EUA às 22:00 de Brasília na véspera da data ex), ver aba Resumo das corretoras. Como a XT já cobrou short sem aviso (SKHY em 29/11 e WEN em 30/11), a ausência de aviso por contrato ainda não garante que não cobre. Aster: sem linha, pois não há anúncio de contrato conhecido.</li>
-      <li>Gate: liquidação às 08:00 UTC = 05:00 de Brasília na própria data ex: 03/12 (STRC, LIN, QCOM, ZM, HD; já liquidou) e 04/12 (STRC, WDC, EBAY, BAC, PYPL, KMB, PEP). Os anúncios da Gate não trazem rendimento %.</li>
-      <li>MEXC: liquidação às 22:00 de Brasília (reduce-only 21:30, retomada 22:01), no dia anterior à data ex: 03/12 (data ex 04/12). Em 26/11 a MEXC adiantou SKHYNIX e HYUNDAI para 20:00 (anúncio dizia 22:00); nenhum anúncio desta semana indica mudança de horário, mas confira no app.</li>
-      <li>Datas mais distantes: sem anúncio até hoje para Gate e MEXC com data ex a partir de 07/12 e para qualquer data ex de 08/12 a 10/12 em todas as corretoras.</li>
-      <li>Rend. est.: estimativa não anualizada dos anúncios da MEXC (referência para o mesmo ativo na Gate e na Bitget). — = sem dado (STRC, GOOGL, UNH e ADI não têm rendimento).</li>
-      <li>As suas marcações ficam salvas só neste navegador. "Limpar marcações" volta ao padrão (linhas "Já liquidou" pré-marcadas).</li>
-    </ul>
+
+    <details class="more"><summary>Notas da leitura</summary>
+      <ul id="notes">
+        <li>Fontes lidas em 03/12: Gate, Bitget (WebFetch) e MEXC páginas 1 a 3, BingX e XT (Chrome). Ações coreanas não têm dividendo por regra na Bitget.</li>
+        <li>Saíram da tabela os eventos de 02/12 ou antes. Já liquidou hoje: Gate HD, LIN, QCOM, STRC e ZM (05:00).</li>
+        <li>Bitget GOOGL, UNH e ADI: data ex 07/12, liquidação 04/12 às 22:00 (anúncio de 02/12). Sem rendimento % na Bitget; uso o da MEXC quando existe ("ref. MEXC").</li>
+        <li>Gate: 05:00 na própria data ex. MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01).</li>
+        <li>BingX: sem linha na janela (os avisos até 01/12 são de liquidações já passadas). XT: sem aviso de contrato; comunicado geral de 02/12 em Resumo das corretoras.</li>
+        <li>Sem anúncio até hoje: data ex a partir de 07/12 em Gate e MEXC e qualquer data ex de 08/12 a 10/12 nas demais.</li>
+        <li>Rend. est. é a estimativa não anualizada dos anúncios da MEXC. Suas marcações ficam só neste navegador.</li>
+      </ul>
+    </details>
   </section>
 
   <section class="panel" id="p2" hidden>
-    <div class="scroll">
-      <table>
-        <thead><tr><th>Moeda</th><th>Data ex</th><th>Corretora</th><th>Anúncio / fonte</th></tr></thead>
+    <div class="card scroll">
+      <table class="links">
+        <thead><tr><th>Moeda</th><th>Data ex</th><th>Corretora</th><th>Anúncio</th></tr></thead>
         <tbody id="links"></tbody>
       </table>
     </div>
-    <ul class="notes">
-      <li>Gate, MEXC, Bitget e BingX: links dos anúncios oficiais (BingX: avisos de ajuste, que dizem que o contrato não participa do dividendo). XT e Aster: sem anúncio por contrato na janela (a XT publicou em 02/12 o <a href="https://xtsupport.zendesk.com/hc/en-us/articles/64967087174425-XT-Announcement-on-the-Cash-Dividend-Adjustment-Mechanism-for-Stock-Perpetual-Futures" target="_blank" rel="noopener">mecanismo geral</a>). Listas oficiais: <a href="https://www.gate.com/announcements/dividenddistribution" target="_blank" rel="noopener">Gate</a> · <a href="https://www.mexc.com/pt-BR/announcements/trading-updates" target="_blank" rel="noopener">MEXC</a> · <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">Bitget news</a> · <a href="https://bingx.com/en/support/notice-center/11256997796495" target="_blank" rel="noopener">BingX</a> · <a href="https://xtsupport.zendesk.com/hc/en-us/search?query=dividend+settlement" target="_blank" rel="noopener">XT</a> · <a href="https://docs.asterdex.com/trading/product-releases" target="_blank" rel="noopener">Aster</a> · <a href="https://www.bitget.com/support/articles/12560603884677" target="_blank" rel="noopener">Regras da Bitget</a>.</li>
-    </ul>
+    <p class="note" style="margin-top:12px">Listas oficiais:
+      <a href="https://www.gate.com/announcements/dividenddistribution" target="_blank" rel="noopener">Gate</a> ·
+      <a href="https://www.mexc.com/pt-BR/announcements/trading-updates" target="_blank" rel="noopener">MEXC</a> ·
+      <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">Bitget</a> ·
+      <a href="https://bingx.com/en/support/notice-center/11256997796495" target="_blank" rel="noopener">BingX</a> ·
+      <a href="https://xtsupport.zendesk.com/hc/en-us/search?query=dividend+settlement" target="_blank" rel="noopener">XT</a> ·
+      <a href="https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures" target="_blank" rel="noopener">Aster</a> ·
+      <a href="https://www.bitget.com/support/articles/12560603884677" target="_blank" rel="noopener">Regras da Bitget</a></p>
   </section>
 
   <section class="panel" id="p3" hidden>
     <h2>Regras básicas</h2>
-    <ul class="rules"><li>Perpétuo de ação não é a ação: não dá dividendo da empresa nem direitos de acionista.</li><li>Na data ex, o preço da ação cai mais ou menos o valor do dividendo. Por isso, as corretoras que ajustam compensam: <strong>comprado recebe, vendido paga</strong>.</li><li>O pagamento é uma taxa de financiamento especial, calculada sobre a <strong>posição líquida</strong> no horário da liquidação (snapshot). Abrir depois não participa; fechar antes sai.</li><li>A liquidação do derivado acontece no dia anterior à data ex (à noite em Brasília) ou na manhã da data ex (Gate). O pagamento da empresa vem dias depois e não importa para o contrato.</li><li>Fórmula básica: posição líquida × multiplicador × dividendo por ação. Algumas usam taxa percentual: −D / M.</li><li>Vendido precisa de margem: o débito pode causar liquidação forçada. O risco é maior em dividendos especiais (COST, US$ 30).</li><li>Valores anunciados são aproximados e podem mudar pelos números oficiais da data ex.</li><li>Corretoras sem ajuste (OKX e, em alguns casos, BingX): o preço cai na data ex e o comprado perde sem compensação.</li><li>Horários desta página estão em Brasília (UTC-3). Os de Nova York mudam com o horário de verão dos EUA (março a novembro).</li></ul>
-    <h2>Testes reais (long na MEXC x short em outra corretora)</h2>
-    <div class="scroll"><table style="min-width:640px"><thead><tr><th>Teste</th><th>Short em</th><th>Short pagou o dividendo?</th><th>Rend. sobre uma perna</th><th>Rend. sobre o capital (10x)</th></tr></thead><tbody>
-      <tr><td>TMUS (25/11)</td><td>BingX</td><td>Não</td><td>≈ 0,45%</td><td>≈ 2,2%</td></tr>
-      <tr><td>SKHYNIX (26/11)</td><td>BingX</td><td>Não</td><td>≈ 1,18%</td><td>≈ 5,9%</td></tr>
-      <tr><td>HYUNDAI (26/11)</td><td>XT</td><td>Não</td><td>≈ 0,73%</td><td>≈ 3,6%</td></tr>
-      <tr><td>HYUNDAI (26/11)</td><td>BingX</td><td>Não</td><td>≈ 0,53%</td><td>≈ 2,7%</td></tr>
-      <tr><td>SKHY (29/11)</td><td>XT</td><td>Sim, sem aviso</td><td>≈ −0,34%</td><td>≈ −1,7%</td></tr>
-      <tr><td>NKE (30/11)</td><td>XT</td><td>Não (XT não cobrou)</td><td>≈ +0,97%</td><td>≈ +4,9%</td></tr>
-      <tr><td>GS (01/12)</td><td>XT</td><td>Não (XT não cobrou; foi antes do comunicado de 02/12)</td><td colspan="2">em aberto: resultado após fechar (MEXC long a 849,11 e XT short a 849,34, spread de abertura +0,027%, 11,77 moedas)</td></tr><tr><td><strong>Total</strong></td><td></td><td></td><td><strong>≈ 0,39%</strong></td><td><strong>≈ 1,9%</strong></td></tr>
-    </tbody></table></div>
-    <ul class="notes"><li>Resultado líquido de taxas e funding, em % do valor da posição (uma perna) e do capital, supondo 10x nas duas pontas. Amostras pequenas e aproximadas: a MEXC mistura posições do mesmo ativo, então a HYUNDAI foi dividida proporcionalmente.</li><li>O que os testes mostraram: a MEXC pagou o dividendo em todos e adiantou o horário em 26/11 (20:00 em vez de 22:00); BingX e XT não cobraram o dividendo do short; o funding normal do short pesa e subiu perto do horário da MEXC.</li><li>GS (01/12): a OKX também não cobrou; na BingX não houve teste com posição, mas o histórico de FR mostrou FR Special de −0,5891% às 22:00:01 de Brasília.</li></ul>
+    <div class="card"><ul class="rules">
+      <li>Perpétuo de ação não é a ação: não dá direitos de acionista.</li>
+      <li>Na data ex o preço cai ≈ o dividendo. Quem ajusta compensa: <strong>comprado recebe, vendido paga</strong>.</li>
+      <li>Vale a <strong>posição líquida</strong> no horário da liquidação: abrir depois não participa, fechar antes sai.</li>
+      <li>Liquidação à noite da véspera (Brasília) ou na manhã da data ex (Gate). O pagamento da empresa vem depois e não importa.</li>
+      <li>Vendido precisa de margem. Risco maior em dividendos grandes (ex.: COST, US$ 30). Valores anunciados são aproximados.</li>
+      <li>Horários de Nova York mudam com o horário de verão dos EUA (março a novembro).</li>
+    </ul></div>
+
+    <h2>Testes reais · long na MEXC x short em outra corretora</h2>
+    <div class="card scroll">
+      <table>
+        <thead><tr><th>Teste</th><th>Short em</th><th>Short pagou?</th><th>Rend. 1 perna</th><th>Rend. capital (10x)</th></tr></thead>
+        <tbody>
+          <tr><td>TMUS · 25/11</td><td>BingX</td><td>Não</td><td>≈ 0,45%</td><td>≈ 2,2%</td></tr>
+          <tr><td>SKHYNIX · 26/11</td><td>BingX</td><td>Não</td><td>≈ 1,18%</td><td>≈ 5,9%</td></tr>
+          <tr><td>HYUNDAI · 26/11</td><td>XT</td><td>Não</td><td>≈ 0,73%</td><td>≈ 3,6%</td></tr>
+          <tr><td>HYUNDAI · 26/11</td><td>BingX</td><td>Não</td><td>≈ 0,53%</td><td>≈ 2,7%</td></tr>
+          <tr><td>SKHY · 29/11</td><td>XT</td><td>Sim, sem aviso</td><td class="neg">≈ −0,34%</td><td class="neg">≈ −1,7%</td></tr>
+          <tr><td>NKE · 30/11</td><td>XT</td><td>Não</td><td>≈ +0,97%</td><td>≈ +4,9%</td></tr>
+          <tr><td>GS · 01/12</td><td>XT</td><td>Não</td><td colspan="2" class="mut">em aberto · 11,77 moedas · MEXC 849,11 x XT 849,34 (spread +0,027%)</td></tr>
+          <tr class="total"><td>Total</td><td></td><td></td><td>≈ 0,39%</td><td>≈ 1,9%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <details class="more" open><summary>Como ler</summary>
+      <ul>
+        <li>Líquido de taxas e funding, em % da posição (uma perna) e do capital, com 10x nas duas pontas. Amostras pequenas e aproximadas.</li>
+        <li>A MEXC pagou em todos e adiantou o horário em 26/11. BingX e XT não cobraram o short, exceto a XT em SKHY. O funding normal do short pesa perto do horário da MEXC.</li>
+        <li>GS: a OKX também não cobrou. Na BingX o histórico de FR mostrou Special −0,5891% às 22:00:01, sem posição real. O teste da XT foi antes do comunicado de 02/12.</li>
+      </ul>
+    </details>
   </section>
-</div>
 
   <section class="panel" id="p4" hidden>
-    <div class="cols">
-      <div class="col pay">
-        <h2>Paga: ideal para entrar Long<small>comprado recebe o dividendo</small></h2>
-        <div class="item"><strong>MEXC</strong><span>testado por você; 22:00 da véspera do ex (em 26/11 adiantou SKHYNIX e HYUNDAI para 20:00)</span></div>
-        <div class="item"><strong>Gate (Snapshot)</strong><span>05:00 do dia do ex (SKHYNIX às 21:00 da véspera)</span></div>
-        <div class="item"><strong>Bitget (Snapshot)</strong><span>22:00 da véspera; mostra "Dividendo / Contagem regressiva" no lugar do FR</span></div>
-        <div class="item"><strong>Binance</strong><span>confirmado por você em 30/11: cobrou FR às 22:00 em todas as moedas do dia que ela lista</span></div>
-        <div class="item"><strong>HTX</strong><span>confirmado por você em 30/11: MCD, WEN e NKE cobraram FR especial às 22:00</span></div>
-        <div class="item"><strong>BloFin</strong><span>confirmado por você em 30/11: FR especial em NKE, MCD e KO (nas ações que ela lista)</span></div>
-      </div>
-      <div class="col no">
-        <h2>Não paga: ideal para entrar Short<small>vendido não paga (e ganha a queda do ex)</small></h2>
-        <div class="item"><strong>Bybit</strong><span>confirmado por você em 30/11: não cobrou FR em nenhuma moeda; oficial: sem direito a dividendo</span></div>
-        <div class="item"><strong>BingX</strong><span>nos seus testes não cobrou o dividendo, mas o funding do short subiu perto do horário da MEXC. Em GS (01/12) o histórico de FR mostrou FR Special −0,5891% às 22:00:01, apesar do aviso dizer que não participa (sem posição real para confirmar)</span></div>
-        <div class="item"><strong>KuCoin</strong><span>confirmado por você em 30/11: não cobrou FR especial em nenhuma das moedas que ela lista (sem regra publicada)</span></div>
-        <div class="item"><strong>OKX</strong><span>confirmado por você em 30/11: não cobra em FR (na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve). A partir de 07/12 passa a ajustar dividendos pequenos (até 3%)</span></div>
-      </div>
-      <div class="col unk">
-        <h2>Não sabemos / cuidado<small>vale testar com posição pequena</small></h2>
-        <div class="item"><strong>Aster</strong><span>não confirmado em teste: nenhuma moeda de hoje está listada nela. A documentação oficial diz que paga, como funding −D/(M−D)</span></div>
-        <div class="item"><strong>Phemex</strong><span>não confirmado em teste: nenhuma moeda de hoje listada nela. Blogs oficiais dizem "sem pagamento separado"</span></div>
-        <div class="item"><strong>trade.xyz / Hyperliquid</strong><span>não confirmado em teste: nenhuma moeda de hoje listada. Termos oficiais dizem que não dá direito a dividendo</span></div>
-        <div class="item"><strong>XT</strong><span>regra oficial desde 02/12 (FR especial −D÷M, 22:00 de Brasília para ações dos EUA), ainda não confirmada em teste depois do comunicado. Antes dele cobrou WEN (30/11) e SKHY (29/11, FR −1,274 segundos antes), mas não cobrou MCD, NKE, LMT, KO, HYUNDAI nem GS (01/12)</span></div>
-      </div>
-    </div>
-    <div class="tip"><strong>Como ler:</strong>
+    <div class="cols" id="cols"></div>
+    <div class="card tips"><strong>Como usar</strong>
       <ul>
-        <li><strong>Long onde paga + Short onde não paga</strong> captura o dividendo (≈ D por ação). Inverter custa ≈ 2D.</li>
-        <li>Desconte taxas, funding normal (na BingX o short custou ≈ 0,52% do valor na SKHYNIX) e o spread entre as corretoras.</li>
-        <li>Não use XT, KuCoin, HTX ou BloFin como perna sem antes testar com posição pequena.</li>
+        <li><strong>Long onde paga + short onde não paga</strong> captura o dividendo (≈ D por ação). Inverter custa ≈ 2D.</li>
+        <li>Desconte taxas, funding e spread. Teste com posição pequena antes de usar XT, KuCoin, HTX ou BloFin como perna.</li>
       </ul>
     </div>
-      <h2>Detalhes por corretora</h2>
+
+    <h2>Detalhes por corretora</h2>
     <div class="sel" id="rsel">
       <button type="button" data-f="todas" aria-pressed="true">Todas</button>
       <button type="button" data-f="pay" aria-pressed="false">Pagam</button>
       <button type="button" data-f="no" aria-pressed="false">Não pagam</button>
       <button type="button" data-f="unk" aria-pressed="false">Incertas</button>
     </div>
-    <div class="scroll">
-      <table style="min-width:1180px">
-        <thead><tr><th>Corretora</th><th>Trata dividendo?</th><th>Como funciona</th><th>Horário (Brasília)</th><th>Atenção</th><th>Fonte</th><th>Certeza</th></tr></thead>
-        <tbody id="rdet"></tbody>
-      </table>
-    </div>
-    <ul class="notes">
-      <li>Pesquisa de 30/11/2026, atualizada em 03/12 (comunicado da XT de 02/12, GS na BingX e OKX). "Alta" = fonte oficial ou teste seu; "média" = fonte oficial parcial ou secundária; "baixa" = inferência.</li>
-      <li>Binance, HTX, BloFin, Bybit, Phemex, KuCoin e trade.xyz vêm da pesquisa; Gate, MEXC, Bitget, Aster, BingX, OKX e XT vêm do levantamento anterior e dos seus testes. Em caso de dúvida, o anúncio do contrato é a fonte final.</li>
-      <li>Regras mudam: o anúncio de cada evento é a fonte final. Horários "inferidos" vêm da regra geral da corretora, não do anúncio do evento. Todas as informações por corretora ficam só aqui; a aba Regras e Testes Reais traz as regras básicas e os testes.</li>
-    </ul>
+    <div class="card" id="rdet"></div>
+    <p class="note" style="margin-top:10px">Pesquisa de 30/11, atualizada em 03/12. "Alta" = fonte oficial ou teste seu; "média" = fonte parcial; "baixa" = inferência. Horários "inferidos" vêm da regra geral. O anúncio do contrato é a fonte final.</p>
   </section>
+</div>
 
 <script>
 var ROWS = [];
@@ -213,11 +231,7 @@ function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br,
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%"); }); });
 /* BingX: sem aviso na janela */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
-(function(){
-  var ord = {Bitget:0, MEXC:1, Gate:2, BingX:3, XT:4, Aster:5};
-  function k(r){ var p = r[0].split("/"); return p[2]+p[1]+p[0]; }
-  ROWS.sort(function(a,b){ var x=k(a), y=k(b); if (x!==y) return x<y?-1:1; if (a[2]!==b[2]) return a[2]<b[2]?-1:1; return (ord[a[3]]===undefined?9:ord[a[3]])-(ord[b[3]]===undefined?9:ord[b[3]]); });
-})();
+
 var LINKS = [];
 (function(){
   var G = "https://www.gate.com/announcements/article/";
@@ -244,30 +258,129 @@ var LINKS = [];
   function k(s){ return s.slice(3,5)+s.slice(0,2); }
   LINKS.sort(function(a,b){ var x=k(a[1]), y=k(b[1]); return x<y?-1:x>y?1:a[0]<b[0]?-1:a[0]>b[0]?1:0; });
 })();
+
+/* RES_DET: [corretora, classe, status, horário curto, resumo, como funciona, horário, atenção, fonte, certeza] */
+var XT_URL = "https://xtsupport.zendesk.com/hc/en-us/articles/64967087174425-XT-Announcement-on-the-Cash-Dividend-Adjustment-Mechanism-for-Stock-Perpetual-Futures";
+var XT_URL0 = "https://xtsupport.zendesk.com/hc/en-us/articles/64708008101529-XT-Announcement-on-Reduce-Only-Mode-and-Dividend-Settlement-for-SKHYNIXUSDT-and-SKHYUSDT-Perpetual-Futures";
+function L(u,t){ return "<a href='"+u+"' target='_blank' rel='noopener'>"+t+"</a>"; }
+var RES_DET = [
+["MEXC","pay","Paga","22:00 da véspera","Snapshot; pode antecipar (26/11 foi 20:00)",
+ "Liquidação única como funding especial, com base em snapshot da posição; comprado recebe, vendido paga. Valores aproximados (≈) e rendimento estimado nos anúncios.",
+ "01:00 UTC = 22:00 da véspera do ex (reduce-only 21:30, retomada 22:01). Em 26/11 adiantou SKHYNIX e HYUNDAI para 20:00.",
+ "Anúncio sai com alguns dias de antecedência; valores podem mudar pelos números oficiais da data ex. Confira o histórico de funding e não conte só com o horário anunciado.",
+ L("https://www.mexc.com/pt-BR/announcements/trading-updates","Trading updates"),"Alta (testado por você)"],
+["Gate","pay","Paga","05:00 do dia ex","Snapshot; SKHYNIX às 21:00 da véspera",
+ "Funding especial por evento sobre a posição líquida (compras e vendas se compensam). Valor = posição líquida × multiplicador × dividendo/ação, na razão 1:1 USD:USDT.",
+ "08:00 UTC da própria data ex = 05:00 de Brasília (exceção: SKHYNIX às 21:00 da véspera). Confirmado nos anúncios.",
+ "Separado do funding normal. Para não participar, feche antes do horário. Vendido precisa de margem.",
+ L("https://www.gate.com/announcements/dividenddistribution","Dividend Distribution"),"Alta"],
+["Bitget","pay","Paga","22:00 da véspera","Snapshot; app mostra contagem regressiva no lugar do FR",
+ "Dividendo como funding: valor = dividendo/ação × multiplicador × posição líquida, em USDT; lançamento \"Cash Dividend Fee\". O app mostra \"Dividendo / Contagem regressiva\" no lugar do FR. Sem suporte a ETFs dos EUA, ações da Coreia, Japão e Hong Kong e preferenciais dos EUA; ADRs listados nos EUA entram (ex.: SKHY). Os anúncios trazem só o valor por ação.",
+ "Normalmente 20:00 de NY = 22:00 da véspera (09:00 de UTC+8, nov a mar; 21:00 no horário de verão dos EUA). Às vezes 17:00 de NY = 19:00 (06:00 de UTC+8 em pregão reduzido, ex.: CSX e NOC em 27/11). Vale o horário do anúncio.",
+ "Posição aberta na própria data ex não participa. Compra e venda do mesmo UID se compensam. Negociação segue normal. Fins de semana e feriados dos EUA são excluídos da regra T-1. A liquidação começa gradualmente no horário do anúncio.",
+ L("https://www.bitget.com/support/sections/360007868532","Anúncios")+" · "+L("https://www.bitget.com/support/articles/12560603884677","Regras"),"Alta"],
+["Binance","pay","Paga","22:00 da véspera","FR especial, sem teto",
+ "Special Funding Fee = −D/Mark, sem teto; vendido paga, comprado recebe.",
+ "Véspera do ex: reduce-only 21:30 e special funding 22:00 (cronograma de fonte secundária).","—",
+ L("https://www.binance.com/en/square/post/392355103382919","Anúncio SKHY/SKHYNIX"),"Alta (confirmado por você em 30/11: cobrou FR às 22:00 em todas as moedas do dia que ela lista)"],
+["HTX","pay","Paga","22:00 da véspera","FR especial (confirmado em 30/11)",
+ "Mecanismo oficial de liquidação de dividendos desde 28/09/2026; FR especial confirmado em 30/11 (fórmula oficial não lida).",
+ "22:00 da véspera (confirmado em 30/11).","—",
+ L("https://www.htx.com/support/list/360000032161/","Avisos HTX"),"Alta (confirmado por você em 30/11: MCD, WEN e NKE cobraram FR especial)"],
+["BloFin","pay","Paga","22:00 da véspera","FR especial (NKE, MCD e KO)",
+ "FR especial confirmado em 30/11 em NKE, MCD e KO; a página do NVDA também mostra Special Dividend Funding em 01/12 às 22:00; um aviso antigo de abril dizia sem direito a dividendos.",
+ "22:00 da véspera (confirmado em 30/11).","—",
+ L("https://blofin.com/trade/en/futures/NVDA-USDT","Página NVDA"),"Alta nos contratos testados (NKE, MCD, KO)"],
+["Bybit","no","Não paga","—","Não cobrou FR; sem direito a dividendo",
+ "Sem direito a dividendo; dividendo regular sem ajuste; dividendo especial grande vira ajuste de razão.","n/a","—",
+ L("https://announcements.bybit.com/en/","Anúncios")+" · "+L("https://t.me/s/Bybit_API_Announcements","Telegram API"),"Alta (confirmado por você em 30/11: nenhuma moeda cobrou FR)"],
+["KuCoin","no","Não paga","—","Não cobrou FR especial em nenhuma moeda",
+ "Não cobrou FR especial em nenhuma moeda listada; sem regra publicada; base interest de 0% desde 24/09/2026 nos perpétuos de ações.","n/a","—",
+ L("https://www.kucoin.com/announcement","Anúncios KuCoin"),"Alta (confirmado por você em 30/11); sem regra oficial escrita"],
+["BingX","no","Não paga","—","Avisos dizem que não participa; GS mostrou FR Special (sem posição real)",
+ "Se pagasse: funding especial único −D/M sobre o nocional (\"Special funding fee\"), comprado recebe, vendido paga. Na prática, os avisos dizem que contratos de ações não participam do dividendo.",
+ "Se aplicasse: 22:00 (20:00 de NY, nov a mar). Ajuste de sistema: reduce-only 21:30, retomada por volta das 22:01; funding de 1 hora a partir das 15:30 de NY.",
+ "Decide caso a caso: sem aviso = sem pagamento. Avisos de COST, JNJ, VLO, VRT (23/11), SKHYNIX, HYUNDAI, NEE (26/11) e GS (30/11) dizem que não participa. Testes: TMUS, SKHYNIX e HYUNDAI não cobrou, mas o funding do short subiu perto do horário da MEXC (≈ 0,52% na SKHYNIX e ≈ 0,24% na HYUNDAI). Em GS (01/12) o histórico de FR mostrou Special −0,5891% às 22:00:01, sem posição real para confirmar. Sem teto; fechar antes anula o recebimento.",
+ L("https://bingx.com/en/support/notice-center/11256997796495","Central de avisos")+" · "+L("https://bingx.com/en/support/articles/18079409985423","Regras"),"Alta nos testes; pode mudar"],
+["OKX","no","Não paga até 06/12","—","Não cobra até 06/12; pequenos dividendos a partir de 07/12",
+ "Até 06/12 não cobra em FR: a FAQ diz que contratos TradFi não distribuem dividendos e não há ajuste; o preço cai na data ex sem compensação. A partir de 07/12 (UTC) ajusta pequenos dividendos em dinheiro por FR pontual: net long recebe, net short paga, sem pausar o trading (até 3%).",
+ "n/a até 06/12.",
+ "Na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve (30/11). Desdobramentos de ações são ajustados (ex.: SNDK em 20/11). Em dividendos muito grandes, avalia caso a caso e pode liquidar e retirar o contrato.",
+ L("https://www.okx.com/en-us/help/stock-perpetuals-faq","FAQ")+" · "+L("https://www.okx.com/en-us/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp","Pequenos dividendos (07/12)"),"Alta (confirmado por você em 30/11); ajuste de dividendos pequenos começa em 07/12 (UTC)"],
+["XT","unk","A confirmar","22:00 da véspera (EUA)","Regra oficial desde 02/12; ainda sem teste depois dela",
+ "FR especial único −D÷M sobre a posição real na liquidação; short paga, long recebe, separado do FR normal, sem entrega de ações; só nos contratos indicados na página de negociação. No anúncio de SKHYNIX: valor = |posição líquida| × valor de face × dividendo por unidade, convertido em USDT pela taxa de 1 hora antes do snapshot; cada contrato liquida sozinho.",
+ "EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 26/11 às 21:00.",
+ "No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). O primeiro teste depois do comunicado é o que confirma.",
+ L(XT_URL,"Comunicado de 02/12")+" · "+L(XT_URL0,"Anúncio SKHYNIX"),"Média: regra oficial lida; sem teste depois dela"],
+["Aster","unk","A confirmar","22:00 da véspera (EUA)","Documentação diz que paga; sem teste",
+ "Funding especial negativo logo após o funding normal, fora dos limites normais: comprado recebe, vendido paga. Dividendo em dinheiro: −D/(M−D). Intervalo de 1 hora e reduce-only 30 min antes.",
+ "EUA: 22:00 da véspera (20:00 de NY, nov a mar). Coreia: 20:00 da véspera (08:00 KST da data ex). Hong Kong: 22:00 da véspera (09:00 HKT). Conversões minhas a partir da documentação.",
+ "Sem teto de taxa nessa liquidação. A página de product releases está parada em setembro de 2025, então não há anúncio por contrato. Sem teste: nenhuma moeda de hoje listada em 30/11.",
+ L("https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures","Documentação"),"Média: só documentação; sem teste"],
+["Phemex","unk","A confirmar","—","Blog diz que não paga; sem teste",
+ "\"Sem pagamento de dividendo separado\"; efeito só via preço.","n/a","Sem teste (nenhuma moeda de hoje listada em 30/11).",
+ L("https://phemex.com/blogs/what-tradfi-futures-are-and-what-they-are-not","Blog Phemex"),"Média: só blog oficial"],
+["trade.xyz / Hyperliquid","unk","A confirmar","—","Termos dizem que não dá dividendo; sem teste",
+ "Sem direito a dividendo; efeito refletido em preço e funding contínuo (horário).","n/a","Sem teste (nenhuma moeda de hoje listada em 30/11).",
+ L("https://docs.trade.xyz/legal-and-disclaimers/perpetuals-risks-and-disclaimers","Termos trade.xyz"),"Média: só termos oficiais"]
+];
+
+/* ---------- calendário ---------- */
 var KEY = "div-checks-v3";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)||"{}"); } catch(e){ return {}; } }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
 var state = load();
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
+var WD = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+function parseTime(t){ var m = /^(\d\d)\/(\d\d)(?:\s*às\s*(\d\d:\d\d))?/.exec(t); return m ? {d:m[1]+"/"+m[2], h:m[3]||""} : {d:"", h:""}; }
+function dayLabel(d){
+  var p = d.split("/"), dt = new Date(2026, +p[1]-1, +p[0]), n = new Date();
+  var today = (n.getDate()===dt.getDate() && n.getMonth()===dt.getMonth());
+  return {name: WD[dt.getDay()]+", "+d, today: today};
+}
 function render(){
-  var tb = document.getElementById("rows"), html = "", n = 0;
-  ROWS.forEach(function(r,i){
-    var done = (state[i] !== undefined) ? !!state[i] : (r[6] === "Já liquidou"); if (done) n++;
-    html += '<tr class="'+(done?'done':'')+'"><td class="chk"><input type="checkbox" data-i="'+i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"></td>'
-      + '<td>'+esc(r[0])+'</td>'
-      + '<td class="'+(r[1].indexOf("Não confirmado")===0?'unk':'')+'">'+esc(r[1])+'</td>'
-      + '<td><strong>'+esc(r[2])+'</strong></td>'
-      + '<td><span class="tag '+esc(r[3])+'">'+esc(r[3])+'</span></td>'
-      + '<td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td><td>'+esc(r[6])+'</td></tr>';
+  var items = ROWS.map(function(r,i){ var t = parseTime(r[1]); return {r:r, i:i, d:t.d, h:t.h}; });
+  function key(d){ return d ? d.slice(3,5)+d.slice(0,2) : "9999"; }
+  var ord = {Bitget:0, MEXC:1, Gate:2, BingX:3, XT:4, Aster:5};
+  items.sort(function(a,b){
+    var x=key(a.d), y=key(b.d); if (x!==y) return x<y?-1:1;
+    if (a.h!==b.h) return a.h<b.h?-1:1;
+    var o1=ord[a.r[3]]===undefined?9:ord[a.r[3]], o2=ord[b.r[3]]===undefined?9:ord[b.r[3]]; if (o1!==o2) return o1-o2;
+    return a.r[2]<b.r[2]?-1:a.r[2]>b.r[2]?1:0;
   });
-  tb.innerHTML = html;
+  var days = [], idx = {};
+  items.forEach(function(it){ if (!(it.d in idx)) { idx[it.d] = days.length; days.push({d:it.d, rows:[]}); } days[idx[it.d]].rows.push(it); });
+  var n = 0, html = "", wk = "";
+  days.forEach(function(g){
+    var lab = g.d ? dayLabel(g.d) : {name:"Sem horário confirmado", today:false};
+    var cnt = {}; g.rows.forEach(function(it){ cnt[it.r[3]] = (cnt[it.r[3]]||0)+1; });
+    var chips = Object.keys(cnt).map(function(b){ return '<span class="tag '+esc(b)+'">'+esc(b)+' · '+cnt[b]+'</span>'; }).join(" ");
+    wk += '<div class="card wk"><b>'+esc(lab.name)+(lab.today?'<span class="today">hoje</span>':'')+'</b>'+chips+'</div>';
+    html += '<div class="day"><h3>'+esc(lab.name)+(lab.today?' <span class="today" style="font-size:11px;background:var(--accent);color:#fff;border-radius:999px;padding:1px 8px">hoje</span>':'')+'</h3><div class="card scroll"><table><thead><tr><th></th><th>Moeda</th><th>Corretora</th><th>Hora</th><th>Dividendo</th><th>Rend. est.</th></tr></thead><tbody>';
+    g.rows.forEach(function(it){
+      var r = it.r, i = it.i;
+      var done = (state[i] !== undefined) ? !!state[i] : (r[6] === "Já liquidou"); if (done) n++;
+      var sub = "ex "+r[0].slice(0,5);
+      if (r[6] !== "Pendente" && r[6] !== "Já liquidou") sub += " · "+r[6];
+      var hora = it.h || "n/c";
+      html += '<tr class="'+(done?'done':'')+'"><td class="chk"><input type="checkbox" data-i="'+i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"></td>'
+        + '<td><strong>'+esc(r[2])+'</strong><small>'+esc(sub)+'</small></td>'
+        + '<td><span class="tag '+esc(r[3])+'">'+esc(r[3])+'</span></td>'
+        + '<td>'+esc(hora)+'</td><td>'+esc(r[4])+'</td><td>'+esc(r[5])+'</td></tr>';
+    });
+    html += '</tbody></table></div></div>';
+  });
+  document.getElementById("days").innerHTML = html;
+  document.getElementById("week").innerHTML = wk;
   document.getElementById("count").textContent = n + " de " + ROWS.length + " liquidados";
 }
-document.getElementById("rows").addEventListener("change", function(e){
+document.getElementById("days").addEventListener("change", function(e){
   var i = e.target.getAttribute("data-i"); if (i===null) return;
   state[i] = e.target.checked; save(state); render();
 });
 document.getElementById("reset").addEventListener("click", function(){ state = {}; save(state); render(); });
+
+/* ---------- links ---------- */
 (function(){
   var h = "";
   LINKS.forEach(function(g){
@@ -280,166 +393,34 @@ document.getElementById("reset").addEventListener("click", function(){ state = {
   });
   document.getElementById("links").innerHTML = h;
 })();
+
+/* ---------- abas ---------- */
 document.querySelectorAll(".tab").forEach(function(b){
   b.addEventListener("click", function(){
     document.querySelectorAll(".tab").forEach(function(t){ t.setAttribute("aria-selected", t===b ? "true":"false"); });
     document.querySelectorAll(".panel").forEach(function(p){ p.hidden = (p.id !== b.getAttribute("data-p")); });
   });
 });
+
+/* ---------- corretoras ---------- */
 (function(){
-  var RES_DET = [
-[
-"MEXC",
-"pay",
-"Paga",
-"Liquidação única como funding especial, com base em snapshot da posição; comprado recebe, vendido paga. Valores aproximados (≈) e rendimento estimado nos anúncios.",
-"01:00 UTC = 22:00 da véspera do ex (reduce-only 21:30, retomada 22:01). Em 26/11 adiantou SKHYNIX e HYUNDAI para 20:00.",
-"Anúncio sai com alguns dias de antecedência; valores podem mudar pelos números oficiais da data ex. Confira o histórico de funding e não conte só com o horário anunciado.",
-"<a href='https://www.mexc.com/pt-BR/announcements/trading-updates' target='_blank' rel='noopener'>Trading updates</a>",
-"Alta (testado por você)"
-],
-[
-"Gate",
-"pay",
-"Paga (Snapshot)",
-"Funding especial por evento sobre a posição líquida (compras e vendas se compensam). Valor = posição líquida × multiplicador × dividendo/ação, na razão 1:1 USD:USDT.",
-"08:00 UTC da própria data ex = 05:00 de Brasília (exceção: SKHYNIX às 21:00 da véspera). Confirmado nos anúncios.",
-"Separado do funding normal. Para não participar, feche antes do horário. Vendido precisa de margem.",
-"<a href='https://www.gate.com/announcements/dividenddistribution' target='_blank' rel='noopener'>Dividend Distribution</a>",
-"Alta"
-],
-[
-"Bitget",
-"pay",
-"Paga (Snapshot)",
-"Dividendo como funding: valor = dividendo/ação × multiplicador × posição líquida, em USDT; lançamento \"Cash Dividend Fee\". O app mostra \"Dividendo / Contagem regressiva\" no lugar do FR. Sem suporte a ETFs dos EUA, ações da Coreia, Japão e Hong Kong e preferenciais dos EUA; ADRs listados nos EUA entram (ex.: SKHY). Os anúncios trazem só o valor por ação (o rendimento % vem da MEXC).",
-"Normalmente 20:00 de NY = 22:00 da véspera (09:00 de UTC+8, nov a mar; 21:00 no horário de verão dos EUA). Às vezes 17:00 de NY = 19:00 (06:00 de UTC+8 em pregão reduzido, ex.: CSX e NOC em 27/11). Vale o horário do anúncio.",
-"Posição aberta na própria data ex não participa. Compra e venda do mesmo UID se compensam. Negociação segue normal. Fins de semana e feriados dos EUA são excluídos da regra T-1. A liquidação começa gradualmente no horário do anúncio.",
-"<a href='https://www.bitget.com/support/sections/360007868532' target='_blank' rel='noopener'>Anúncios Bitget</a> · <a href='https://www.bitget.com/support/articles/12560603884677' target='_blank' rel='noopener'>Regras de liquidação</a>",
-"Alta"
-],
-[
-"Binance",
-"pay",
-"Paga",
-"Special Funding Fee = −D/Mark, sem teto; vendido paga, comprado recebe.",
-"Véspera do ex: reduce-only 21:30 e special funding 22:00 (cronograma de fonte secundária).",
-"—",
-"<a href='https://www.binance.com/en/square/post/392355103382919' target='_blank' rel='noopener'>Anúncio SKHY/SKHYNIX</a>",
-"Alta (confirmado por você em 30/11: cobrou FR às 22:00 em todas as moedas do dia que ela lista)"
-],
-[
-"HTX",
-"pay",
-"Paga",
-"Mecanismo oficial de liquidação de dividendos desde 28/09/2026; FR especial confirmado em 30/11 (fórmula oficial não lida).",
-"22:00 da véspera (confirmado em 30/11).",
-"—",
-"<a href='https://www.htx.com/support/list/360000032161/' target='_blank' rel='noopener'>Avisos HTX</a>",
-"Alta (confirmado por você em 30/11: MCD, WEN e NKE cobraram FR especial)"
-],
-[
-"BloFin",
-"pay",
-"Paga",
-"FR especial confirmado em 30/11 em NKE, MCD e KO; a página do NVDA também mostra Special Dividend Funding em 01/12 às 22:00; um aviso antigo de abril dizia sem direito a dividendos.",
-"22:00 da véspera (confirmado em 30/11).",
-"—",
-"<a href='https://blofin.com/trade/en/futures/NVDA-USDT' target='_blank' rel='noopener'>Página NVDA</a>",
-"Alta nos contratos testados (NKE, MCD, KO)"
-],
-[
-"Bybit",
-"no",
-"Não paga (confirmado)",
-"Sem direito a dividendo; dividendo regular sem ajuste; dividendo especial grande vira ajuste de razão.",
-"n/a",
-"—",
-"<a href='https://announcements.bybit.com/en/' target='_blank' rel='noopener'>Anúncios Bybit</a> · <a href='https://t.me/s/Bybit_API_Announcements' target='_blank' rel='noopener'>Telegram API</a>",
-"Alta (sem direito e confirmado por você em 30/11: nenhuma moeda cobrou FR)"
-],
-[
-"KuCoin",
-"no",
-"Não paga (confirmado)",
-"Não cobrou FR especial em nenhuma moeda listada; sem regra publicada; base interest de 0% desde 24/09/2026 nos perpétuos de ações.",
-"n/a",
-"—",
-"<a href='https://www.kucoin.com/announcement' target='_blank' rel='noopener'>Anúncios KuCoin</a>",
-"Alta (confirmado por você em 30/11); sem regra oficial escrita"
-],
-[
-"BingX",
-"no",
-"Não paga (seus testes)",
-"Se pagasse: funding especial único −D/M sobre o nocional (\"Special funding fee\"), comprado recebe, vendido paga. Na prática, os avisos dizem que contratos de ações não participam do dividendo.",
-"Se aplicasse: 22:00 (20:00 de NY, nov a mar). Ajuste de sistema: reduce-only 21:30, retomada por volta das 22:01; funding de 1 hora a partir das 15:30 de NY.",
-"Decide caso a caso: sem aviso = sem pagamento. Os avisos de COST, JNJ, VLO, VRT (23/11), SKHYNIX, HYUNDAI, NEE (26/11) e GS (30/11) dizem que não participa e trazem só ajuste de sistema. Testes: TMUS, SKHYNIX e HYUNDAI não cobrou, mas o funding do short subiu perto do horário da MEXC (≈ 0,52% na SKHYNIX e ≈ 0,24% na HYUNDAI). Em GS (01/12) o histórico de FR mostrou Special −0,5891% às 22:00:01, sem posição real para confirmar. Sem teto de taxa; fechar antes anula o recebimento.",
-"<a href='https://bingx.com/en/support/notice-center/11256997796495' target='_blank' rel='noopener'>Central de avisos</a> · <a href='https://bingx.com/en/support/articles/18079409985423' target='_blank' rel='noopener'>Regras de ajuste de dividendo</a>",
-"Alta nos testes; pode mudar"
-],
-[
-"OKX",
-"no",
-"Não paga até 06/12",
-"Até 06/12 não cobra em FR: a FAQ diz que contratos TradFi não distribuem dividendos e não há ajuste; o preço cai na data ex sem compensação. A partir de 07/12 (UTC) a OKX ajusta pequenos dividendos em dinheiro por FR pontual: net long recebe, net short paga, sem pausar o trading (até 3%).",
-"n/a até 06/12.",
-"Na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve (30/11). Desdobramentos de ações são ajustados (ex.: SNDK em 20/11). Em dividendos muito grandes, avalia caso a caso e pode liquidar e retirar o contrato.",
-"<a href='https://www.okx.com/en-us/help/stock-perpetuals-faq' target='_blank' rel='noopener'>FAQ OKX</a> · <a href='https://www.okx.com/en-us/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp' target='_blank' rel='noopener'>Pequenos dividendos (07/12)</a>",
-"Alta (confirmado por você em 30/11); a OKX informa que o ajuste de dividendos pequenos começa em 07/12 (UTC)"
-],
-[
-"Aster",
-"unk",
-"Não confirmado (documentação diz que paga)",
-"Funding especial negativo logo após o funding normal, fora dos limites normais: comprado recebe, vendido paga. Dividendo em dinheiro: −D/(M−D). Intervalo de 1 hora e reduce-only 30 min antes.",
-"EUA: 22:00 da véspera (20:00 de NY, nov a mar). Coreia: 20:00 da véspera (08:00 KST da data ex). Hong Kong: 22:00 da véspera (09:00 HKT). Conversões minhas a partir da documentação.",
-"Sem teto de taxa nessa liquidação. A página de product releases está parada em setembro de 2025, então não há anúncio por contrato. Sem teste: nenhuma moeda de hoje listada em 30/11.",
-"<a href='https://docs.asterdex.com/trading/perpetuals/dividend-introduction-for-equity-perpetual-futures' target='_blank' rel='noopener'>Documentação</a> · <a href='https://docs.asterdex.com/trading/product-releases' target='_blank' rel='noopener'>Product releases</a>",
-"Média: só documentação; sem teste"
-],
-[
-"Phemex",
-"unk",
-"Não confirmado (blog diz que não paga)",
-"\"Sem pagamento de dividendo separado\"; efeito só via preço.",
-"n/a",
-"Sem teste (nenhuma moeda de hoje listada em 30/11).",
-"<a href='https://phemex.com/blogs/what-tradfi-futures-are-and-what-they-are-not' target='_blank' rel='noopener'>Blog Phemex</a>",
-"Média: só blog oficial"
-],
-[
-"trade.xyz / Hyperliquid",
-"unk",
-"Não confirmado (termos dizem que não paga)",
-"Sem direito a dividendo; efeito refletido em preço e funding contínuo (horário).",
-"n/a",
-"Sem teste (nenhuma moeda de hoje listada em 30/11).",
-"<a href='https://docs.trade.xyz/legal-and-disclaimers/perpetuals-risks-and-disclaimers' target='_blank' rel='noopener'>Termos trade.xyz</a>",
-"Média: só termos oficiais"
-],
-[
-"XT",
-"unk",
-"Regra oficial desde 02/12 (a confirmar em teste)",
-"FR especial único −D÷M sobre a posição real na liquidação; short paga, long recebe, separado do FR normal, sem entrega de ações; só nos contratos indicados na página de negociação. No anúncio de SKHYNIX: valor = |posição líquida| × valor de face × dividendo por unidade, convertido em USDT pela taxa de 1 hora antes do snapshot; cada contrato liquida sozinho.",
-"EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 00:00 UTC de 27/11 = 26/11 às 21:00.",
-"No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). O primeiro teste depois do comunicado é o que confirma.",
-"<a href='https://xtsupport.zendesk.com/hc/en-us/articles/64967087174425-XT-Announcement-on-the-Cash-Dividend-Adjustment-Mechanism-for-Stock-Perpetual-Futures' target='_blank' rel='noopener'>Comunicado de 02/12</a> · <a href='https://xtsupport.zendesk.com/hc/en-us/articles/64708008101529-XT-Announcement-on-Reduce-Only-Mode-and-Dividend-Settlement-for-SKHYNIXUSDT-and-SKHYUSDT-Perpetual-Futures' target='_blank' rel='noopener'>Anúncio SKHYNIX e SKHY</a>",
-"Média: regra oficial lida; ainda sem teste depois dela"
-]
-];
-  function resEsc(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
-  function resRender(f){
+  var COL = [["pay","Paga","comprado recebe · bom para o long"],["no","Não paga","vendido não paga · bom para o short"],["unk","A confirmar","teste com posição pequena"]];
+  document.getElementById("cols").innerHTML = COL.map(function(c){
+    var it = RES_DET.filter(function(r){ return r[1]===c[0]; }).map(function(r){ return '<div class="item"><b>'+esc(r[0])+'</b><span>'+esc(r[4])+'</span></div>'; }).join("");
+    return '<div class="card col '+c[0]+'"><h3>'+c[1]+'<small>'+c[2]+'</small></h3>'+it+'</div>';
+  }).join("");
+  function field(t, v, raw){ return '<div><h4>'+t+'</h4><p>'+(raw ? v : esc(v))+'</p></div>'; }
+  function draw(f){
     document.getElementById("rdet").innerHTML = RES_DET.filter(function(r){ return f==="todas" || r[1]===f; }).map(function(r){
-      return '<tr><td><strong>'+resEsc(r[0])+'</strong></td><td><span class="b '+r[1]+'">'+resEsc(r[2])+'</span></td><td>'+resEsc(r[3])+'</td><td>'+resEsc(r[4])+'</td><td>'+resEsc(r[5])+'</td><td>'+r[6]+'</td><td>'+resEsc(r[7])+'</td></tr>';
+      return '<details class="brk"><summary><span class="nm">'+esc(r[0])+'</span><span><span class="b '+r[1]+'">'+esc(r[2])+'</span></span><span class="rs">'+esc(r[4])+'</span></summary>'
+        + '<div class="det">'+field("Como funciona", r[5])+field("Horário (Brasília)", r[6])+field("Atenção", r[7])+field("Fonte", r[8], true)+field("Certeza", r[9])+'</div></details>';
     }).join("");
   }
-  resRender("todas");
+  draw("todas");
   document.getElementById("rsel").addEventListener("click", function(e){
     var f = e.target.getAttribute("data-f"); if (!f) return;
     document.querySelectorAll("#rsel button").forEach(function(b){ b.setAttribute("aria-pressed", b===e.target ? "true":"false"); });
-    resRender(f);
+    draw(f);
   });
 })();
 render();
