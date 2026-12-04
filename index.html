@@ -117,7 +117,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">03/12 a 10/12/2026 · horários de Brasília (UTC-3) · leitura de 03/12</p>
+    <p class="sub" id="sub">04/12 a 11/12/2026 · horários de Brasília (UTC-3) · leitura de 04/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -144,12 +144,12 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Fontes lidas em 03/12: Gate, Bitget (WebFetch) e MEXC páginas 1 a 3, BingX e XT (Chrome). Ações coreanas não têm dividendo por regra na Bitget.</li>
-        <li>Saíram da tabela os eventos de 02/12 ou antes. Já liquidou hoje: Gate HD, LIN, QCOM, STRC e ZM (05:00).</li>
-        <li>Bitget GOOGL, UNH e ADI: data ex 07/12, liquidação 04/12 às 22:00 (anúncio de 02/12). Sem rendimento % na Bitget; uso o da MEXC quando existe ("ref. MEXC").</li>
-        <li>Gate: 05:00 na própria data ex. MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01).</li>
-        <li>BingX: sem linha na janela (os avisos até 01/12 são de liquidações já passadas). XT: sem aviso de contrato; comunicado geral de 02/12 em Resumo das corretoras.</li>
-        <li>Sem anúncio até hoje: data ex a partir de 07/12 em Gate e MEXC e qualquer data ex de 08/12 a 10/12 nas demais.</li>
+        <li>Fontes lidas em 04/12: Gate, Bitget, MEXC (páginas 1 a 3), BingX, XT e Aster, todas pelo Chrome. Sem fonte não lida hoje.</li>
+        <li>Saíram da tabela os eventos liquidados antes de hoje (Gate de 03/12; MEXC e Bitget com liquidação em 03/12 às 22:00). Já liquidou hoje: Gate 04/12 às 05:00 (BAC, EBAY, KMB, PEP, PYPL, STRC e WDC).</li>
+        <li>Bitget GOOGL, UNH e ADI: data ex 07/12, liquidação 04/12 às 22:00 (anúncio de 02/12). Sem outro anúncio novo da Bitget; ela não traz rendimento %, uso o da MEXC ("ref. MEXC").</li>
+        <li>Gate: 05:00 na própria data ex (anúncios de 04/12 para 07, 08 e 09/12). MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01); a data ex aqui é o dia seguinte à liquidação. MEXC HK0992 (Lenovo): o anúncio não informa a data ex, a de 09/12 é inferida.</li>
+        <li>BingX: último aviso de ajuste é de 01/12 (HD, ZM), de liquidação já passada; sem aviso na janela, sem linha. XT: sem aviso de contrato na janela (só o comunicado geral de 02/12 e um aviso de lançamento de 03/12); a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: último aviso de dividendo é de SKHY (27/11); o de NVDA (30/11) é de bStocks à vista; sem linha.</li>
+        <li>Sem anúncio até hoje: Gate para data ex de 10/12 e 11/12; Bitget para data ex de 08/12 a 11/12; MEXC para data ex a partir de 12/12; BingX, XT e Aster em toda a janela.</li>
         <li>Rend. est. é a estimativa não anualizada dos anúncios da MEXC. Suas marcações ficam só neste navegador.</li>
       </ul>
     </details>
@@ -233,15 +233,21 @@
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
 /* Gate: liquidação 08:00 UTC = 05:00 de Brasília na data ex */
-[["03/12/2026","03/12",[["HD","2,33"],["LIN","1,60"],["QCOM","0,92"],["STRC","0,04"],["ZM","0,25"]],"Já liquidou"],
- ["04/12/2026","04/12",[["BAC","0,32"],["EBAY","0,31"],["KMB","1,28"],["PEP","1,48"],["PYPL","0,14"],["STRC","0,10"],["WDC","0,175"]]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[3]); }); });
-/* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior */
-["WDC:0,17","BAC:0,32","PYPL:0,14","EBAY:0,31","KMB:1,28","PEP:1,48"].forEach(function(s){ var p=s.split(":"); add("04/12/2026","03/12 às 22:00 (confirmado)",p[0],"Bitget","US$ "+p[1],"—"); });
+var REF = {WDC:"0,06",PYPL:"0,24",BAC:"0,66",PEP:"1,04",KMB:"1,18",EBAY:"0,27"};
+[["04/12/2026","04/12",[["BAC","0,32"],["EBAY","0,31"],["KMB","1,28"],["PEP","1,48"],["PYPL","0,14"],["STRC","0,10"],["WDC","0,175"]],"Já liquidou"],
+ ["07/12/2026","07/12",[["STRC","0,03"],["GOOGL","0,22"],["UNH","2,32"],["ADI","1,10"]]],
+ ["08/12/2026","08/12",[["STRC","0,03"],["BMNR","0,01"]]],
+ ["09/12/2026","09/12",[["STRC","0,04"],["XP","0,46"],["AMKR","0,08436"],["PBR","0,408139"],["NXPI","1,014"],["HPE","0,17"]]]
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], REF[c[0]] && g[0]==="04/12/2026" ? "≈ "+REF[c[0]]+"% (ref. MEXC)" : "—", g[3]); }); });
+/* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior (04/12 já liquidou em 03/12 e saiu) */
 ["GOOGL:0,22","UNH:2,32","ADI:1,10"].forEach(function(s){ var p=s.split(":"); add("07/12/2026","04/12 às 22:00 (confirmado)",p[0],"Bitget","US$ "+p[1],"—"); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
-[ ["04/12/2026","03/12",[["WDC","0,175","0,06"],["PYPL","0,14","0,24"],["BAC","0,32","0,66"],["PEP","1,48","1,04"],["WM","0,945","0,38"],["KMB","1,28","1,18"],["GMSTOCK (GM)","0,18","0,21"],["UNP","1,42","0,48"],["EBAY","0,31","0,27"],["ELV","1,72","0,44"],["TPR","0,4625","0,35"],["TT","1,05","0,25"]]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%"); }); });
+[ ["07/12/2026","06/12",[["GOOGL","0,22","0,08"],["UNH","2,32","0,65"],["ADI","1,1","0,31"]]],
+  ["08/12/2026","07/12",[["BMNR","0,01","0,07"],["BLK","5,73","0,49"],["ROST","0,445","0,22"]]],
+  ["09/12/2026","08/12",[["HPE","0,17","0,36"],["NXPI","1,014","0,39"],["HPQ","0,31","0,99"],["PBR","0,4277","2,61"],["XP","0,46","2,86"],["HK0992 (Lenovo)","0,0115","0,06"]]],
+  ["10/12/2026","09/12",[["TSM","1,107","0,30"],["OXY","0,28","0,50"],["GPN","0,25","0,26"],["TSMC","0,2125","0,30"]]],
+  ["11/12/2026","10/12",[["WMT","0,2475","0,20"],["BKNG","0,42","0,28"],["CB","1,02","0,27"],["ADP","1,9","0,60"],["CMESTOCK","1,3","0,40"],["WMB","0,525","0,72"],["DKS","1,25","0,86"],["KBLAM","0,0357","1,08"]]]
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", c[0]==="HK0992 (Lenovo)" ? "Data ex não informada no anúncio (inferida)" : undefined); }); });
 /* BingX: sem aviso na janela */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 
@@ -251,15 +257,18 @@ var LINKS = [];
   var M = "https://www.mexc.com/pt-BR/announcements/article/mexc-cash-dividend-settlement-for-";
   var B = "https://www.bitget.com/support/articles/";
   var SRC = [
-    ["Gate","03/12","Anúncio de 30/11: STRC, LIN, QCOM, ZM e HD",G+"103046",["STRC","LIN","QCOM","ZM","HD"]],
     ["Gate","04/12","Anúncio de 30/11: STRC, WDC, EBAY, BAC, PYPL, KMB e PEP",G+"103057",["STRC","WDC","EBAY","BAC","PYPL","KMB","PEP"]],
-    ["Bitget","04/12","Anúncio de 30/11: BAC, EBAY, WDC, KMB, PYPL e PEP (liquidação 04/12 às 09:00 de UTC+8)",B+"12560603902035",["BAC","EBAY","WDC","KMB","PYPL","PEP"]],
+    ["Gate","07/12","Anúncio de 04/12: STRC, GOOGL, UNH e ADI",G+"103168",["STRC","GOOGL","UNH","ADI"]],
+    ["Gate","08/12","Anúncio de 04/12: STRC e BMNR",G+"103165",["STRC","BMNR"]],
+    ["Gate","09/12","Anúncio de 04/12: STRC, XP, AMKR, PBR, NXPI e HPE",G+"103169",["STRC","XP","AMKR","PBR","NXPI","HPE"]],
     ["Bitget","07/12","Anúncio de 02/12: GOOGL, UNH e ADI (liquidação 05/12 às 09:00 de UTC+8 = 04/12 às 22:00 de Brasília)",B+"12560603902135",["GOOGL","UNH","ADI"]],
-    ["MEXC","04/12","Anúncio MEXC: liquidação em 03/12 às 22:00 (WDC, PYPL, BAC, PEP, WM)",M+"wdcusdt-pyplusdt-and-3-other-stock-futures-17827791539983",["WDC","PYPL","BAC","PEP","WM"]],
-    ["MEXC","04/12","Anúncio MEXC: liquidação em 03/12 às 22:00 (KMB, GM, UNP, EBAY, ELV)",M+"kmbusdt-gmstockusdt-and-3-other-stock-futures-17827791539984",["KMB","GMSTOCK (GM)","UNP","EBAY","ELV"]],
-    ["MEXC","04/12","Anúncio MEXC: liquidação em 03/12 às 22:00 (TPR, TT)",M+"tpr-and-tt-stock-futures-17827791539985",["TPR","TT"]]
+    ["MEXC","07/12","Anúncio MEXC: liquidação em 06/12 às 22:00 (GOOGL, UNH, ADI)",M+"googl-unh-and-adi-stock-futures-17827791540115",["GOOGL","UNH","ADI"]],
+    ["MEXC","08/12","Anúncio MEXC: liquidação em 07/12 às 22:00 (BMNR, BLK, ROST)",M+"bmnr-blk-and-rost-stock-futures-17827791540116",["BMNR","BLK","ROST"]],
+    ["MEXC","09/12","Anúncio MEXC: liquidação em 08/12 às 22:00 (HPE, NXPI, HPQ, PBR, XP, Lenovo)",M+"hpe-nxpi-and-4-other-stock-futures-17827791540117",["HPE","NXPI","HPQ","PBR","XP","HK0992 (Lenovo)"]],
+    ["MEXC","10/12","Anúncio MEXC: liquidação em 09/12 às 22:00 (TSM, OXY, GPN, TSMC)",M+"tsm-oxy-and-2-other-stock-futures-17827791540118",["TSM","OXY","GPN","TSMC"]],
+    ["MEXC","11/12","Anúncio MEXC: liquidação em 10/12 às 22:00 (WMT, BKNG, CB, ADP, CMESTOCK, WMB, DKS, KBLAM)",M+"wmt-bkng-and-6-other-stock-futures-17827791540119",["WMT","BKNG","CB","ADP","CMESTOCK","WMB","DKS","KBLAM"]]
   ];  SRC.forEach(function(s){ s[4].forEach(function(c){
-    var ex = (c==="STRC") ? "03/12 a 04/12" : s[1];
+    var ex = s[1];
     var g = LINKS.filter(function(x){ return x[0]===c && x[1]===ex; })[0];
     if (!g) { g = [c, ex, []]; LINKS.push(g); }
     g[2].push([s[0], s[2], s[3]]);
