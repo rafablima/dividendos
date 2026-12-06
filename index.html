@@ -117,7 +117,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">05/12 a 12/12/2026 · horários de Brasília (UTC-3) · leitura de 05/12</p>
+    <p class="sub" id="sub">06/12 a 13/12/2026 · horários de Brasília (UTC-3) · leitura de 06/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -144,12 +144,12 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Fontes lidas em 05/12: Gate e Bitget por WebFetch; MEXC (páginas 1 a 3), BingX, XT e Aster pelo Chrome. Sem fonte não lida hoje (a primeira tentativa do dia falhou por Chrome desconectado; a segunda leu tudo). A lista da Bitget não mostrava anúncio posterior a 02/12.</li>
-        <li>Saíram da tabela os eventos liquidados antes de hoje (Gate de 04/12 às 05:00 e Bitget de 04/12 às 22:00). Nada liquida hoje (05/12) nas corretoras lidas; a próxima liquidação é a da MEXC em 06/12 às 22:00.</li>
-        <li>Bitget GOOGL, UNH e ADI (data ex 07/12, liquidação 04/12 às 22:00, anúncio de 02/12) já liquidaram e saíram da tabela; o link do anúncio continua na aba 2. Sem outro anúncio novo da Bitget.</li>
+        <li>Fontes lidas em 06/12: Gate, Bitget, MEXC (páginas 1 a 3), BingX, XT e Aster, todas pelo Chrome (o WebFetch pediu permissão e não foi usado). Sem fonte não lida hoje. Gate sem anúncio novo desde 04/12; Bitget com 2 anúncios novos (BMNR e AMKR/XP/PBR/HPQ/HPE); MEXC sem anúncio novo.</li>
+        <li>Nenhum evento liquidou antes de hoje (06/12) que ainda estivesse na tabela. Nada liquida hoje de manhã; a liquidação de hoje é a da MEXC (GOOGL, UNH e ADI) às 22:00 de Brasília.</li>
+        <li>Bitget GOOGL, UNH e ADI (data ex 07/12) já liquidaram em 04/12 às 22:00 e saíram da tabela; o link continua na aba 2. Bitget: 22:00 da véspera (09:00 de UTC+8 da data ex); preços dos anúncios arredondados (AMKR 0,08; PBR 0,40), sem rendimento próprio.</li>
         <li>Gate: 05:00 na própria data ex (anúncios de 04/12 para 07, 08 e 09/12). MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01); a data ex aqui é o dia seguinte à liquidação. MEXC HK0992 (Lenovo): o anúncio não informa a data ex, a de 09/12 é inferida.</li>
-        <li>BingX: último aviso de ajuste é de 01/12 (HD, ZM), de liquidação já passada; sem aviso na janela, sem linha. XT: sem aviso de contrato na janela (só o comunicado geral de 02/12 e um aviso de lançamento de 03/12); a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: último aviso de dividendo é de SKHY (27/11); o de NVDA (30/11) é de bStocks à vista; sem linha.</li>
-        <li>Sem anúncio até hoje: Gate para data ex de 10/12 a 12/12; Bitget para data ex de 08/12 a 12/12; MEXC para data ex a partir de 12/12; BingX, XT e Aster em toda a janela.</li>
+        <li>BingX: último aviso de ajuste é de 01/12 (HD, ZM), de liquidação já passada; sem aviso na janela, sem linha. XT: sem aviso de contrato na janela (só o comunicado geral de 02/12 e um aviso de lançamento de 03/12); a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: último aviso de dividendo é de SKHY (27/11), e a lista de 06/12 não mostra aviso novo; o de NVDA (30/11) é de bStocks à vista; sem linha.</li>
+        <li>Sem anúncio até hoje: Gate para data ex de 10/12 a 13/12; Bitget para data ex de 10/12 a 13/12; MEXC para data ex a partir de 12/12; BingX, XT e Aster em toda a janela.</li>
         <li>Rend. est. é a estimativa não anualizada dos anúncios da MEXC. Suas marcações ficam só neste navegador.</li>
       </ul>
     </details>
@@ -240,6 +240,9 @@ var REF = {};
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], REF[c[0]] && g[0]==="04/12/2026" ? "≈ "+REF[c[0]]+"% (ref. MEXC)" : "—", g[3]); }); });
 /* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior (04/12 já liquidou em 03/12 e saiu) */
 /* Bitget GOOGL, UNH e ADI liquidaram em 04/12 às 22:00 e saíram */
+[ ["08/12/2026","07/12",[["BMNR","0,01"]]],
+  ["09/12/2026","08/12",[["XP","0,46"],["AMKR","0,08"],["HPE","0,17"],["PBR","0,40"],["HPQ","0,31"]]]
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—"); }); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
 [ ["07/12/2026","06/12",[["GOOGL","0,22","0,08"],["UNH","2,32","0,65"],["ADI","1,1","0,31"]]],
   ["08/12/2026","07/12",[["BMNR","0,01","0,07"],["BLK","5,73","0,49"],["ROST","0,445","0,22"]]],
@@ -259,6 +262,8 @@ var LINKS = [];
     ["Gate","07/12","Anúncio de 04/12: STRC, GOOGL, UNH e ADI",G+"103168",["STRC","GOOGL","UNH","ADI"]],
     ["Gate","08/12","Anúncio de 04/12: STRC e BMNR",G+"103165",["STRC","BMNR"]],
     ["Gate","09/12","Anúncio de 04/12: STRC, XP, AMKR, PBR, NXPI e HPE",G+"103169",["STRC","XP","AMKR","PBR","NXPI","HPE"]],
+    ["Bitget","08/12","Anúncio de 04/12: BMNR (liquidação 08/12 às 09:00 de UTC+8 = 07/12 às 22:00 de Brasília)",B+"12560603902338",["BMNR"]],
+    ["Bitget","09/12","Anúncio de 05/12: AMKR, XP, PBR, HPQ e HPE (liquidação 09/12 às 09:00 de UTC+8 = 08/12 às 22:00 de Brasília)",B+"12560603902371",["XP","AMKR","HPE","PBR","HPQ"]],
     ["Bitget","07/12","Anúncio de 02/12: GOOGL, UNH e ADI (liquidação 05/12 às 09:00 de UTC+8 = 04/12 às 22:00 de Brasília)",B+"12560603902135",["GOOGL","UNH","ADI"]],
     ["MEXC","07/12","Anúncio MEXC: liquidação em 06/12 às 22:00 (GOOGL, UNH, ADI)",M+"googl-unh-and-adi-stock-futures-17827791540115",["GOOGL","UNH","ADI"]],
     ["MEXC","08/12","Anúncio MEXC: liquidação em 07/12 às 22:00 (BMNR, BLK, ROST)",M+"bmnr-blk-and-rost-stock-futures-17827791540116",["BMNR","BLK","ROST"]],
