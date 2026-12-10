@@ -117,7 +117,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">09/12 a 16/12/2026 · horários de Brasília (UTC-3) · leitura de 09/12</p>
+    <p class="sub" id="sub">10/12 a 17/12/2026 · horários de Brasília (UTC-3) · leitura de 10/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -144,13 +144,13 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Fontes lidas em 09/12 (08:40 de Brasília): Gate (lista, sem anúncio novo desde 07/12), Bitget (lista e 2 anúncios novos), MEXC (páginas 1 a 3, sem anúncio novo), BingX (central de avisos; o aviso mais novo continua sendo o de 07/12, sobre segurança), XT (API da central de ajuda) e Aster (lista de anúncios), todas pelo Chrome (o WebFetch não foi autorizado). Nenhuma fonte ficou sem leitura.</li>
-        <li>Novos desde ontem: Bitget anunciou em 07/12 BKNG (US$ 0,42) e WMT (US$ 0,24), ex 11/12, com liquidação em 10/12 às 22:00; e em 08/12 META (US$ 0,52), ex 14/12 (segunda), com liquidação na sexta 11/12 às 22:00 (T-1). Saíram da tabela os eventos que liquidaram antes de hoje: Gate BMNR e STRC (08/12), MEXC e Bitget de 07/12 e 08/12 (BMNR, BLK, ROST, HPE, NXPI, HPQ, PBR, XP, AMKR e Lenovo). Os links continuam na aba 2.</li>
-        <li>Já liquidou hoje (09/12): Gate STRC, XP, AMKR, PBR, NXPI e HPE às 05:00. Falta hoje: MEXC TSM, OXY, GPN e TSMC e Bitget OXY e TSM, todos às 22:00 (data ex 10/12).</li>
-        <li>Gate: 05:00 na própria data ex. MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01); a data ex aqui é o dia seguinte à liquidação. Bitget: 22:00 da véspera (09:00 de UTC+8 da data ex), valores dos anúncios arredondados, sem rendimento próprio. TSM: Gate 1,06012 e Bitget 1,06; a MEXC lista 1,107 (valores como nos anúncios de cada uma). WMT: Gate 0,2475 e Bitget 0,24.</li>
-        <li>BingX: último aviso de ajuste de ações é de 01/12 (HD, ZM), de liquidação já passada; sem aviso na janela, sem linha. XT: sem aviso de contrato na janela (só o comunicado geral de 02/12 e avisos de lançamento de 08 e 09/12); a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso de dividendo na lista de 09/12; sem linha.</li>
+        <li>Fontes lidas em 10/12 (cerca de 08:00 de Brasília), todas pelo Chrome (o WebFetch não foi autorizado): Gate (lista, 1 anúncio novo: MUU), Bitget (lista, sem anúncio novo desde META de 08/12), MEXC (páginas 1 a 3, sem anúncio de dividendo), BingX (central de avisos, aba Product Updates: o aviso mais novo é de 08/12, sobre COHX, sem relação com dividendos), XT (API da central de ajuda: só lançamentos de contratos de 08 e 09/12) e Aster (lista de anúncios: sem aviso de dividendo). Nenhuma fonte ficou sem leitura.</li>
+        <li>Novo desde ontem: Gate anunciou hoje o MUU (ETF Direxion Daily MU Bull 2X, MUUUSDT), US$ 0,49981, ex 10/12, liquidação às 05:00 de hoje (já liquidou). Saíram da tabela os eventos que liquidaram antes de hoje: Gate de 09/12 (STRC, XP, AMKR, PBR, NXPI, HPE) e MEXC e Bitget de 09/12 às 22:00 (TSM, OXY, GPN, TSMC). Os links continuam na aba 2.</li>
+        <li>Já liquidou hoje (10/12): Gate STRC, TSM, OXY e MUU às 05:00. Falta hoje às 22:00 (data ex 11/12): Bitget BKNG e WMT e MEXC WMT, BKNG, CB, ADP, CMESTOCK, WMB, DKS e KBLAM. A Gate liquida STRC, BKNG e WMT amanhã às 05:00.</li>
+        <li>Gate: 05:00 na própria data ex. MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01); a data ex aqui é o dia seguinte à liquidação. Bitget: 22:00 da véspera (09:00 de UTC+8 da data ex), valores dos anúncios arredondados, sem rendimento próprio. WMT: Gate 0,2475 e Bitget 0,24. As linhas da MEXC de hoje à noite são de leitura anterior (os anúncios não aparecem mais nas páginas 1 a 3 da lista), não reverificadas hoje.</li>
+        <li>BingX: último aviso de ajuste de ações é de 01/12 (HD, ZM), de liquidação já passada; sem aviso na janela, sem linha. XT: sem aviso de contrato na janela (só o comunicado geral de 02/12 e avisos de lançamento de 08 e 09/12); a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso de dividendo na lista de 10/12; sem linha.</li>
         <li>Sem anúncio até hoje: Gate e Bitget para data ex a partir de 12/12 (Bitget já tem META em 14/12); MEXC para data ex a partir de 12/12 (inclui META); BingX, XT e Aster em toda a janela.</li>
-        <li>Rend. est. é a estimativa não anualizada dos anúncios da MEXC. Suas marcações ficam só neste navegador.</li>
+        <li>Rend. est. é a estimativa não anualizada dos anúncios da MEXC (TSM e OXY de hoje usam a referência da MEXC de ontem). Suas marcações ficam só neste navegador.</li>
       </ul>
     </details>
   </section>
@@ -233,20 +233,17 @@
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
 /* Gate: liquidação 08:00 UTC = 05:00 de Brasília na data ex */
-var REF = {};
-[["09/12/2026","09/12",[["STRC","0,04"],["XP","0,46"],["AMKR","0,08436"],["PBR","0,408139"],["NXPI","1,014"],["HPE","0,17"]],"Já liquidou"],
- ["10/12/2026","10/12",[["STRC","0,03"],["TSM","1,06012"],["OXY","0,28"]]],
+var REF = {TSM:"0,30",OXY:"0,50"};
+[["10/12/2026","10/12",[["STRC","0,03"],["TSM","1,06012"],["OXY","0,28"],["MUU","0,49981"]],"Já liquidou"],
  ["11/12/2026","11/12",[["STRC","0,1"],["BKNG","0,42"],["WMT","0,2475"]]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], REF[c[0]] && g[0]==="04/12/2026" ? "≈ "+REF[c[0]]+"% (ref. MEXC)" : "—", g[3]); }); });
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], REF[c[0]] && g[0]==="10/12/2026" ? "≈ "+REF[c[0]]+"% (ref. MEXC)" : "—", g[3]); }); });
 /* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior (04/12 já liquidou em 03/12 e saiu) */
 /* Bitget GOOGL, UNH e ADI liquidaram em 04/12 às 22:00 e saíram */
-[ ["10/12/2026","09/12",[["OXY","0,28"],["TSM","1,06"]]],
-  ["11/12/2026","10/12",[["BKNG","0,42"],["WMT","0,24"]]],
+[ ["11/12/2026","10/12",[["BKNG","0,42"],["WMT","0,24"]]],
   ["14/12/2026","11/12",[["META","0,52"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—"); }); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
-[ ["10/12/2026","09/12",[["TSM","1,107","0,30"],["OXY","0,28","0,50"],["GPN","0,25","0,26"],["TSMC","0,2125","0,30"]]],
-  ["11/12/2026","10/12",[["WMT","0,2475","0,20"],["BKNG","0,42","0,28"],["CB","1,02","0,27"],["ADP","1,9","0,60"],["CMESTOCK","1,3","0,40"],["WMB","0,525","0,72"],["DKS","1,25","0,86"],["KBLAM","0,0357","1,08"]]]
+[ ["11/12/2026","10/12",[["WMT","0,2475","0,20"],["BKNG","0,42","0,28"],["CB","1,02","0,27"],["ADP","1,9","0,60"],["CMESTOCK","1,3","0,40"],["WMB","0,525","0,72"],["DKS","1,25","0,86"],["KBLAM","0,0357","1,08"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", c[0]==="HK0992 (Lenovo)" ? "Data ex não informada no anúncio (inferida)" : undefined); }); });
 /* BingX: sem aviso na janela */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
@@ -257,14 +254,12 @@ var LINKS = [];
   var M = "https://www.mexc.com/pt-BR/announcements/article/mexc-cash-dividend-settlement-for-";
   var B = "https://www.bitget.com/support/articles/";
   var SRC = [
-    ["Gate","09/12","Anúncio de 04/12: STRC, XP, AMKR, PBR, NXPI e HPE",G+"103169",["STRC","XP","AMKR","PBR","NXPI","HPE"]],
     ["Gate","10/12","Anúncio de 07/12: STRC, TSM e OXY",G+"103191",["STRC","TSM","OXY"]],
+    ["Gate","10/12","Anúncio de 10/12: MUU (ETF Direxion Daily MU Bull 2X; liquidação 10/12 às 08:00 UTC = 05:00 de Brasília)",G+"103245",["MUU"]],
     ["Gate","11/12","Anúncio de 07/12: STRC, BKNG e WMT",G+"103190",["STRC","BKNG","WMT"]],
     ["Bitget","14/12","Anúncio de 08/12: META (liquidação 12/12 às 09:00 de UTC+8 = 11/12 às 22:00 de Brasília; data ex 14/12)",B+"12560603902650",["META"]],
     ["Bitget","11/12","Anúncio de 07/12: BKNG e WMT (liquidação 11/12 às 09:00 de UTC+8 = 10/12 às 22:00 de Brasília)",B+"12560603902557",["BKNG","WMT"]],
     ["Bitget","10/12","Anúncio de 06/12: OXY e TSM (liquidação 10/12 às 09:00 de UTC+8 = 09/12 às 22:00 de Brasília)",B+"12560603902385",["OXY","TSM"]],
-    ["Bitget","09/12","Anúncio de 05/12: AMKR, XP, PBR, HPQ e HPE (liquidação 09/12 às 09:00 de UTC+8 = 08/12 às 22:00 de Brasília)",B+"12560603902371",["XP","AMKR","HPE","PBR","HPQ"]],
-    ["MEXC","09/12","Anúncio MEXC: liquidação em 08/12 às 22:00 (HPE, NXPI, HPQ, PBR, XP, Lenovo)",M+"hpe-nxpi-and-4-other-stock-futures-17827791540117",["HPE","NXPI","HPQ","PBR","XP","HK0992 (Lenovo)"]],
     ["MEXC","10/12","Anúncio MEXC: liquidação em 09/12 às 22:00 (TSM, OXY, GPN, TSMC)",M+"tsm-oxy-and-2-other-stock-futures-17827791540118",["TSM","OXY","GPN","TSMC"]],
     ["MEXC","11/12","Anúncio MEXC: liquidação em 10/12 às 22:00 (WMT, BKNG, CB, ADP, CMESTOCK, WMB, DKS, KBLAM)",M+"wmt-bkng-and-6-other-stock-futures-17827791540119",["WMT","BKNG","CB","ADP","CMESTOCK","WMB","DKS","KBLAM"]]
   ];  SRC.forEach(function(s){ s[4].forEach(function(c){
