@@ -129,10 +129,6 @@
 
   <section class="panel" id="p1">
 
-    <div class="alert" id="alerta"><strong>Fonte não lida</strong>
-      <ul><li>Não acessei a Bitget: verifique manualmente em <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">https://www.bitget.com/support/sections/360007868532</a></li></ul>
-    </div>
-
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
     <div id="days"></div>
@@ -148,12 +144,12 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Leitura de 13/12 (cerca de 12:30 de Brasília), tudo pelo Chrome (o WebFetch não foi autorizado). Lidas: Gate (lista e anúncio de 11/12), MEXC (páginas 1 a 3; a primeira carga veio em cópia antiga e a segunda veio atual), BingX (aba Product Updates: o aviso mais novo é de 08/12, sobre COHX, sem relação com dividendos), XT (API da central de ajuda: sem aviso de dividendo; o mais novo é de 13/12, sobre Earn) e Aster (lista de anúncios: sem aviso de dividendo). NÃO LIDA: Bitget (o Chrome foi redirecionado para a tela de login em todas as tentativas, inclusive nos anúncios), então não há linhas da Bitget; os anúncios dela para a semana podem existir.</li>
-        <li>Novo desde 10/12: Gate (anúncio de 11/12) e MEXC (cinco anúncios de 11/12) cobrem as datas ex de 14 a 18/12: META (14/12), STM, GILD, MRK, TMO, MSI, VRSK, HCA, DVN, CCI e DLR (15/12), DIS, ICE e PLD (16/12), CRM (17/12), ALB só na Gate (18/12) e STRC todos os dias. Saíram da tabela os eventos que já liquidaram antes de hoje (Gate e MEXC de 10 e 11/12, Bitget META de 11/12).</li>
+        <li>Leitura de 13/12 (cerca de 12:30 de Brasília) e complemento da Bitget às ~13:00, tudo pelo Chrome (o WebFetch não foi autorizado). Lidas: Gate (lista e anúncio de 11/12), MEXC (páginas 1 a 3; a primeira carga veio em cópia antiga e a segunda veio atual), Bitget (lista após o login do usuário e os anúncios de DIS e de GILD, MRK e STM), BingX (aba Product Updates: o aviso mais novo é de 08/12, sem relação com dividendos), XT (API da central de ajuda, sem aviso de dividendo) e Aster (lista de anúncios, sem aviso de dividendo). Nenhuma fonte ficou sem leitura.</li>
+        <li>Novo desde 10/12: Gate (anúncio de 11/12) e MEXC (cinco anúncios de 11/12) cobrem as datas ex de 14 a 18/12: META (14/12), STM, GILD, MRK, TMO, MSI, VRSK, HCA, DVN, CCI e DLR (15/12), DIS, ICE e PLD (16/12), CRM (17/12), ALB só na Gate (18/12) e STRC todos os dias. Saíram da tabela os eventos que já liquidaram antes de hoje (Gate e MEXC de 10 e 11/12, Bitget META de 11/12). Bitget entrou com GILD, MRK e STM (liquida 14/12 às 22:00) e DIS (15/12 às 22:00); sem anúncio da Bitget até hoje para META (já liquidou), TMO, CRM, ALB e STRC.</li>
         <li>Hoje (13/12, domingo) liquida só a MEXC às 22:00 (META e STRC, data ex 14/12). A Gate liquida META e STRC amanhã às 05:00. Nada liquidou ainda hoje.</li>
         <li>Gate: 05:00 na própria data ex (08:00 UTC). MEXC: 22:00 da véspera (reduce-only 21:30, retomada 22:01); a data ex aqui é o dia seguinte à liquidação. Rend. est. das linhas da Gate usa o rendimento do anúncio da MEXC para o mesmo ativo quando existe; ALB não tem anúncio da MEXC e fica "—". STM: Gate 0,0765 e MEXC 0,09.</li>
         <li>BingX: sem aviso de ajuste de ações na janela; sem linha. XT: sem aviso de contrato na janela; a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso de dividendo; sem linha.</li>
-        <li>Sem anúncio até hoje: datas ex de 19 e 20/12 (fim de semana) em todas as corretoras; Gate e MEXC não anunciaram nada para ex a partir de 19/12; Bitget, BingX, XT e Aster em toda a janela. Suas marcações ficam só neste navegador.</li>
+        <li>Sem anúncio até hoje: datas ex de 19 e 20/12 (fim de semana) em todas as corretoras; Gate e MEXC não anunciaram nada para ex a partir de 19/12; Bitget (além dos já anunciados), BingX, XT e Aster em toda a janela. Suas marcações ficam só neste navegador.</li>
       </ul>
     </details>
   </section>
@@ -243,7 +239,10 @@ var REF = {};
  ["17/12/2026","17/12",[["STRC","0,03"],["CRM","0,44"]]],
  ["18/12/2026","18/12",[["STRC","0,09"],["ALB","0,41"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[3]); }); });
-/* Bitget: leitura não concluída em 13/12 (login); META liquidou em 11/12 às 22:00 e saiu da tabela */
+/* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior (META liquidou em 11/12 e saiu da tabela) */
+[ ["15/12/2026","14/12",[["GILD","0,82"],["MRK","0,88"],["STM","0,09"]]],
+  ["16/12/2026","15/12",[["DIS","1"]]]
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—"); }); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
 [ ["14/12/2026","13/12",[["META","0,525","0,08"],["STRC","0,03","0,03"]]],
   ["15/12/2026","14/12",[["MRK","0,88","0,63"],["GILD","0,82","0,48"],["TMO","0,47","0,07"],["MSI","1,34","0,24"],["STM","0,09","0,22"],["VRSK","0,5","0,25"],["HCA","0,78","0,16"],["DVN","0,32","0,75"],["CCI","1,0625","1,23"],["DLR","1,22","0,73"],["STRC","0,04","0,04"]]],
@@ -265,7 +264,9 @@ var LINKS = [];
     ["Gate","16/12","Anúncio de 11/12: STRC e DIS (liquidação 16/12 às 05:00 de Brasília)",G+"103283",["STRC","DIS"]],
     ["Gate","17/12","Anúncio de 11/12: STRC e CRM (liquidação 17/12 às 05:00 de Brasília)",G+"103283",["STRC","CRM"]],
     ["Gate","18/12","Anúncio de 11/12: STRC e ALB (liquidação 18/12 às 05:00 de Brasília)",G+"103283",["STRC","ALB"]],
-    ["Bitget","14/12","Anúncio de 08/12: META (liquidação 11/12 às 22:00 de Brasília, já passou; dado de leitura anterior, Bitget não lida hoje)",B+"12560603902650",["META"]],
+    ["Bitget","14/12","Anúncio de 08/12: META (liquidação 11/12 às 22:00 de Brasília, já passou)",B+"12560603902650",["META"]],
+    ["Bitget","15/12","Anúncio de 11/12: GILD, MRK e STM (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603902969",["GILD","MRK","STM"]],
+    ["Bitget","16/12","Anúncio de 12/12: DIS (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603902991",["DIS"]],
     ["MEXC","14/12","Anúncio de 11/12: META e STRC (liquidação 13/12 às 22:00)",M+"meta-and-strc-stock-futures-17827791540286",["META","STRC"]],
     ["MEXC","15/12","Anúncio de 11/12: MRK, GILD e 9 outros (liquidação 14/12 às 22:00)",M+"mrk-gild-and-9-other-stock-futures-17827791540287",["MRK","GILD","TMO","MSI","STM","VRSK","HCA","DVN","CCI","DLR","STRC"]],
     ["MEXC","16/12","Anúncio de 11/12: DIS, ICE e 2 outros (liquidação 15/12 às 22:00)",M+"dis-ice-and-2-other-stock-futures-17827791540288",["DIS","ICE","PLD","STRC"]],
