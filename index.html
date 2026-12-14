@@ -138,13 +138,14 @@
       <ul class="rules" style="padding:0 0 0 18px">
         <li><strong>MEXC</strong> pode antecipar o horário (em 26/11 creditou às 20:00 em vez de 22:00). Confira no app.</li>
         <li><strong>XT</strong> cobrou sem aviso em SKHY e WEN e, em 02/12, cobrou QCOM mas não HD. Cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
-        <li><strong>EWY e EWT (ETFs, hoje 22:00)</strong>: a Aster avisou dividendo especial estimado de US$ 12,46 (EWY) e US$ 6,71 (EWT), com ganhos de capital; a Gate liquida os mesmos contratos (e EWJ, EWZ etc.) sem informar o valor. Quem estiver vendido paga o valor cheio: confira a margem antes das 22:00.</li>
+        <li><strong>EWY, EWT e ARTY (ETFs, hoje 22:00)</strong>: a MEXC também liquida, com US$ 12,462 (EWY, ≈ 8,76%), US$ 6,7098 (EWT, ≈ 8,18%) e US$ 7,8158 (ARTY, ≈ 13,20%), valores iguais aos estimados pela Aster. Aster: a Aster avisou dividendo especial estimado de US$ 12,46 (EWY) e US$ 6,71 (EWT), com ganhos de capital; a Gate liquida os mesmos contratos (e EWJ, EWZ etc.) sem informar o valor. Quem estiver vendido paga o valor cheio: confira a margem antes das 22:00.</li>
         <li><strong>BingX</strong> diz que não participa, mas a GS mostrou FR Special em 01/12 (sem posição real).</li>
       </ul>
     </div>
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
+        <li>Correção de 14/12 (noite): o anúncio da MEXC para EWY, EWT e ARTY não apareceu na minha leitura da lista (a lista veio sem ele) e entrou depois, por indicação do usuário. A Bitget publicou em 12/12 regras novas: agora liquida ETFs dos EUA e ações de Coreia, Japão, Taiwan, Índia, Hong Kong e China; os contratos e valores ficam na fila de liquidação do app (Trading Information), que o radar não consegue ler, e só há anúncio por contrato quando o dividendo sai com 3 dias úteis de antecedência. Por isso a Bitget pode liquidar EWY, EWT e outros hoje sem anúncio individual: sem linha da Bitget, mas não confirmado que não paga.</li>
         <li>Releitura de 14/12 (tarde) focada nos ETFs de hoje: Gate (sem anúncio novo além do 103303), Bitget, MEXC, XT e BingX sem anúncio de ETF. A Aster publicou o aviso 645 (EWY e EWT, valores estimados, liquidação às 22:00 de Brasília). Os valores de EWJ, EWZ, EWZS, EIDO, IBB, IWM e SOXX ainda não foram declarados pela iShares (consulta ao DividendVision, cópia armazenada); em dez/2025 a EWJ pagou US$ 3,06 por cota.</li>
         <li>Leitura de 14/12 (cerca de 08:30 de Brasília) pelo Chrome (o WebFetch do Gate e da Bitget devolveu cópia antiga). Lidas: Gate (lista e anúncio 103303 de hoje), MEXC (páginas 1 e 2; a página 3 não carregou a lista, mas é de anúncios antigos), Bitget (lista e os anúncios novos de STRC e CRM), BingX (aba Product Updates: o aviso mais novo é de 08/12, sem relação com dividendos), XT (API da central de ajuda, sem aviso de dividendo) e Aster (lista de anúncios, sem aviso de dividendo). Nenhuma fonte ficou sem leitura.</li>
         <li>Novo desde 13/12: Gate anunciou hoje 9 ETFs (EWY, EIDO, EWJ, EWT, EWZ, EWZS, IBB, IWM e SOXX), ex 15/12, liquidação hoje às 22:00; o anúncio não traz o valor e avisa que distribuições de fim de ano podem incluir ganhos de capital e ser bem maiores. A Bitget anunciou STRC (ex 15/12 e 16/12) e CRM (ex 17/12). A MEXC não publicou anúncio novo. Saíram da tabela META e STRC da MEXC (liquidaram em 13/12 às 22:00).</li>
@@ -247,7 +248,7 @@ var REF = {};
   ["17/12/2026","16/12",[["CRM","0,44"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—"); }); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
-[ ["15/12/2026","14/12",[["MRK","0,88","0,63"],["GILD","0,82","0,48"],["TMO","0,47","0,07"],["MSI","1,34","0,24"],["STM","0,09","0,22"],["VRSK","0,5","0,25"],["HCA","0,78","0,16"],["DVN","0,32","0,75"],["CCI","1,0625","1,23"],["DLR","1,22","0,73"],["STRC","0,04","0,04"]]],
+[ ["15/12/2026","14/12",[["MRK","0,88","0,63"],["GILD","0,82","0,48"],["TMO","0,47","0,07"],["MSI","1,34","0,24"],["STM","0,09","0,22"],["VRSK","0,5","0,25"],["HCA","0,78","0,16"],["DVN","0,32","0,75"],["CCI","1,0625","1,23"],["DLR","1,22","0,73"],["STRC","0,04","0,04"],["EWY","12,462","8,76"],["EWT","6,7098","8,18"],["ARTY","7,8158","13,20"]]],
   ["16/12/2026","15/12",[["DIS","1","0,76"],["ICE","0,52","0,29"],["PLD","1,07","0,86"],["STRC","0,03","0,03"]]],
   ["17/12/2026","16/12",[["CRM","0,44","0,25"],["STRC","0,03","0,03"]]],
   ["18/12/2026","17/12",[["STRC","0,09","0,10"]]]
@@ -279,6 +280,8 @@ var LINKS = [];
     ["Bitget","17/12","Anúncio de 13/12: CRM (liquidação 17/12 às 09:00 de UTC+8 = 16/12 às 22:00 de Brasília)",B+"12560603903009",["CRM"]],
     ["Bitget","15/12","Anúncio de 11/12: GILD, MRK e STM (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603902969",["GILD","MRK","STM"]],
     ["Bitget","16/12","Anúncio de 12/12: DIS (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603902991",["DIS"]],
+    ["MEXC","15/12","Anúncio de 14/12: EWY, EWT e ARTY (liquidação 14/12 às 22:00; 01:00 UTC de 15/12)","https://www.mexc.com/announcements/article/mexc-cash-dividend-settlement-for-ewy-ewt-and-arty-stock-futures-17827791540344",["EWY","EWT","ARTY"]],
+    ["Bitget","15/12","Regras de 12/12: Bitget passou a liquidar ETFs dos EUA e ações de Coreia, Japão, Taiwan e outros (lista de contratos na fila de liquidação do app, sem anúncio por contrato)","https://www.bitget.com/support/articles/12560603902980",["EWY","EWT"]],
     ["MEXC","15/12","Anúncio de 11/12: MRK, GILD e 9 outros (liquidação 14/12 às 22:00)",M+"mrk-gild-and-9-other-stock-futures-17827791540287",["MRK","GILD","TMO","MSI","STM","VRSK","HCA","DVN","CCI","DLR","STRC"]],
     ["MEXC","16/12","Anúncio de 11/12: DIS, ICE e 2 outros (liquidação 15/12 às 22:00)",M+"dis-ice-and-2-other-stock-futures-17827791540288",["DIS","ICE","PLD","STRC"]],
     ["MEXC","17/12","Anúncio de 11/12: CRM e STRC (liquidação 16/12 às 22:00)",M+"crm-and-strc-stock-futures-17827791540289",["CRM","STRC"]],
