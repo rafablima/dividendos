@@ -138,12 +138,14 @@
       <ul class="rules" style="padding:0 0 0 18px">
         <li><strong>MEXC</strong> pode antecipar o horário (em 26/11 creditou às 20:00 em vez de 22:00). Confira no app.</li>
         <li><strong>XT</strong> cobrou sem aviso em SKHY e WEN e, em 02/12, cobrou QCOM mas não HD. Cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
+        <li><strong>EWY e EWT (ETFs, hoje 22:00)</strong>: a Aster avisou dividendo especial estimado de US$ 12,46 (EWY) e US$ 6,71 (EWT), com ganhos de capital; a Gate liquida os mesmos contratos (e EWJ, EWZ etc.) sem informar o valor. Quem estiver vendido paga o valor cheio: confira a margem antes das 22:00.</li>
         <li><strong>BingX</strong> diz que não participa, mas a GS mostrou FR Special em 01/12 (sem posição real).</li>
       </ul>
     </div>
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
+        <li>Releitura de 14/12 (tarde) focada nos ETFs de hoje: Gate (sem anúncio novo além do 103303), Bitget, MEXC, XT e BingX sem anúncio de ETF. A Aster publicou o aviso 645 (EWY e EWT, valores estimados, liquidação às 22:00 de Brasília). Os valores de EWJ, EWZ, EWZS, EIDO, IBB, IWM e SOXX ainda não foram declarados pela iShares (consulta ao DividendVision, cópia armazenada); em dez/2025 a EWJ pagou US$ 3,06 por cota.</li>
         <li>Leitura de 14/12 (cerca de 08:30 de Brasília) pelo Chrome (o WebFetch do Gate e da Bitget devolveu cópia antiga). Lidas: Gate (lista e anúncio 103303 de hoje), MEXC (páginas 1 e 2; a página 3 não carregou a lista, mas é de anúncios antigos), Bitget (lista e os anúncios novos de STRC e CRM), BingX (aba Product Updates: o aviso mais novo é de 08/12, sem relação com dividendos), XT (API da central de ajuda, sem aviso de dividendo) e Aster (lista de anúncios, sem aviso de dividendo). Nenhuma fonte ficou sem leitura.</li>
         <li>Novo desde 13/12: Gate anunciou hoje 9 ETFs (EWY, EIDO, EWJ, EWT, EWZ, EWZS, IBB, IWM e SOXX), ex 15/12, liquidação hoje às 22:00; o anúncio não traz o valor e avisa que distribuições de fim de ano podem incluir ganhos de capital e ser bem maiores. A Bitget anunciou STRC (ex 15/12 e 16/12) e CRM (ex 17/12). A MEXC não publicou anúncio novo. Saíram da tabela META e STRC da MEXC (liquidaram em 13/12 às 22:00).</li>
         <li>Hoje (14/12, segunda) liquida: Gate META e STRC às 05:00 (já liquidou); à noite, às 22:00: Gate (9 ETFs), Bitget (GILD, MRK, STM e STRC) e MEXC (MRK, GILD, TMO, MSI, STM, VRSK, HCA, DVN, CCI, DLR e STRC).</li>
@@ -252,7 +254,10 @@ var REF = {};
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%"); }); });
 /* BingX: sem aviso na janela */
 /* Gate ETFs (anúncio 103303): liquidação 01:00 UTC de 15/12 = 22:00 de 14/12; valor não informado */
-["EWY","EIDO","EWJ","EWT","EWZ","EWZS","IBB","IWM","SOXX"].forEach(function(c){ add("15/12/2026", "14/12 às 22:00 (confirmado)", c, "Gate", "Não informado", "—", "ETF; fim de ano pode ter dividendo grande"); });
+["EWY","EIDO","EWJ","EWT","EWZ","EWZS","IBB","IWM","SOXX"].forEach(function(c){ add("15/12/2026", "14/12 às 22:00 (confirmado)", c, "Gate", "Não informado", "—", c==="EWJ" ? "ETF; fim de ano pode ter dividendo grande (dez/2025 pagou US$ 3,06, referência)" : "ETF; fim de ano pode ter dividendo grande"); });
+/* Aster (aviso 645 de 14/12): Special Dividend Funding, 20:00 ET = 22:00 de Brasília; valores estimados */
+add("15/12/2026", "14/12 às 22:00 (confirmado)", "EWY", "Aster", "US$ 12,462 (estimado)", "—", "Aster: ganhos de capital US$ 10,09 + dividendo US$ 2,372 (estimativa do aviso)");
+add("15/12/2026", "14/12 às 22:00 (confirmado)", "EWT", "Aster", "US$ 6,7098 (estimado)", "—", "Aster: ganhos de capital US$ 5,18 + dividendo US$ 1,5298 (estimativa do aviso)");
 ROWS.forEach(function(r){ if (r[0]==="14/12/2026" && r[3]==="Gate") r[5] = (r[2]==="META" ? "≈ 0,08%" : "≈ 0,03%") + " (ref. MEXC)"; });
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 
@@ -268,6 +273,7 @@ var LINKS = [];
     ["Gate","17/12","Anúncio de 11/12: STRC e CRM (liquidação 17/12 às 05:00 de Brasília)",G+"103283",["STRC","CRM"]],
     ["Gate","18/12","Anúncio de 11/12: STRC e ALB (liquidação 18/12 às 05:00 de Brasília)",G+"103283",["STRC","ALB"]],
     ["Gate","15/12","Anúncio de 14/12: EWY, EIDO, EWJ, EWT, EWZ, EWZS, IBB, IWM e SOXX (liquidação 15/12 às 01:00 UTC = 14/12 às 22:00 de Brasília)",G+"103303",["EWY","EIDO","EWJ","EWT","EWZ","EWZS","IBB","IWM","SOXX"]],
+    ["Aster","15/12","Aviso 645 de 14/12: Special Dividend Funding de EWYUSDT e EWTUSDT (20:00 ET de 14/12 = 22:00 de Brasília; valores estimados)","https://www.asterdex.com/en/announcement/645?category=ALL",["EWY","EWT"]],
     ["Bitget","15/12","Anúncio de 14/12: STRC (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903085",["STRC"]],
     ["Bitget","16/12","Anúncio de 14/12: STRC (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603903086",["STRC"]],
     ["Bitget","17/12","Anúncio de 13/12: CRM (liquidação 17/12 às 09:00 de UTC+8 = 16/12 às 22:00 de Brasília)",B+"12560603903009",["CRM"]],
@@ -285,7 +291,7 @@ var LINKS = [];
   }); });
   var st = LINKS.filter(function(x){ return x[0]==="STRC"; })[0];
   if (st) st[2].push(["Calendário","Calendário de dividendos da STRC","https://strcincome.com/dividend"]);
-  var ordB = {Gate:0, Bitget:1, MEXC:2, BingX:3};
+  var ordB = {Gate:0, Bitget:1, MEXC:2, BingX:3, XT:4, Aster:5};
   LINKS.forEach(function(g){ g[2].sort(function(a,b){ var x=ordB[a[0]], y=ordB[b[0]]; return (x===undefined?9:x)-(y===undefined?9:y); }); });
   function k(s){ return s.slice(3,5)+s.slice(0,2); }
   LINKS.sort(function(a,b){ var x=k(a[1]), y=k(b[1]); return x<y?-1:x>y?1:a[0]<b[0]?-1:a[0]>b[0]?1:0; });
@@ -344,7 +350,7 @@ var RES_DET = [
  "EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 26/11 às 21:00.",
  "No reduce-only só dá para reduzir ou fechar. Vendido precisa de margem. O aviso do contrato prevalece. Antes do comunicado: cobrou SKHY (29/11, FR −1,274 cerca de 10 segundos antes do snapshot, sem aviso) e WEN (30/11); não cobrou HYUNDAI, MCD, NKE, LMT, KO nem GS (01/12). Depois do comunicado (noite de 02/12): cobrou QCOM e não cobrou HD (observação do usuário no histórico da XT); ZM, LIN e CI não existem na XT. Ou seja, cobra só em alguns contratos.",
  L(XT_URL,"Comunicado de 02/12")+" · "+L(XT_URL0,"Anúncio SKHYNIX"),"Média: regra oficial lida e 1 de 2 contratos cobrados depois dela"],
-["Aster","unk","Paga só com aviso","22:00 da véspera (EUA)","Avisos por contrato: SKHY e SKHYNIX; sem aviso para QCOM e HD",
+["Aster","unk","Paga só com aviso","22:00 da véspera (EUA)","Avisos por contrato: SKHY, SKHYNIX, EWY e EWT (14/12); sem aviso para QCOM e HD",
  "FR especial único logo após o funding normal, fora do limite de taxa: vendido paga, comprado recebe. Só nos contratos com aviso: SKHYUSDT (27/11, US$ 1,49 por ação) e SKHYNIXUSDT/USD1 (26/11, US$ 14,89 por ação).",
  "Cada aviso traz o horário. SKHYNIX: 26/11 às 23:00 UTC = 20:00 de Brasília. SKHY: 30/11 às 01:00 UTC = 22:00 de Brasília de 29/11. Reduce-only 30 min antes e funding de 1 hora desde 4 h antes.",
  "A página de anúncios só abre pelo Chrome (WebFetch vem vazio). Sem teste com posição real. Em 02/12 o histórico não mostrou FR especial em QCOM nem em HD, e não havia aviso deles: o padrão é só liquidar com aviso. O aviso de NVDA (02/12) é de bStocks à vista (NVDAB), não do perpétuo.",
