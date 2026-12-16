@@ -117,7 +117,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">15/12 a 22/12/2026 · horários de Brasília (UTC-3) · leitura de 15/12</p>
+    <p class="sub" id="sub">16/12 a 23/12/2026 · horários de Brasília (UTC-3) · leitura de 16/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -129,6 +129,7 @@
 
   <section class="panel" id="p1">
 
+    <div class="alert" id="alerta"><strong>Fonte não lida por completo.</strong><ul><li>Não acessei a lista atual da Bitget (o Chrome é redirecionado ao login; usei cópia de 15/12 às 22:46): <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">verifique manualmente</a>.</li></ul></div>
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
     <div id="days"></div>
@@ -138,20 +139,20 @@
       <ul class="rules" style="padding:0 0 0 18px">
         <li><strong>MEXC</strong> pode antecipar o horário (em 26/11 creditou às 20:00 em vez de 22:00). Confira no app.</li>
         <li><strong>XT</strong> cobrou sem aviso em SKHY e WEN e, em 02/12, cobrou QCOM mas não HD. Cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
-        <li><strong>ETFs de fim de ano (EWY, EWT, ARTY etc., liquidaram ontem às 22:00)</strong>: valores enormes por cota. EWY: US$ 16,08 (Bitget) contra US$ 12,462 (MEXC e Aster); EWT: US$ 7,45 (Bitget) contra US$ 6,7098; ARTY: US$ 7,47 (Bitget) e US$ 7,8158 (MEXC). A Gate liquidou os 10 ETFs sem informar o valor. Quem estava vendido pagou o valor cheio: confira os créditos e a margem.</li>
+        <li><strong>ETFs de fim de ano (EWY, EWT, ARTY etc., liquidaram em 14/12 às 22:00 e saíram da tabela)</strong>: valores enormes por cota. EWY: US$ 16,08 (Bitget) contra US$ 12,462 (MEXC e Aster); EWT: US$ 7,45 (Bitget) contra US$ 6,7098; ARTY: US$ 7,47 (Bitget) e US$ 7,8158 (MEXC). A Gate liquidou os 10 ETFs sem informar o valor. Quem estava vendido pagou o valor cheio: confira os créditos e a margem.</li>
         <li><strong>BingX</strong> diz que não participa, mas a GS mostrou FR Special em 01/12 (sem posição real).</li>
       </ul>
     </div>
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Leitura de 15/12 (cerca de 08:00 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista e anúncio 103303; o mais novo é de 14/12), MEXC (pt-BR páginas 1 a 3 e inglês página 1; sem anúncio novo), Bitget (lista e os 12 anúncios novos de 15/12), BingX (Product Updates: o aviso mais novo é de 14/12, sobre horários de negociação; o último ajuste de ações é de 01/12), XT (API da central de ajuda: sem aviso de dividendo) e Aster (lista: último aviso de dividendo é o 645 de 14/12). Nenhuma fonte ficou sem leitura, exceto a fila de liquidação da Bitget, que o radar não lê.</li>
-        <li>Novo desde ontem: a Bitget anunciou hoje 11 ETFs (EWY US$ 16,08; EWT US$ 7,45; ARTY US$ 7,47; EWJ 0,71; EWZ 1,04; EWZS 0,21; EIDO 0,22; IWM 1,26; IBB 0,06; SOXX 0,16; EWH 0,47), todos ex 15/12 e liquidados ontem às 22:00 de Brasília, e AVUV (US$ 0,39, ex 16/12, liquida hoje às 22:00). Os valores da Bitget para EWY e EWT (16,08 e 7,45) são maiores que os da MEXC e da Aster (12,462 e 6,7098): confira o valor creditado em cada corretora. A Gate inclui ARTY (10 ETFs no total) e continua sem informar o valor.</li>
-        <li>Já liquidou (ex 15/12): Gate, Bitget, MEXC e Aster nos ETFs (ontem às 22:00); Gate nas ações às 05:00 de hoje; Bitget e MEXC nas ações ontem às 22:00. Saíram da tabela META e STRC da Gate (liquidaram em 14/12). Hoje às 22:00 liquidam Bitget (DIS, STRC e AVUV) e MEXC (DIS, ICE, PLD e STRC); amanhã às 05:00, Gate (DIS e STRC).</li>
-        <li>Linhas "Bitget: não confirmado (fila do app não lida)": ativos que Gate ou MEXC trazem com dividendo na janela e que não têm anúncio da Bitget (TMO, MSI, VRSK, HCA, DVN, CCI, DLR, ICE, PLD, STRC em 17 e 18/12 e ALB). Horário inferido pela regra (20:00 ET = 22:00 de Brasília), valor não informado. Não quer dizer que a Bitget não paga.</li>
-        <li>Gate: 05:00 na própria data ex (08:00 UTC), exceto os ETFs (01:00 UTC = 22:00 da véspera). MEXC e Bitget: 22:00 da véspera da data ex. Rend. est. das linhas da Gate e da Bitget usa o rendimento da MEXC para o mesmo ativo quando existe; sem anúncio da MEXC fica "—".</li>
-        <li>BingX: sem aviso de ajuste de ações na janela; sem linha. XT: sem aviso de contrato; a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso novo; só os de EWY e EWT (já liquidados).</li>
-        <li>Sem anúncio até hoje: datas ex de 19 a 22/12 em todas as corretoras; BingX, XT e Aster em toda a janela. As marcações ficam só neste navegador (a numeração das linhas mudou, então marcações antigas podem aparecer trocadas: use "Limpar marcações").</li>
+        <li>Leitura de 16/12 (cerca de 08:30 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista: último anúncio de dividendo de perpétuo é o 103303 de 14/12; o 103338 é de TokenStocks e fica de fora), MEXC (pt-BR páginas 1 a 3; sem aviso novo desde EWY, EWT e ARTY; a versão em inglês voltou cópia velha de 23/11 e foi descartada), BingX (Product Updates: aviso mais novo é de 15/12, ajuste de contrato IRE, sem ajuste de dividendo de ações), XT (API da central: sem aviso de dividendo) e Aster (último aviso de dividendo é o 645 de 14/12). Bitget: o Chrome é redirecionado para o login na lista; a lista veio de cópia armazenada (até 15/12 às 22:46 de Brasília) e o anúncio novo do AVGO foi aberto direto no Chrome. A fila de liquidação da Bitget não é lida.</li>
+        <li>Novo desde ontem: a Bitget anunciou o AVGO (US$ 0,72; data ex 21/12; liquida sexta 18/12 às 22:00 de Brasília). Sem aviso de AVGO em Gate, MEXC e Aster até agora (a Gate costuma anunciar 1 a 3 dias antes; os "AVGOX/AVGOON/AVGOG" da Gate são tokens à vista e ficam fora).</li>
+        <li>Já liquidou hoje: Gate DIS e STRC (05:00). Saíram da tabela os eventos que liquidaram até ontem (ETFs de fim de ano, ações de ex 15/12 e Bitget/MEXC de ex 16/12). Hoje às 22:00 liquidam Bitget (CRM) e MEXC (CRM e STRC); Bitget STRC é inferido; amanhã às 05:00, Gate (CRM e STRC).</li>
+        <li>Linhas "Bitget: não confirmado (fila do app não lida)": ativos que Gate ou MEXC trazem com dividendo na janela e que não têm anúncio da Bitget (STRC em 17 e 18/12 e ALB). Horário inferido pela regra (20:00 ET = 22:00 de Brasília), valor não informado. Não quer dizer que a Bitget não paga.</li>
+        <li>Gate: 05:00 na própria data ex (08:00 UTC). MEXC e Bitget: 22:00 da véspera da data ex (a Bitget do AVGO cai na sexta porque a data ex é segunda). Rend. est. das linhas da Gate usa o rendimento da MEXC para o mesmo ativo quando existe; AVGO sem preço lido: "—".</li>
+        <li>BingX: sem aviso de ajuste de ações na janela; sem linha. XT: sem aviso de contrato; a XT cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso novo na janela.</li>
+        <li>Sem anúncio até hoje: datas ex de 19 a 23/12 em Gate, MEXC e BingX/XT/Aster em toda a janela (AVGO só na Bitget). As marcações ficam só neste navegador (a numeração das linhas mudou: use "Limpar marcações").</li>
       </ul>
     </details>
   </section>
@@ -234,37 +235,23 @@
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
 /* Gate: liquidação 08:00 UTC = 05:00 de Brasília na data ex */
-var REF = {};
-[["15/12/2026","15/12",[["STRC","0,04"],["STM","0,0765"],["GILD","0,82"],["MRK","0,88"],["TMO","0,47"]],"Já liquidou"],
- ["16/12/2026","16/12",[["STRC","0,03"],["DIS","1"]]],
+[["16/12/2026","16/12",[["STRC","0,03"],["DIS","1"]],"Já liquidou"],
  ["17/12/2026","17/12",[["STRC","0,03"],["CRM","0,44"]]],
  ["18/12/2026","18/12",[["STRC","0,09"],["ALB","0,41"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 05:00 (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[3]); }); });
-/* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior */
-[ ["15/12/2026","14/12",[["GILD","0,82"],["MRK","0,88"],["STM","0,09"],["STRC","0,04"],["EWY","16,08"],["EWT","7,45"],["ARTY","7,47"],["EIDO","0,22"],["EWJ","0,71"],["EWZ","1,04"],["EWZS","0,21"],["IBB","0,06"],["IWM","1,26"],["SOXX","0,16"],["EWH","0,47"]],"Já liquidou"],
-  ["16/12/2026","15/12",[["DIS","1"],["STRC","0,03"],["AVUV","0,39"]]],
-  ["17/12/2026","16/12",[["CRM","0,44"]]]
+/* Bitget: 09:00 UTC+8 = 22:00 de Brasília do dia anterior (AVGO: sábado 19/12 09:00 UTC+8 = sexta 18/12 22:00) */
+[ ["17/12/2026","16/12",[["CRM","0,44"]]],
+  ["21/12/2026","18/12",[["AVGO","0,72"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—", g[3]); }); });
 /* Bitget sem anúncio por contrato: Gate/MEXC trazem o ativo; fila do app não lida */
-[ ["15/12/2026","14/12",["TMO","MSI","VRSK","HCA","DVN","CCI","DLR"]],
-  ["16/12/2026","15/12",["ICE","PLD"]],
-  ["17/12/2026","16/12",["STRC"]],
+[ ["17/12/2026","16/12",["STRC"]],
   ["18/12/2026","17/12",["STRC","ALB"]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (inferido)", c, "Bitget", "Não informado", "—", "Bitget: não confirmado (fila do app não lida)"); }); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex */
-[ ["15/12/2026","14/12",[["MRK","0,88","0,63"],["GILD","0,82","0,48"],["TMO","0,47","0,07"],["MSI","1,34","0,24"],["STM","0,09","0,22"],["VRSK","0,5","0,25"],["HCA","0,78","0,16"],["DVN","0,32","0,75"],["CCI","1,0625","1,23"],["DLR","1,22","0,73"],["STRC","0,04","0,04"],["EWY","12,462","8,76"],["EWT","6,7098","8,18"],["ARTY","7,8158","13,20"]],"Já liquidou"],
-  ["16/12/2026","15/12",[["DIS","1","0,76"],["ICE","0,52","0,29"],["PLD","1,07","0,86"],["STRC","0,03","0,03"]]],
-  ["17/12/2026","16/12",[["CRM","0,44","0,25"],["STRC","0,03","0,03"]]],
+[ ["17/12/2026","16/12",[["CRM","0,44","0,25"],["STRC","0,03","0,03"]]],
   ["18/12/2026","17/12",[["STRC","0,09","0,10"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", g[3]); }); });
-/* BingX: sem aviso na janela */
-/* Gate ETFs (anúncio 103303): liquidação 01:00 UTC de 15/12 = 22:00 de 14/12; valor não informado */
-var BGV = {EWY:"16,08",EWT:"7,45",ARTY:"7,47",EIDO:"0,22",EWJ:"0,71",EWZ:"1,04",EWZS:"0,21",IBB:"0,06",IWM:"1,26",SOXX:"0,16"};
-["EWY","EIDO","EWJ","EWT","EWZ","EWZS","IBB","IWM","SOXX","ARTY"].forEach(function(c){ add("15/12/2026", "14/12 às 22:00 (confirmado)", c, "Gate", "Não informado", "—", "Já liquidou: ETF de fim de ano (pode ter ganhos de capital); Bitget anunciou US$ "+BGV[c]+(c==="EWY"||c==="EWT"||c==="ARTY" ? " e MEXC/Aster US$ "+({EWY:"12,462",EWT:"6,7098",ARTY:"7,8158 (só MEXC)"})[c]+" (valores diferentes)" : "")+"; a Gate não informa o valor"); });
-/* Aster (aviso 645 de 14/12): Special Dividend Funding, 20:00 ET = 22:00 de Brasília; valores estimados */
-add("15/12/2026", "14/12 às 22:00 (confirmado)", "EWY", "Aster", "US$ 12,462 (estimado)", "—", "Já liquidou: Aster: ganhos de capital US$ 10,09 + dividendo US$ 2,372 (estimativa do aviso)");
-add("15/12/2026", "14/12 às 22:00 (confirmado)", "EWT", "Aster", "US$ 6,7098 (estimado)", "—", "Já liquidou: Aster: ganhos de capital US$ 5,18 + dividendo US$ 1,5298 (estimativa do aviso)");
-ROWS.forEach(function(r){ if (r[0]==="14/12/2026" && r[3]==="Gate") r[5] = (r[2]==="META" ? "≈ 0,08%" : "≈ 0,03%") + " (ref. MEXC)"; });
+/* BingX, XT e Aster: sem aviso de contrato na janela */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 
 var LINKS = [];
@@ -273,33 +260,11 @@ var LINKS = [];
   var M = "https://www.mexc.com/pt-BR/announcements/article/mexc-cash-dividend-settlement-for-";
   var B = "https://www.bitget.com/support/articles/";
   var SRC = [
-    ["Gate","15/12","Anúncio de 11/12: STRC, STM, GILD, MRK e TMO (liquidação 15/12 às 05:00 de Brasília)",G+"103283",["STRC","STM","GILD","MRK","TMO"]],
     ["Gate","16/12","Anúncio de 11/12: STRC e DIS (liquidação 16/12 às 05:00 de Brasília)",G+"103283",["STRC","DIS"]],
     ["Gate","17/12","Anúncio de 11/12: STRC e CRM (liquidação 17/12 às 05:00 de Brasília)",G+"103283",["STRC","CRM"]],
     ["Gate","18/12","Anúncio de 11/12: STRC e ALB (liquidação 18/12 às 05:00 de Brasília)",G+"103283",["STRC","ALB"]],
-    ["Gate","15/12","Anúncio de 14/12: EWY, EIDO, EWJ, EWT, EWZ, EWZS, IBB, IWM, SOXX e ARTY (liquidação 15/12 às 01:00 UTC = 14/12 às 22:00 de Brasília)",G+"103303",["EWY","EIDO","EWJ","EWT","EWZ","EWZS","IBB","IWM","SOXX","ARTY"]],
-    ["Aster","15/12","Aviso 645 de 14/12: Special Dividend Funding de EWYUSDT e EWTUSDT (20:00 ET de 14/12 = 22:00 de Brasília; valores estimados)","https://www.asterdex.com/en/announcement/645?category=ALL",["EWY","EWT"]],
-    ["Bitget","15/12","Anúncio de 15/12: ARTY (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903193",["ARTY"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWY (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903194",["EWY"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWT (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903195",["EWT"]],
-    ["Bitget","15/12","Anúncio de 15/12: SOXX (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903196",["SOXX"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWZ (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903197",["EWZ"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWZS (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903198",["EWZS"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWH (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903199",["EWH"]],
-    ["Bitget","15/12","Anúncio de 15/12: EWJ (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903200",["EWJ"]],
-    ["Bitget","15/12","Anúncio de 15/12: EIDO (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903201",["EIDO"]],
-    ["Bitget","15/12","Anúncio de 15/12: IWM (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903202",["IWM"]],
-    ["Bitget","15/12","Anúncio de 15/12: IBB (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903203",["IBB"]],
-    ["Bitget","16/12","Anúncio de 15/12: AVUV (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603903276",["AVUV"]],
-    ["Bitget","15/12","Anúncio de 14/12: STRC (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603903085",["STRC"]],
-    ["Bitget","16/12","Anúncio de 14/12: STRC (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603903086",["STRC"]],
+    ["Bitget","21/12","Anúncio de 15/12: AVGO, US$ 0,72 (liquidação 19/12 às 09:00 de UTC+8 = 18/12 às 22:00 de Brasília; data ex 21/12)",B+"12560603903327",["AVGO"]],
     ["Bitget","17/12","Anúncio de 13/12: CRM (liquidação 17/12 às 09:00 de UTC+8 = 16/12 às 22:00 de Brasília)",B+"12560603903009",["CRM"]],
-    ["Bitget","15/12","Anúncio de 11/12: GILD, MRK e STM (liquidação 15/12 às 09:00 de UTC+8 = 14/12 às 22:00 de Brasília)",B+"12560603902969",["GILD","MRK","STM"]],
-    ["Bitget","16/12","Anúncio de 12/12: DIS (liquidação 16/12 às 09:00 de UTC+8 = 15/12 às 22:00 de Brasília)",B+"12560603902991",["DIS"]],
-    ["MEXC","15/12","Anúncio de 14/12: EWY, EWT e ARTY (liquidação 14/12 às 22:00; 01:00 UTC de 15/12)","https://www.mexc.com/announcements/article/mexc-cash-dividend-settlement-for-ewy-ewt-and-arty-stock-futures-17827791540344",["EWY","EWT","ARTY"]],
-    ["Bitget","15/12","Regras de 12/12: Bitget passou a liquidar ETFs dos EUA e ações de Coreia, Japão, Taiwan e outros (lista de contratos na fila de liquidação do app, sem anúncio por contrato)","https://www.bitget.com/support/articles/12560603902980",["EWY","EWT"]],
-    ["MEXC","15/12","Anúncio de 11/12: MRK, GILD e 9 outros (liquidação 14/12 às 22:00)",M+"mrk-gild-and-9-other-stock-futures-17827791540287",["MRK","GILD","TMO","MSI","STM","VRSK","HCA","DVN","CCI","DLR","STRC"]],
-    ["MEXC","16/12","Anúncio de 11/12: DIS, ICE e 2 outros (liquidação 15/12 às 22:00)",M+"dis-ice-and-2-other-stock-futures-17827791540288",["DIS","ICE","PLD","STRC"]],
     ["MEXC","17/12","Anúncio de 11/12: CRM e STRC (liquidação 16/12 às 22:00)",M+"crm-and-strc-stock-futures-17827791540289",["CRM","STRC"]],
     ["MEXC","18/12","Anúncio de 11/12: STRC (liquidação 17/12 às 22:00)",M+"strc-strategy-inc-series-a-prefe-stock-futures-17827791540290",["STRC"]]
   ];  SRC.forEach(function(s){ s[4].forEach(function(c){
