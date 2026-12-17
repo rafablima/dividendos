@@ -147,6 +147,8 @@
       <ul id="notes">
         <li>Leitura de 17/12 (cerca de 08:00 a 08:40 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista: o anúncio mais novo é o 103368 de hoje, com AVGO, JCI, VST, APH, GFS, MDT, DHR e STRC), MEXC (pt-BR páginas 1 a 3 e inglês página 1: sem aviso de dividendo novo desde EWY, EWT e ARTY), BingX (Product Updates: aviso de dividendo/ajuste de ações mais novo é de 01/12; nada na janela), XT (API da central: o único aviso de dividendo é o de CRM, de 16/12, liquidado em 16/12 às 22:01 de Brasília, já fora da tabela) e Aster (último aviso de dividendo é o 645 de 14/12). Bitget: o Chrome não abre a lista (login), mas o usuário colou a lista em 17/12: a última notícia de dividendos da Bitget é o AVGO (US$ 0,72, ex 21/12, liquidação 19/12 às 09:00 UTC+8 = 18/12 às 22:00 de Brasília), publicada em 15/12 às 22:00; antes dela, AVUV (15/12 04:48) e IBB (14/12 21:29). Não há anúncio da Bitget para STRC, ALB, JCI, VST, APH, GFS, MDT nem DHR até essa lista. A fila de liquidação do app não é lida.</li>
         <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (17/12, 08:50 de Brasília): Gate 103368 (17/12 06:34 UTC) · Bitget AVGO (15/12 22:00, via lista do usuário) · MEXC EWY, EWT e ARTY (14/12) · Aster 645 (14/12) · XT CRM (16/12) · BingX ajuste de ações de 01/12.</strong></li>
+        <li>Calendário reorganizado em 17/12: cada moeda fica no dia da primeira corretora que liquida (ex.: ALB com Bitget e MEXC em 17/12 às 22:00 e Gate em 18/12 às 05:00 aparece em 17/12; a data ex vai embaixo da moeda).</li>
+        <li>OKX: paga alguns dividendos (grandes, com aviso: EWY e EWT); os pequenos sem aviso precisam de teste real (snapshot ou outra forma, e onde aparece na tela). Sem linha no calendário enquanto não houver aviso de contrato.</li>
         <li>Novo desde ontem: a Gate anunciou (17/12) AVGO US$ 0,72 e JCI US$ 0,40 (ex 21/12), VST US$ 0,23, APH US$ 0,15 e GFS US$ 0,12 (ex 22/12), MDT US$ 0,72 e DHR US$ 0,40 (ex 23/12) e STRC de 21 a 24/12 (US$ 0,03, 0,03, 0,04 e 0,12). ATENÇÃO: nesse anúncio a liquidação é 01:00 UTC da data ex = 22:00 da véspera de Brasília (antes a Gate liquidava às 05:00 na data ex).</li>
         <li>Já liquidou hoje: Gate CRM e STRC (05:00). Saíram da tabela os eventos liquidados até ontem (Bitget, MEXC e XT de CRM e STRC com ex 17/12). Hoje às 22:00 liquidam Bitget (STRC e ALB, inferido) e MEXC (STRC); amanhã às 05:00, Gate (STRC e ALB).</li>
         <li>Linhas "Bitget: não confirmado (fila do app não lida)": ativos que a Gate ou a MEXC trazem com dividendo na janela e sem anúncio lido da Bitget; horário inferido pela regra (20:00 ET = 22:00 de Brasília; ex em segunda liquida na sexta), valor não informado. Não quer dizer que a Bitget não paga. Bitget AVGO confirmado pela lista colada pelo usuário.</li>
@@ -329,11 +331,11 @@ var RES_DET = [
  "Se aplicasse: 22:00 (20:00 de NY, nov a mar). Ajuste de sistema: reduce-only 21:30, retomada por volta das 22:01; funding de 1 hora a partir das 15:30 de NY.",
  "Decide caso a caso: sem aviso = sem pagamento. Avisos de COST, JNJ, VLO, VRT (23/11), SKHYNIX, HYUNDAI, NEE (26/11) e GS (30/11) dizem que não participa. Testes: TMUS, SKHYNIX e HYUNDAI não cobrou, mas o funding do short subiu perto do horário da MEXC (≈ 0,52% na SKHYNIX e ≈ 0,24% na HYUNDAI). Em GS (01/12) o histórico de FR mostrou Special −0,5891% às 22:00:01, sem posição real para confirmar. Sem teto; fechar antes anula o recebimento.",
  L("https://bingx.com/en/support/notice-center/11256997796495","Central de avisos")+" · "+L("https://bingx.com/en/support/articles/18079409985423","Regras"),"Alta nos testes; pode mudar"],
-["OKX","no","Não paga até 06/12","—","Não cobra até 06/12; pequenos dividendos a partir de 07/12",
- "Até 06/12 não cobra em FR: a FAQ diz que contratos TradFi não distribuem dividendos e não há ajuste; o preço cai na data ex sem compensação. A partir de 07/12 (UTC) ajusta pequenos dividendos em dinheiro por FR pontual: net long recebe, net short paga, sem pausar o trading (até 3%).",
- "n/a até 06/12.",
- "Na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve (30/11). Desdobramentos de ações são ajustados (ex.: SNDK em 20/11). Em dividendos muito grandes, avalia caso a caso e pode liquidar e retirar o contrato.",
- L("https://www.okx.com/en-us/help/stock-perpetuals-faq","FAQ")+" · "+L("https://www.okx.com/en-us/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp","Pequenos dividendos (07/12)"),"Alta (confirmado por você em 30/11); ajuste de dividendos pequenos começa em 07/12 (UTC)"],
+["OKX","unk","Paga alguns (menores a confirmar)","Dividendos grandes: suspensão antes da data ex (EWY e EWT: 00:58 UTC de 15/12 = 21:58 de 14/12)","Paga os grandes com aviso (EWY US$ 16,08 e EWT US$ 7,45); os pequenos sem aviso são incertos: confirmar em teste real",
+ "Até 06/12 não cobra em FR: a FAQ diz que contratos TradFi não distribuem dividendos e não há ajuste; o preço cai na data ex sem compensação. A partir de 07/12 (UTC) a regra oficial ajusta pequenos dividendos (até 3%) em dinheiro pela posição líquida no snapshot: net long recebe, net short paga, sem pausar o trading; cada aviso de ação corporativa define o horário. Dividendos grandes (EWY e EWT, 14/12): suspensão, ajuste em dinheiro (crédito/débito separado do funding; não aparece no histórico de FR) e preço de índice e de marca reduzidos; valores finais US$ 16,081677 (EWY) e US$ 7,451998 (EWT).",
+ "Pequenos: horário definido em cada aviso (não achamos avisos por contrato: CRM, STRC, DIS e AVUV sem aviso). Grandes: suspensão às 00:58 UTC da data ex (EWY e EWT em 15/12 = 21:58 de 14/12 em Brasília), sem hora exata de liquidação no comunicado.",
+ "PENDENTE DE TESTE REAL: não sabemos se os dividendos pequenos sem aviso são pagos por snapshot ou por outra forma, nem onde aparecem na tela (o EWY não consta no histórico de FR; conferir o extrato da conta/bills). Registrar horário, valor e tela quando testar. Na NKE o FR caiu, mas não pelo valor do dividendo; nas outras se manteve (30/11). Desdobramentos de ações são ajustados (ex.: SNDK em 20/11). Em dividendos muito grandes, avalia caso a caso e pode liquidar e retirar o contrato.",
+ L("https://www.okx.com/en-us/help/stock-perpetuals-faq","FAQ")+" · "+L("https://www.okx.com/en-us/help/tradfi-small-cash-dividend-event-handling-for-perp-and-xperp","Pequenos dividendos (07/12)")+" · "+L("https://www.okx.com/en-us/help/ewt-and-ewy-year-end-distributions-cash-adjustment-amounts-for-affected-contracts","EWT e EWY (14/12)"),"Alta nos grandes (comunicados de 14/12); média/baixa nos pequenos (regra oficial de 07/12, sem aviso por contrato; falta teste real)"],
 ["XT","unk","Cobra em parte","22:00 da véspera (EUA)","Cobrou QCOM e não cobrou HD (noite de 02/12, depois do comunicado)",
  "FR especial único −D÷M sobre a posição real na liquidação; short paga, long recebe, separado do FR normal, sem entrega de ações; só nos contratos indicados na página de negociação. No anúncio de SKHYNIX: valor = |posição líquida| × valor de face × dividendo por unidade, convertido em USDT pela taxa de 1 hora antes do snapshot; cada contrato liquida sozinho.",
  "EUA (comunicado de 02/12): na véspera da data ex, FR de 1 hora às 15:30 ET, reduce-only 19:30 ET, FR especial 20:00 ET = 22:00 de Brasília no inverno dos EUA, retomada 20:01. Coreia: 08:00 KST da data ex = 20:00 da véspera. Hong Kong: 09:00 HKT = 22:00 da véspera. China A: 09:15 (UTC+8) = 22:15 da véspera. SKHYNIX (anúncio de 25/11): 26/11 às 21:00.",
@@ -370,19 +372,25 @@ function dayLabel(d){
 function render(){
   var ord = {Bitget:0, MEXC:1, Gate:2, BingX:3, XT:4, Aster:5};
   function ymd(d){ return d.slice(6)+d.slice(3,5)+d.slice(0,2); }
-  var byEx = {}, n = 0;
+  var byEx = {}, n = 0, first = {};
+  function mmdd(d){ return d.slice(3,5)+d.slice(0,2); }
+  ROWS.forEach(function(r){
+    var t = parseTime(r[1]), k = r[0]+"|"+r[2], d = t.d || r[0].slice(0,5);
+    if (first[k] === undefined || mmdd(d) < mmdd(first[k])) first[k] = d;
+  });
   ROWS.forEach(function(r,i){
-    var t = parseTime(r[1]), ex = r[0];
-    var g = byEx[ex] || (byEx[ex] = {}); var c = g[r[2]] || (g[r[2]] = []);
+    var t = parseTime(r[1]), k = r[0]+"|"+r[2];
+    var day = first[k]+"/"+r[0].slice(6);
+    var g = byEx[day] || (byEx[day] = {}); var c = g[k] || (g[k] = []);
     c.push({r:r, i:i, d:t.d, h:t.h});
   });
   var html = "";
   Object.keys(byEx).sort(function(a,b){ return ymd(a)<ymd(b)?-1:1; }).forEach(function(ex){
-    var coins = byEx[ex], names = Object.keys(coins).sort();
+    var coins = byEx[ex], names = Object.keys(coins).sort(function(a,b){ var x=a.split('|'), y=b.split('|'); return x[1]<y[1]?-1:x[1]>y[1]?1:(ymd(x[0])<ymd(y[0])?-1:ymd(x[0])>ymd(y[0])?1:0); });
     var lab = dayLabel(ex.slice(0,5)), hoje = false;
     names.forEach(function(c){ coins[c].forEach(function(it){ if (it.d && dayLabel(it.d).today) hoje = true; }); });
     var rows = "";
-    var head = '<div class="day"><h3>'+esc(lab.name)+' <small>data ex</small>'+(hoje?' <span class="live">liquida hoje</span>':'')+'</h3><div class="card scroll"><table><thead><tr><th>Moeda</th><th>Dividendo</th><th>Rend. est.</th><th>Corretoras · liquidação</th></tr></thead><tbody>';
+    var head = '<div class="day"><h3>'+esc(lab.name)+' <small>primeira liquidação</small>'+(hoje?' <span class="live">liquida hoje</span>':'')+'</h3><div class="card scroll"><table><thead><tr><th>Moeda</th><th>Dividendo</th><th>Rend. est.</th><th>Corretoras · liquidação</th></tr></thead><tbody>';
     names.forEach(function(c){
       var its = coins[c].slice().sort(function(a,b){
         var o1=ord[a.r[3]]===undefined?9:ord[a.r[3]], o2=ord[b.r[3]]===undefined?9:ord[b.r[3]];
@@ -404,7 +412,7 @@ function render(){
         return '<label class="chip'+(done?' done':'')+'"><input type="checkbox" data-i="'+it.i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"><span class="tag '+esc(it.r[3])+'">'+esc(it.r[3])+'</span><span>'+esc(when)+'</span></label>';
       }).join("");
       if (!vis) return;
-      rows += '<tr><td><strong>'+esc(c)+'</strong>'+(notes.length?'<small>'+esc(notes.join(" · "))+'</small>':'')+'</td><td>'+divTxt+'</td><td>'+esc(rend)+'</td><td><div class="chips">'+chips+'</div></td></tr>';
+      rows += '<tr><td><strong>'+esc(c.split('|')[1])+'</strong><small>data ex '+esc(c.split('|')[0].slice(0,5))+'</small>'+(notes.length?'<small>'+esc(notes.join(" · "))+'</small>':'')+'</td><td>'+divTxt+'</td><td>'+esc(rend)+'</td><td><div class="chips">'+chips+'</div></td></tr>';
     });
     if (rows) html += head + rows + '</tbody></table></div></div>';
   });
