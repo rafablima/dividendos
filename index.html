@@ -129,7 +129,6 @@
 
   <section class="panel" id="p1">
 
-    <div class="alert" id="alerta"><strong>Fonte não lida.</strong><ul><li>Não acessei a Bitget (lista oficial redireciona ao login no Chrome e o WebFetch não foi autorizado; 2 tentativas): <a href="https://www.bitget.com/support/sections/360007868532" target="_blank" rel="noopener">verifique manualmente</a>. As linhas da Bitget são dado de leitura anterior (AVGO) ou inferidas.</li></ul></div>
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
     <div id="days"></div>
@@ -146,10 +145,11 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li>Leitura de 17/12 (cerca de 08:00 a 08:40 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista: o anúncio mais novo é o 103368 de hoje, com AVGO, JCI, VST, APH, GFS, MDT, DHR e STRC), MEXC (pt-BR páginas 1 a 3 e inglês página 1: sem aviso de dividendo novo desde EWY, EWT e ARTY), BingX (Product Updates: aviso de dividendo/ajuste de ações mais novo é de 01/12; nada na janela), XT (API da central: o único aviso de dividendo é o de CRM, de 16/12, liquidado em 16/12 às 22:01 de Brasília, já fora da tabela) e Aster (último aviso de dividendo é o 645 de 14/12). Bitget: NÃO lida (a lista redireciona ao login e o WebFetch não foi autorizado); a fila de liquidação também não é lida.</li>
+        <li>Leitura de 17/12 (cerca de 08:00 a 08:40 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista: o anúncio mais novo é o 103368 de hoje, com AVGO, JCI, VST, APH, GFS, MDT, DHR e STRC), MEXC (pt-BR páginas 1 a 3 e inglês página 1: sem aviso de dividendo novo desde EWY, EWT e ARTY), BingX (Product Updates: aviso de dividendo/ajuste de ações mais novo é de 01/12; nada na janela), XT (API da central: o único aviso de dividendo é o de CRM, de 16/12, liquidado em 16/12 às 22:01 de Brasília, já fora da tabela) e Aster (último aviso de dividendo é o 645 de 14/12). Bitget: o Chrome não abre a lista (login), mas o usuário colou a lista em 17/12: a última notícia de dividendos da Bitget é o AVGO (US$ 0,72, ex 21/12, liquidação 19/12 às 09:00 UTC+8 = 18/12 às 22:00 de Brasília), publicada em 15/12 às 22:00; antes dela, AVUV (15/12 04:48) e IBB (14/12 21:29). Não há anúncio da Bitget para STRC, ALB, JCI, VST, APH, GFS, MDT nem DHR até essa lista. A fila de liquidação do app não é lida.</li>
+        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (17/12, 08:50 de Brasília): Gate 103368 (17/12 06:34 UTC) · Bitget AVGO (15/12 22:00, via lista do usuário) · MEXC EWY, EWT e ARTY (14/12) · Aster 645 (14/12) · XT CRM (16/12) · BingX ajuste de ações de 01/12.</strong></li>
         <li>Novo desde ontem: a Gate anunciou (17/12) AVGO US$ 0,72 e JCI US$ 0,40 (ex 21/12), VST US$ 0,23, APH US$ 0,15 e GFS US$ 0,12 (ex 22/12), MDT US$ 0,72 e DHR US$ 0,40 (ex 23/12) e STRC de 21 a 24/12 (US$ 0,03, 0,03, 0,04 e 0,12). ATENÇÃO: nesse anúncio a liquidação é 01:00 UTC da data ex = 22:00 da véspera de Brasília (antes a Gate liquidava às 05:00 na data ex).</li>
         <li>Já liquidou hoje: Gate CRM e STRC (05:00). Saíram da tabela os eventos liquidados até ontem (Bitget, MEXC e XT de CRM e STRC com ex 17/12). Hoje às 22:00 liquidam Bitget (STRC e ALB, inferido) e MEXC (STRC); amanhã às 05:00, Gate (STRC e ALB).</li>
-        <li>Linhas "Bitget: não confirmado (fila do app não lida)": ativos que a Gate ou a MEXC trazem com dividendo na janela e sem anúncio lido da Bitget; horário inferido pela regra (20:00 ET = 22:00 de Brasília; ex em segunda liquida na sexta), valor não informado. Não quer dizer que a Bitget não paga. Bitget AVGO: dado de leitura anterior, não reverificado hoje.</li>
+        <li>Linhas "Bitget: não confirmado (fila do app não lida)": ativos que a Gate ou a MEXC trazem com dividendo na janela e sem anúncio lido da Bitget; horário inferido pela regra (20:00 ET = 22:00 de Brasília; ex em segunda liquida na sexta), valor não informado. Não quer dizer que a Bitget não paga. Bitget AVGO confirmado pela lista colada pelo usuário.</li>
         <li>Cruzamento por ticker: AVGO (Bitget e Gate), JCI, VST, APH, GFS, MDT, DHR e STRC (Gate) sem aviso em MEXC, XT, BingX e Aster até hoje = "não confirmado", não "não paga". Rend. est. das linhas usa o da MEXC quando existe; os demais sem preço lido: "—".</li>
         <li>BingX: sem aviso de ajuste na janela; sem linha. XT: cobra só em alguns contratos, então sem anúncio não quer dizer que não cobra. Aster: sem aviso novo na janela.</li>
         <li>Sem anúncio até hoje: datas ex além de 24/12 em todas as corretoras. As marcações ficam só neste navegador (a numeração das linhas mudou: use "Limpar marcações").</li>
@@ -244,7 +244,7 @@ function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br,
 ].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[4]); }); });
 /* Bitget: AVGO lido em leitura anterior (a lista atual pede login); 09:00 UTC+8 = 22:00 de Brasília do dia anterior */
 [ ["21/12/2026","18/12",[["AVGO","0,72"]]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado; dado de leitura anterior, não reverificado hoje)", c[0], "Bitget", "US$ "+c[1], "—", g[3]); }); });
+].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "Bitget", "US$ "+c[1], "—", g[3]); }); });
 /* Bitget sem anúncio por contrato: Gate/MEXC trazem o ativo; fila do app não lida */
 [ ["18/12/2026","17/12",["STRC","ALB"]],
   ["21/12/2026","18/12",["STRC","JCI"]],
