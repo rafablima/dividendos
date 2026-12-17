@@ -147,6 +147,7 @@
       <ul id="notes">
         <li>Leitura de 17/12 (cerca de 08:00 a 08:40 de Brasília) pelo Chrome com anti-cache. Lidas: Gate (lista: o anúncio mais novo é o 103368 de hoje, com AVGO, JCI, VST, APH, GFS, MDT, DHR e STRC), MEXC (pt-BR páginas 1 a 3 e inglês página 1: sem aviso de dividendo novo desde EWY, EWT e ARTY), BingX (Product Updates: aviso de dividendo/ajuste de ações mais novo é de 01/12; nada na janela), XT (API da central: o único aviso de dividendo é o de CRM, de 16/12, liquidado em 16/12 às 22:01 de Brasília, já fora da tabela) e Aster (último aviso de dividendo é o 645 de 14/12). Bitget: o Chrome não abre a lista (login), mas o usuário colou a lista em 17/12: a última notícia de dividendos da Bitget é o AVGO (US$ 0,72, ex 21/12, liquidação 19/12 às 09:00 UTC+8 = 18/12 às 22:00 de Brasília), publicada em 15/12 às 22:00; antes dela, AVUV (15/12 04:48) e IBB (14/12 21:29). Não há anúncio da Bitget para STRC, ALB, JCI, VST, APH, GFS, MDT nem DHR até essa lista. A fila de liquidação do app não é lida.</li>
         <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (17/12, 08:50 de Brasília): Gate 103368 (17/12 06:34 UTC) · Bitget AVGO (15/12 22:00, via lista do usuário) · MEXC EWY, EWT e ARTY (14/12) · Aster 645 (14/12) · XT CRM (16/12) · BingX ajuste de ações de 01/12.</strong></li>
+        <li>Rend. est. "(calculado)" = dividendo ÷ preço da ação, sem o preço de marca do contrato: ALB US$ 76,72 (15/12), AVGO US$ 360,68 (fechamento de 16/12), JCI US$ 136,80 (16/12), APH US$ 70,36 (15/12), MDT US$ 93,92 (15/12), DHR US$ 231,24 (16/12), VST US$ 137,04 (09/12), GFS US$ 38,64 (09/12; preços mais antigos, aproximados) e STRC ≈ US$ 90 (derivado do rendimento da MEXC: US$ 0,09 ≈ 0,10%). Onde a MEXC trouxe o rendimento, vale o dela. Confira o preço de marca para o valor exato.</li>
         <li>Calendário reorganizado em 17/12: cada moeda fica no dia da primeira corretora que liquida (ex.: ALB com Bitget e MEXC em 17/12 às 22:00 e Gate em 18/12 às 05:00 aparece em 17/12; a data ex vai embaixo da moeda).</li>
         <li>OKX: paga alguns dividendos (grandes, com aviso: EWY e EWT); os pequenos sem aviso precisam de teste real (snapshot ou outra forma, e onde aparece na tela). Sem linha no calendário enquanto não houver aviso de contrato.</li>
         <li>Novo desde ontem: a Gate anunciou (17/12) AVGO US$ 0,72 e JCI US$ 0,40 (ex 21/12), VST US$ 0,23, APH US$ 0,15 e GFS US$ 0,12 (ex 22/12), MDT US$ 0,72 e DHR US$ 0,40 (ex 23/12) e STRC de 21 a 24/12 (US$ 0,03, 0,03, 0,04 e 0,12). ATENÇÃO: nesse anúncio a liquidação é 01:00 UTC da data ex = 22:00 da véspera de Brasília (antes a Gate liquidava às 05:00 na data ex).</li>
@@ -259,6 +260,11 @@ function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br,
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", g[3]); }); });
 /* BingX, XT e Aster: sem aviso de contrato na janela */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
+
+/* Rendimento calculado = dividendo ÷ preço da ação (preço de marca do contrato não lido); STRC: preço derivado do rendimento da MEXC (US$ 0,09 ≈ 0,10%) */
+var PX = {ALB:76.72, AVGO:360.68, JCI:136.80, VST:137.04, APH:70.36, GFS:38.64, MDT:93.92, DHR:231.24, STRC:90};
+ROWS.forEach(function(r){ if (r[5]==="—" && r[2]==="CRM") r[5] = "≈ 0,25% (ref. MEXC, 16/12)"; });
+ROWS.forEach(function(r){ if (r[5]==="—" && PX[r[2]]) { var d = parseFloat(String(r[4]).replace("US$ ","").replace(",",".")); if (!isNaN(d)) r[5] = "≈ "+(d/PX[r[2]]*100).toFixed(2).replace(".",",")+"% (calculado)"; } });
 
 var LINKS = [];
 (function(){
