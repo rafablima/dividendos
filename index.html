@@ -118,7 +118,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">21/12 a 28/12/2026 · horários de Brasília (UTC-3) · leitura de 21/12</p>
+    <p class="sub" id="sub">22/12 a 29/12/2026 · horários de Brasília (UTC-3) · leitura de 22/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -129,6 +129,8 @@
   </div>
 
   <section class="panel" id="p1">
+
+    <div class="alert" id="alerta"><strong>Fonte não lida</strong><ul><li>Não acessei a Aster: verifique manualmente em <a href="https://www.asterdex.com/en/announcement" target="_blank" rel="noopener">https://www.asterdex.com/en/announcement</a></li></ul></div>
 
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
@@ -147,14 +149,14 @@
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
         <li><strong>Bitget agora pela API pública</strong> (GET api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES, campos cashDividend e cashDividendNextUpdate; sem login): 32 contratos com dividendo em 22/12, até fevereiro de 2027. Rendimento = dividendo ÷ preço de marca (tickers da Bitget). A data ex é inferida (próximo pregão dos EUA depois da liquidação). MUUSDT na Bitget é a Micron (MU), não o ETF MUU da Gate. A API traz só o próximo evento de cada contrato.</li>
-        <li>Leitura de 21/12 (cerca de 09:00 a 09:30 de Brasília) pelo Chrome. Lidas: Gate (lista com anti-cache; novos: 103398 de 18/12 com 16 perpétuos, 103397 PBR; MOUTAI 103380 já liquidou), MEXC (pt-BR páginas 1 a 3 e versão em inglês: nenhum aviso novo além de 441 a 444), Bitget (lista pelo Chrome: dois anúncios novos, 18/12 e 19/12; os artigos pedem login e o WebFetch não foi autorizado, então valor e horário não foram lidos), BingX (Product Updates: nenhum aviso de dividendo/ajuste de ações desde 01/12), XT (API da central: seis avisos novos de 21/12) e Aster (avisos sem dividendo). A fila de liquidação da Bitget não é lida.</li>
-        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (21/12, ~09:30): XT VST, BITO, TQQQ, TBT, STXX e MDT (21/12 03:42 a 04:25 UTC) · Bitget STRC/STXSTOCK/DHR/PBR/MDT (19/12) · Gate 103398 e 103397 (18/12) · MEXC 444 (18/12) · Aster 645 (14/12) · BingX ajuste de 01/12.</strong></li>
-        <li>Saíram da tabela os eventos que liquidaram antes de hoje (ex 21/12: AVGO, JCI, STRC e os ETFs, liquidados em 18 e 20/12). Hoje às 22:00 liquidam (ex 22/12): Gate e MEXC (STRC, VST, APH, GFS; MEXC também VUG; Gate também KWEB) e XT às 22:01 (VST). Bitget STRC, GFS e VST têm anúncio na lista; APH, VUG e KWEB ficam "não confirmado".</li>
+        <li>Leitura de 22/12 (manhã de Brasília; o Chrome não estava selecionado, então usei o navegador integrado do app, sem login). Lidas: Gate (lista com anti-cache, 2 vezes: nenhum anúncio novo de perpétuo depois do 103398 de 18/12), MEXC (pt-BR páginas 1 a 3: nenhum aviso novo além de 442 a 444; versão em inglês não relida), Bitget (API pública cashDividend, 32 contratos, igual à leitura de 08:55; a lista de anúncios pede login), BingX (Product Updates: nenhum aviso de ajuste de ações desde 01/12) e XT (API da central: novos avisos de STRC em 22/12 e PBR e SQQQ em 21/12). <strong>Aster não lida: 403 nas duas tentativas.</strong> A fila de liquidação da Bitget não é lida.</li>
+        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (22/12): XT STRC (22/12 02:49 UTC) e PBR e SQQQ (21/12 14:02 UTC) · Bitget API (22/12) · Gate 103398 e 103397 (18/12) · MEXC 444 (18/12) · Aster não lida · BingX ajuste de 01/12.</strong></li>
+        <li>Saíram da tabela os eventos que liquidaram antes de hoje (ex 22/12: STRC, VST, APH, GFS, KWEB e VUG, liquidados em 21/12 às 22:00). Hoje às 22:00 liquidam (ex 23/12): Gate, MEXC, Bitget e XT em STRC, MDT, DHR, PBR, STXSTOCK, TQQQ, SQQQ, TBT, BITO e QLD, conforme a corretora. Atenção na PBR: Bitget US$ 0,128 contra US$ 0,42 em Gate, MEXC e XT.</li>
         <li>Rend. est. "(calculado)" = dividendo ÷ preço da ação, sem o preço de marca do contrato (VST US$ 137,04 de 09/12, APH US$ 70,36 e MDT US$ 93,92 de 15/12, DHR US$ 231,24 e GFS US$ 38,64, preços antigos e aproximados; STRC ≈ US$ 90 derivado da MEXC). Onde a MEXC ou a XT trouxe o rendimento, vale o deles ("ref.").</li>
         <li>OKX: paga alguns dividendos (grandes, com aviso: EWY e EWT); os pequenos sem aviso precisam de teste real. Sem linha no calendário enquanto não houver aviso de contrato.</li>
-        <li>Cruzamento por ticker: KWEB, VOO (já liquidado), SQQQ, QLD só na Gate; TQQQ, TBT e BITO na Gate e XT; STXSTOCK (XT: STXXUSDT), PM, HUM, VUG na MEXC (STXSTOCK também XT e Bitget). Linhas Bitget "não confirmado" são as que a API não traz (APH, VUG, KWEB e o STRC de 24/12, anúncio ainda sem valor): a API só mostra o próximo evento de cada contrato. XT: cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
-        <li>BingX: sem aviso de ajuste na janela; sem linha. Aster: sem aviso de dividendo na janela.</li>
-        <li>Sem anúncio até hoje: datas ex a partir de 25/12 em todas as corretoras. As marcações ficam só neste navegador (a numeração das linhas mudou: use "Limpar marcações").</li>
+        <li>Cruzamento por ticker: QLD só na Gate e Bitget; SQQQ na Gate, Bitget e XT; TQQQ, TBT e BITO em Gate, Bitget e XT; STXSTOCK (XT: STXXUSDT) em MEXC, XT e Bitget; PM e HUM só na MEXC (Bitget sem evento na API). Linha Bitget "não confirmado" = STRC de 24/12 (a API só traz o próximo evento de cada contrato). XT: cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
+        <li>BingX: sem aviso de ajuste na janela; sem linha. Aster: não lida hoje (403), sem linha.</li>
+        <li>Sem anúncio até hoje: Gate, MEXC e XT, datas ex depois de 24/12; Bitget traz GE, MU e MO (ex 28/12) e eventos até fevereiro. As marcações ficam só neste navegador (a numeração das linhas mudou: use "Limpar marcações").</li>
       </ul>
     </details>
   </section>
@@ -237,30 +239,25 @@
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
 /* Gate: anúncios de 17 e 18/12; liquidação 01:00 UTC da data ex = 22:00 de Brasília da véspera */
-[["22/12/2026","21/12","22:00",[["STRC","0,03"],["VST","0,23"],["APH","0,15"],["GFS","0,12"],["KWEB","0,01"]]],
- ["23/12/2026","22/12","22:00",[["STRC","0,04"],["MDT","0,72"],["DHR","0,40"],["PBR","0,42"],["TQQQ","0,15"],["SQQQ","0,47"],["QLD","0,02"],["TBT","0,22"],["BITO","0,03"]]],
+[["23/12/2026","22/12","22:00",[["STRC","0,04"],["MDT","0,72"],["DHR","0,40"],["PBR","0,42"],["TQQQ","0,15"],["SQQQ","0,47"],["QLD","0,02"],["TBT","0,22"],["BITO","0,03"]]],
  ["24/12/2026","23/12","22:00",[["STRC","0,12"]]]
 ].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[4]); }); });
-/* Bitget: anúncios existem na lista (18/12: STRC, GFS, VST; 19/12: STRC, STXSTOCK, DHR, PBR, MDT), mas o Chrome cai no login ao abrir o artigo: valor e horário não lidos */
-[ ["22/12/2026","21/12",["STRC","GFS","VST"]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (inferido)", c, "Bitget", "Não informado", "—", "Bitget: anúncio existe na lista, valor/horário não lidos (artigo pede login)"); }); });
 /* Bitget sem anúncio por contrato: Gate/MEXC/XT trazem o ativo; fila do app não lida */
-[ ["22/12/2026","21/12",["APH","VUG","KWEB"]],
-  ["24/12/2026","23/12",["STRC"]]
+[ ["24/12/2026","23/12",["STRC"]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (inferido)", c, "Bitget", "Não informado", "—", "Bitget: não confirmado (fila do app não lida)"); }); });
 /* Bitget pela API pública (cashDividend e cashDividendNextUpdate, lidos em 22/12 às 08:55 de Brasília); rendimento = dividendo ÷ preço de marca do contrato; data ex inferida = próximo pregão dos EUA depois da liquidação */
 var BGAPI = [["TQQQ","0,156","22/12","22:00","0,30","23/12/2026"],["SQQQ","0,4734","22/12","22:00","1,16","23/12/2026"],["STXSTOCK","0,76","22/12","22:00","0,13","23/12/2026"],["STRC","0,04","22/12","22:00","0,04","23/12/2026"],["TBT","0,227","22/12","22:00","0,58","23/12/2026"],["BITO","0,032","22/12","22:00","0,27","23/12/2026"],["QLD","0,027","22/12","22:00","0,04","23/12/2026"],["MDT","0,72","22/12","22:00","0,76","23/12/2026"],["DHR","0,40","22/12","22:00","0,17","23/12/2026"],["PBR","0,128176","22/12","22:00","0,77","23/12/2026"],["QTUMETF","0,4646","22/12","22:00","0,35","23/12/2026"],["GE","0,47","24/12","19:00","0,14","28/12/2026"],["MU","0,15","24/12","19:00","0,02","28/12/2026"],["MO","1,11","24/12","19:00","1,45","28/12/2026"],["DE","1,70","30/12","22:00","0,27","31/12/2026"],["BIDU","0,44","30/12","22:00","0,70","31/12/2026"],["CSCO","0,42","31/12","22:00","0,32","04/01/2027"],["APD","1,81","31/12","22:00","0,62","04/01/2027"],["ITUB","0,003277","04/01","22:00","0,05","05/01/2027"],["CMCSA","0,33","05/01","22:00","1,25","06/01/2027"],["JPM","1,65","05/01","22:00","0,54","06/01/2027"],["ORCL","0,50","07/01","22:00","0,42","08/01/2027"],["MRVL","0,06","07/01","22:00","0,04","08/01/2027"],["MA","1,00","07/01","22:00","0,15","08/01/2027"],["NTAP","0,52","07/01","22:00","0,27","08/01/2027"],["ABBV","1,82","14/01","22:00","0,63","15/01/2027"],["DELL","0,63","15/01","22:00","0,19","19/01/2027"],["PFE","0,43","21/01","22:00","1,62","22/01/2027"],["LLY","1,99","11/02","22:00","0,15","12/02/2027"],["AMGN","2,64","11/02","22:00","0,56","12/02/2027"],["MSFT","0,98","17/02","22:00","0,21","18/02/2027"],["AMAT","0,53","24/02","22:00","0,18","25/02/2027"]];
 BGAPI.forEach(function(e){ add(e[5], e[2]+" às "+e[3]+" (confirmado)", e[0]==="MU"?"MU (Micron)":e[0], "Bitget", "US$ "+e[1], "≈ "+e[4]+"% (calculado)", "Via API da Bitget"); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex (avisos 442, 443 e 444 de 18/12) */
-[ ["22/12/2026","21/12",[["VST","0,231","0,17"],["GFS","0,12","0,32"],["APH","0,15","0,20"],["STRC","0,03","0,03"],["VUG","0,091","0,12"]]],
-  ["23/12/2026","22/12",[["STXSTOCK","0,76","0,14"],["PBR","0,4195","2,56"],["MDT","0,72","0,77"],["STRC","0,04","0,04"],["DHR","0,40","0,17"]]],
+[ ["23/12/2026","22/12",[["STXSTOCK","0,76","0,14"],["PBR","0,4195","2,56"],["MDT","0,72","0,77"],["STRC","0,04","0,04"],["DHR","0,40","0,17"]]],
   ["24/12/2026","23/12",[["PM","1,6","0,9"],["STRC","0,12","0,13"],["HUM","0,885","0,22"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", g[3]); }); });
 /* XT: avisos de 21/12 (liquidação 01:01 UTC da data ex = 22:01 de Brasília da véspera); contrato STXX = STXSTOCK nas outras */
-[ ["22/12/2026","21/12",[["VST","0,231","0,16"]]],
-  ["23/12/2026","22/12",[["BITO","0,03","0,25"],["TQQQ","0,15","0,28"],["TBT","0,22","0,56"],["STXSTOCK","0,76","0,12"],["MDT","0,72","0,77"]]]
+[ ["23/12/2026","22/12",[["BITO","0,03","0,25"],["TQQQ","0,15","0,28"],["TBT","0,22","0,56"],["STXSTOCK","0,76","0,12"],["MDT","0,72","0,77"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:01 (confirmado)", c[0], "XT", "US$ "+c[1], "≈ "+c[2]+"%", "Pendente"); }); });
-/* BingX e Aster: sem aviso de contrato na janela */
+/* XT: avisos de 21 e 22/12 (STRC, PBR, SQQQ): liquidação 01:00 UTC de 23/12 = 22:00 de Brasília de 22/12 */
+[["STRC","0,04","0,04"],["PBR","0,42","—"],["SQQQ","0,47","—"]].forEach(function(c){ add("23/12/2026", "22/12 às 22:00 (confirmado)", c[0], "XT", "US$ "+c[1], c[2]==="—" ? "—" : "≈ "+c[2]+"%", "Pendente"); });
+/* BingX: sem aviso de contrato na janela. Aster: não lida (403) */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 var XTREF = {TQQQ:"0,28",TBT:"0,56",BITO:"0,25"};
 ROWS.forEach(function(r){ if (r[5]==="—" && XTREF[r[2]]) r[5] = "≈ "+XTREF[r[2]]+"% (ref. XT)"; });
@@ -277,23 +274,21 @@ var LINKS = [];
   var B = "https://www.bitget.com/support/articles/";
   var X = "https://xtsupport.zendesk.com/hc/en-us/articles/";
   var SRC = [
-    ["Gate","22/12","Anúncio de 17/12: STRC, VST, APH e GFS (liquidação 21/12 às 22:00 de Brasília)",G+"103368",["STRC","VST","APH","GFS"]],
-    ["Gate","22/12","Anúncio de 18/12: KWEB (liquidação 21/12 às 22:00 de Brasília)",G+"103398",["KWEB"]],
     ["Gate","23/12","Anúncio de 17/12: STRC, MDT e DHR (liquidação 22/12 às 22:00 de Brasília)",G+"103368",["STRC","MDT","DHR"]],
     ["Gate","23/12","Anúncio de 18/12: TQQQ, SQQQ, QLD, TBT e BITO (liquidação 22/12 às 22:00 de Brasília)",G+"103398",["TQQQ","SQQQ","QLD","TBT","BITO"]],
     ["Gate","23/12","Anúncio de 18/12: PBR, US$ 0,42 (liquidação 22/12 às 22:00 de Brasília)",G+"103397",["PBR"]],
     ["Gate","24/12","Anúncio de 17/12: STRC (liquidação 23/12 às 22:00 de Brasília)",G+"103368",["STRC"]],
-    ["Bitget","22/12","Anúncio de 18/12: STRC, GFS e VST (valor e horário pela API da Bitget)",B+"12560603903757",["STRC","GFS","VST"]],
     ["Bitget","23/12","Anúncio de 19/12: STRC, STXSTOCK, DHR, PBR e MDT (valor e horário pela API da Bitget)",B+"12560603903774",["STRC","STXSTOCK","DHR","PBR","MDT"]],
-    ["MEXC","22/12","Anúncio de 18/12: VST, GFS, APH, STRC e VUG (liquidação 21/12 às 22:00)",M+"vst-gfs-and-3-other-stock-futures-17827791540442",["VST","GFS","APH","STRC","VUG"]],
     ["MEXC","23/12","Anúncio de 18/12: STXSTOCK, PBR, MDT, STRC e DHR (liquidação 22/12 às 22:00)",M+"stxstockusdt-pbrusdt-and-3-other-stock-futures-17827791540443",["STXSTOCK","PBR","MDT","STRC","DHR"]],
     ["MEXC","24/12","Anúncio de 18/12: PM, STRC e HUM (liquidação 23/12 às 22:00)",M+"pmusdt-strcusdt-and-humusdt-stock-futures-17827791540444",["PM","STRC","HUM"]],
-    ["XT","22/12","Aviso de 21/12: VSTUSDT, US$ 0,231 (liquidação 22/12 às 01:01 UTC = 21/12 às 22:01 de Brasília)",X+"65618604355737",["VST"]],
     ["XT","23/12","Aviso de 21/12: BITOUSDT, US$ 0,03 (liquidação 22/12 às 22:01 de Brasília)",X+"65618283628697",["BITO"]],
     ["XT","23/12","Aviso de 21/12: TQQQUSDT, US$ 0,15 (liquidação 22/12 às 22:01 de Brasília)",X+"65618089888153",["TQQQ"]],
     ["XT","23/12","Aviso de 21/12: TBTUSDT, US$ 0,22 (liquidação 22/12 às 22:01 de Brasília)",X+"65617801658137",["TBT"]],
     ["XT","23/12","Aviso de 21/12: STXXUSDT (= STXSTOCK), US$ 0,76 (liquidação 22/12 às 22:01 de Brasília)",X+"65617502572185",["STXSTOCK"]],
-    ["XT","23/12","Aviso de 21/12: MDTUSDT, US$ 0,72 (liquidação 22/12 às 22:01 de Brasília)",X+"65616903545113",["MDT"]]
+    ["XT","23/12","Aviso de 21/12: MDTUSDT, US$ 0,72 (liquidação 22/12 às 22:01 de Brasília)",X+"65616903545113",["MDT"]],
+    ["XT","23/12","Aviso de 22/12: STRCUSDT, US$ 0,04 (liquidação 23/12 às 01:00 UTC = 22/12 às 22:00 de Brasília)",X+"65655052410137",["STRC"]],
+    ["XT","23/12","Aviso de 21/12: PBRUSDT, US$ 0,42 (liquidação 22/12 às 22:00 de Brasília)",X+"65639202115737",["PBR"]],
+    ["XT","23/12","Aviso de 21/12: SQQQUSDT, US$ 0,47 (liquidação 22/12 às 22:00 de Brasília)",X+"65639202115737",["SQQQ"]]
   ];
   BGAPI.forEach(function(e){ SRC.push(["Bitget", e[5].slice(0,5), "API da Bitget (cashDividend): US$ "+e[1]+" por ação, liquidação "+e[2]+" às "+e[3], "https://api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES", [e[0]==="MU"?"MU (Micron)":e[0]]]); });
   SRC.forEach(function(s){ s[4].forEach(function(c){
