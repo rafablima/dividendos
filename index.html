@@ -47,6 +47,12 @@
   /* calendário */
   .bar { display:flex; justify-content:space-between; align-items:center; margin:0 0 6px; font-size:15px; color:var(--muted); }
   .btn+.btn { margin-left:8px; }
+  .flt { font-size:15px; color:var(--muted); margin-right:12px; white-space:nowrap; }
+  .flt input { font:inherit; font-size:15px; width:72px; padding:6px 9px; border:1px solid var(--line); border-radius:8px; background:var(--bg); color:var(--fg); }
+  .xbtn { font:inherit; font-size:13px; background:none; border:1px solid var(--line); color:var(--muted); border-radius:8px; padding:3px 10px; margin-top:8px; cursor:pointer; }
+  .xbtn:hover { color:var(--fg); }
+  tr.off td { opacity:.5; }
+  .bar { gap:10px 14px; flex-wrap:wrap; }
   .btn { font:inherit; font-size:15px; background:none; border:1px solid var(--line); color:var(--fg); border-radius:8px; padding:7px 16px; cursor:pointer; }
   .day { margin-top:16px; }
   .chips { display:flex; flex-wrap:wrap; gap:8px 10px; }
@@ -133,7 +139,7 @@
     <div class="alert" id="alerta"><strong>Fonte não lida</strong><ul><li>Não acessei a Aster: verifique manualmente em <a href="https://www.asterdex.com/en/announcement" target="_blank" rel="noopener">https://www.asterdex.com/en/announcement</a></li></ul></div>
 
     <h2>Eventos</h2>
-    <div class="bar"><span id="count"></span><span><button class="btn" id="hide" type="button" aria-pressed="false">Ocultar marcadas</button><button class="btn" id="reset" type="button">Limpar marcações</button></span></div>
+    <div class="bar"><span id="count"></span><span><label class="flt">Rend. mínimo (%) <input id="minr" type="text" inputmode="decimal" placeholder="ex.: 0,3" size="5" aria-label="Rendimento mínimo em porcentagem"></label><button class="btn" id="hide" type="button" aria-pressed="false">Mostrar ocultas</button><button class="btn" id="reset" type="button">Reexibir todas</button></span></div>
     <div id="days"></div>
 
     <h2>Atenção</h2>
@@ -382,8 +388,11 @@ var KEY = "div-checks-v3";
 function load(){ try { return JSON.parse(localStorage.getItem(KEY)||"{}"); } catch(e){ return {}; } }
 function save(s){ try { localStorage.setItem(KEY, JSON.stringify(s)); } catch(e){} }
 var state = load();
-var HK = "div-hide-v1", hideDone = false;
-try { hideDone = localStorage.getItem(HK)==="1"; } catch(e){}
+var HK = "div-showhid-v1", showHid = false, HC = "div-coins-v1", MK = "div-min-v1", hid = {}, minStr = "";
+try { showHid = localStorage.getItem(HK)==="1"; } catch(e){}
+try { hid = JSON.parse(localStorage.getItem(HC)||"{}"); } catch(e){ hid = {}; }
+try { minStr = localStorage.getItem(MK)||""; } catch(e){}
+function num(t){ var m = /(\d+(?:[.,]\d+)?)\s*%/.exec(t||""); return m ? parseFloat(m[1].replace(",", ".")) : null; }
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;"); }
 var WD = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
 function parseTime(t){ var m = /^(\d\d)\/(\d\d)(?:\s*às\s*(\d\d:\d\d))?/.exec(t); return m ? {d:m[1]+"/"+m[2], h:m[3]||""} : {d:"", h:""}; }
@@ -395,7 +404,8 @@ function dayLabel(d){
 function render(){
   var ord = {Bitget:0, MEXC:1, Gate:2, BingX:3, XT:4, Aster:5};
   function ymd(d){ return d.slice(6)+d.slice(3,5)+d.slice(0,2); }
-  var byEx = {}, n = 0, first = {};
+  var byEx = {}, first = {}, tot = 0, nHidAll = 0, nUser = 0, nBelow = 0, nShown = 0;
+  var minV = parseFloat(String(minStr).replace(",", ".")); if (isNaN(minV)) minV = 0;
   function mmdd(d){ return d.slice(3,5)+d.slice(0,2); }
   ROWS.forEach(function(r){
     var t = parseTime(r[1]), k = r[0]+"|"+r[2], d = t.d || r[0].slice(0,5);
@@ -426,33 +436,39 @@ function render(){
       });
       var dk = Object.keys(divs);
       var divTxt = dk.length === 1 ? esc(dk[0]) : dk.map(function(d){ return esc(d)+' <small style="display:inline">('+esc(divs[d].join(", "))+')</small>'; }).join("<br>");
-      var vis = 0;
+      tot++;
+      var yMax = null; its.forEach(function(it){ var v = num(it.r[5]); if (v !== null && (yMax === null || v > yMax)) yMax = v; });
+      var isHid = !!hid[c];
+      if (isHid) nHidAll++;
+      if (minV > 0 && yMax !== null && yMax < minV) { nBelow++; return; }
+      if (isHid && !showHid) { nUser++; return; }
+      nShown++;
       var chips = its.map(function(it){
-        var done = (state[it.i] !== undefined) ? !!state[it.i] : (it.r[6].indexOf("Já liquidou") === 0); if (done) n++;
-        if (done && hideDone) return "";
-        vis++;
+        var done = it.r[6].indexOf("Já liquidou") === 0;
         var when = it.d ? it.d+" "+(it.h||"n/c") : "n/c";
-        return '<label class="chip'+(done?' done':'')+'"><input type="checkbox" data-i="'+it.i+'" '+(done?'checked':'')+' aria-label="Marcar como liquidado"><span class="tag '+esc(it.r[3])+'">'+esc(it.r[3])+'</span><span>'+esc(when)+'</span></label>';
+        return '<span class="chip'+(done?' done':'')+'"><span class="tag '+esc(it.r[3])+'">'+esc(it.r[3])+'</span><span>'+esc(when)+'</span></span>';
       }).join("");
-      if (!vis) return;
-      rows += '<tr><td><strong>'+esc(c.split('|')[1])+'</strong><small>data ex '+esc(c.split('|')[0].slice(0,5))+'</small>'+(notes.length?'<small>'+esc(notes.join(" · "))+'</small>':'')+'</td><td>'+divTxt+'</td><td>'+esc(rend)+'</td><td><div class="chips">'+chips+'</div></td></tr>';
+      rows += '<tr'+(isHid?' class="off"':'')+'><td><strong>'+esc(c.split('|')[1])+'</strong><small>data ex '+esc(c.split('|')[0].slice(0,5))+'</small>'+(notes.length?'<small>'+esc(notes.join(" · "))+'</small>':'')+'<button class="xbtn" type="button" data-k="'+esc(c)+'">'+(isHid?'Reexibir moeda':'Ocultar moeda')+'</button></td><td>'+divTxt+'</td><td>'+esc(rend)+'</td><td><div class="chips">'+chips+'</div></td></tr>';
     });
     if (rows) html += head + rows + '</tbody></table></div></div>';
   });
-  if (!html) html = '<p class="note">Tudo marcado como liquidado e oculto. Clique em "Mostrar marcadas" para rever.</p>';
+  if (!html) html = '<p class="note">Nenhuma moeda para mostrar com o filtro atual. Baixe o rendimento mínimo ou clique em "Reexibir todas".</p>';
   var hb = document.getElementById("hide");
-  hb.textContent = hideDone ? "Mostrar marcadas" : "Ocultar marcadas"; hb.setAttribute("aria-pressed", hideDone);
+  hb.textContent = showHid ? "Esconder ocultas" : "Mostrar ocultas ("+nHidAll+")"; hb.setAttribute("aria-pressed", showHid);
   document.getElementById("days").innerHTML = html;
-  document.getElementById("count").textContent = n + " de " + ROWS.length + " liquidados";
+  document.getElementById("count").textContent = nShown + " de " + tot + " moedas" + (nUser ? " · " + nUser + " ocultas por você" : "") + (nBelow ? " · " + nBelow + " abaixo de " + String(minStr).trim() + "%" : "");
 }
-document.getElementById("days").addEventListener("change", function(e){
-  var i = e.target.getAttribute("data-i"); if (i===null) return;
-  state[i] = e.target.checked; save(state); render();
+document.getElementById("days").addEventListener("click", function(e){
+  var k = e.target.getAttribute && e.target.getAttribute("data-k"); if (k === null || k === undefined) return;
+  if (hid[k]) delete hid[k]; else hid[k] = 1;
+  try { localStorage.setItem(HC, JSON.stringify(hid)); } catch(x){} render();
 });
 document.getElementById("hide").addEventListener("click", function(){
-  hideDone = !hideDone; try { localStorage.setItem(HK, hideDone?"1":"0"); } catch(e){} render();
+  showHid = !showHid; try { localStorage.setItem(HK, showHid?"1":"0"); } catch(e){} render();
 });
-document.getElementById("reset").addEventListener("click", function(){ state = {}; save(state); render(); });
+document.getElementById("reset").addEventListener("click", function(){ hid = {}; try { localStorage.setItem(HC, "{}"); } catch(e){} render(); });
+var minEl = document.getElementById("minr"); minEl.value = minStr;
+minEl.addEventListener("input", function(){ minStr = minEl.value; try { localStorage.setItem(MK, minStr); } catch(e){} render(); });
 
 /* ---------- links ---------- */
 (function(){
