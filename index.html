@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -124,7 +123,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">22/12 a 29/12/2026 · horários de Brasília (UTC-3) · leitura de 22/12</p>
+    <p class="sub" id="sub">23/12 a 30/12/2026 · horários de Brasília (UTC-3) · leitura de 23/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -135,8 +134,6 @@
   </div>
 
   <section class="panel" id="p1">
-
-    <div class="alert" id="alerta"><strong>Fonte não lida</strong><ul><li>Não acessei a Aster: verifique manualmente em <a href="https://www.asterdex.com/en/announcement" target="_blank" rel="noopener">https://www.asterdex.com/en/announcement</a></li></ul></div>
 
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><label class="flt">Rend. mínimo (%) <input id="minr" type="text" inputmode="decimal" placeholder="ex.: 0,3" size="5" aria-label="Rendimento mínimo em porcentagem"></label><button class="btn" id="hide" type="button" aria-pressed="false">Mostrar ocultas</button><button class="btn" id="reset" type="button">Reexibir todas</button></span></div>
@@ -155,21 +152,21 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li><strong>Comparação com o site do Giovanni (22/12, 11:10):</strong> 52 eventos dele contra a nossa tabela. Gate, MEXC e Bitget batem em tudo (moeda, corretora, dia e hora de liquidação). Só dois pontos: (1) a Bitget tem STRC em 23/12 (US$ 0,12) e 24/12 (US$ 0,03), que a API não mostra e o anúncio pede login, então o valor vem só do site dele; (2) PBR na Bitget: a API trazia 0,128176 e o site dele mostra 0,12 "atualizado pelo anúncio oficial". Ele não tem os eventos da XT (8 avisos de 21 e 22/12), que só nós temos. Regra: o anúncio oficial vale mais que a API, e a API mais que o site dele; evento que só existe no site dele entra como "só no site do Giovanni" e nunca sozinho como fato.</li>
+        <li><strong>Comparação com o site do Giovanni (23/12, ~13:55): não feita.</strong> O site abriu em /login nas duas tentativas (recarreguei uma vez) e não digitei credenciais. Por isso a linha da Bitget STRC de 28/12 (US$ 0,03, só no site dele) ficou como lida em 22/12, não reverificada. Hoje a API da Bitget já traz a STRC de 23/12 (US$ 0,12) e bate com Gate, MEXC e XT. <strong>Conferência anterior (22/12, 11:10):</strong> 52 eventos dele contra a nossa tabela. Gate, MEXC e Bitget batem em tudo (moeda, corretora, dia e hora de liquidação). Só dois pontos: (1) a Bitget tem STRC em 23/12 (US$ 0,12) e 24/12 (US$ 0,03), que a API não mostra e o anúncio pede login, então o valor vem só do site dele; (2) PBR na Bitget: a API trazia 0,128176 e o site dele mostra 0,12 "atualizado pelo anúncio oficial". Ele não tem os eventos da XT (8 avisos de 21 e 22/12), que só nós temos. Regra: o anúncio oficial vale mais que a API, e a API mais que o site dele; evento que só existe no site dele entra como "só no site do Giovanni" e nunca sozinho como fato.</li>
         <li><strong>Gate e Phemex (22/12, só observação):</strong> Gate PBR: o FR da tela e o histórico público de FR ficaram em 0 antes e depois das 22:00; a Gate lança o dividendo como funding fee no extrato da conta (snapshot das 01:00 UTC), então a tela não mostra o pagamento. Phemex SQQQ: sem posição real; só FR de 8 horas, sem linha às 22:00 no histórico público e sem aviso de dividendo. Nas duas, o que decide é o extrato.</li>
         <li><strong>BingX e valores da PBR (22/12):</strong> o histórico público de FR da BingX mostra FR normal de −0,0217% às 22:00:00 e FR especial de −1,0338% às 22:00:01 na PBR (≈ US$ 0,168 por ação). Segundo o usuário, o valor ficou perto do que a Bitget pagou, e a MEXC mostrava um FR parecido (−1,015%) até as 21:30, antes de passar para −2,525% (US$ 0,42) com o reduce-only. Ou seja: o valor cheio (0,42) e o valor menor (≈ 0,17) circularam no mesmo evento: conferir sempre o extrato. A BingX também aplicou FR especial na MDT (−0,5762%) e na DHR (−0,1684%, perto do valor cheio) às 22:00:01; na STXX não houve.</li>
         <li><strong>XT cobrou o dividendo em 22/12 (histórico do usuário):</strong> PBR −2,5688% às 22:00:36 (ciclo de 0,01 h, depois do FR normal de −0,1686% às 22:00:00), MDT −0,7693% às 22:00:00 e SQQQ −1,1809% às 22:00:36 (depois do FR normal de −1,8514%). Os três tinham aviso de contrato de 21/12, por isso a XT passou para "Paga" no resumo. BingX PBR (FR −0,02%), Gate PBR (FR 0) e Phemex SQQQ não mostraram FR especial na tela; Gate paga pelo extrato.</li>
-        <li><strong>Revisão de 22/12 (12:00): Bybit, KuCoin, BingX, OKX e XT.</strong> Bybit: 1.500 anúncios (10/04 a 22/12) sem dividendo de perpétuo. KuCoin: abas de produto, listagens e manutenção sem aviso de dividendo. BingX: nenhum aviso de dividendo depois de 01/12; a regra prevê FR especial por decisão da BingX. OKX: paga dividendos pequenos desde 07/12 e grandes (EWY e EWT, 14/12) com aviso; Samsung sem ajuste (aviso de 22/12). XT: 10 avisos por contrato de 16 a 22/12. "Sem aviso" nunca vira "não paga": só "não cobrou nos testes".</li>
+        <li><strong>Revisão de 23/12 (13:50): Bybit, KuCoin, OKX, BingX e Phemex.</strong> Bybit: API de anúncios (50 itens; o mais novo é de 18/12) sem aviso de dividendo; nos testes não cobrou. KuCoin: Atualizações de Produto (mais novo 10/12) e Novas Listagens (23/12) sem aviso de dividendo; aba Manutenção não relida; nos testes não cobrou. OKX: API (Trading Updates e Others, mais novo 23/12) só com os avisos já conhecidos (regras de 30/11, EWY e EWT de 14/12, Samsung de 22/12); sem aviso de contrato novo. BingX: central sem aviso de ajuste de ações depois de 01/12; os contratos que liquidaram em 22/12 (PBR, MDT, DHR, STXX) já foram conferidos na leitura anterior e hoje não há evento novo para conferir (STRC, TQQQ etc. não existem na BingX). Phemex: sem evento novo para conferir. "Sem aviso" nunca vira "não paga".</li>
         <li><strong>MEXC, PBR (observação do usuário, 22/12):</strong> até as 21:29 a MEXC já tinha passado o FR da PBR para 1 hora, mas a tela mostrava um valor menor (−1,015%). Depois das 21:30, já em modo somente redução, a MEXC corrigiu e aumentou o FR para −2,525%, que era o valor do anúncio. Ou seja: antes do horário a tela pode mostrar o FR antigo; o FR especial anunciado só aparece depois da atualização.</li>
         <li><strong>Bitget agora pela API pública</strong> (GET api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES, campos cashDividend e cashDividendNextUpdate; sem login): 32 contratos com dividendo em 22/12, até fevereiro de 2027. Rendimento = dividendo ÷ preço de marca (tickers da Bitget). A data ex é inferida (próximo pregão dos EUA depois da liquidação). MUUSDT na Bitget é a Micron (MU), não o ETF MUU da Gate. A API traz só o próximo evento de cada contrato.</li>
-        <li>Leitura de 22/12 (manhã de Brasília; o Chrome não estava selecionado, então usei o navegador integrado do app, sem login). Lidas: Gate (lista com anti-cache, 2 vezes: nenhum anúncio novo de perpétuo depois do 103398 de 18/12), MEXC (pt-BR páginas 1 a 3: nenhum aviso novo além de 442 a 444; versão em inglês não relida), Bitget (API pública cashDividend, 32 contratos, igual à leitura de 08:55; a lista de anúncios pede login), BingX (Product Updates: nenhum aviso de ajuste de ações desde 01/12) e XT (API da central: novos avisos de STRC em 22/12 e PBR e SQQQ em 21/12). <strong>Aster não lida: 403 nas duas tentativas.</strong> A fila de liquidação da Bitget não é lida.</li>
-        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (22/12): XT STRC (22/12 02:49 UTC) e PBR e SQQQ (21/12 14:02 UTC) · Bitget API (22/12) · Gate 103398 e 103397 (18/12) · MEXC 444 (18/12) · Aster não lida · BingX ajuste de 01/12.</strong></li>
-        <li>Saíram da tabela os eventos que liquidaram antes de hoje (ex 22/12: STRC, VST, APH, GFS, KWEB e VUG, liquidados em 21/12 às 22:00). Hoje às 22:00 liquidam (ex 23/12): Gate, MEXC, Bitget e XT em STRC, MDT, DHR, PBR, STXSTOCK, TQQQ, SQQQ, TBT, BITO e QLD, conforme a corretora. Atenção na PBR: Bitget US$ 0,128 contra US$ 0,42 em Gate, MEXC e XT.</li>
-        <li>Rend. est. "(calculado)" = dividendo ÷ preço da ação, sem o preço de marca do contrato (VST US$ 137,04 de 09/12, APH US$ 70,36 e MDT US$ 93,92 de 15/12, DHR US$ 231,24 e GFS US$ 38,64, preços antigos e aproximados; STRC ≈ US$ 90 derivado da MEXC). Onde a MEXC ou a XT trouxe o rendimento, vale o deles ("ref.").</li>
+        <li>Leitura de 23/12 (≈13:40 a 14:00 de Brasília, pelo Chrome). Lidas: Gate (lista com anti-cache: nenhum anúncio novo de perpétuo depois do 103398 de 18/12; o 103418 de 23/12 é de TokenStocks), MEXC (pt-BR páginas 1 a 3: nenhum aviso novo além de 442 a 444; versão em inglês não relida), Bitget (API pública cashDividend: 22 contratos; os eventos de 22/12 saíram; a lista de anúncios mostra STRC, GE e MO de 22/12 e TQQQ, SQQQ, QTUMETF, TBT, BITO e QLD de 23/12 às 00:00 UTC), BingX (Product Updates: nenhum aviso de ajuste desde 01/12) e XT (API da central: novo aviso de STRC de 23/12, 02:50 UTC; METAUSDT é só listagem). Aster: lista de anúncios lida (itens até 23/12), sem aviso de dividendo. A fila de liquidação da Bitget não é lida.</li>
+        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (23/12): XT STRC (23/12 02:50 UTC) · Bitget API (23/12) e anúncios GE e MO (22/12) · Gate 103398 e 103397 (18/12) · MEXC 444 (18/12) · Aster sem aviso de dividendo · BingX ajuste de 01/12.</strong></li>
+        <li>Saíram da tabela os eventos que liquidaram antes de hoje (ex 23/12, liquidados em 22/12 às 22:00: STRC, MDT, DHR, PBR, STXSTOCK, TQQQ, SQQQ, TBT, BITO, QLD e QTUMETF, conforme a corretora). Hoje às 22:00 liquidam (ex 24/12): STRC na Gate, MEXC, Bitget (US$ 0,12) e XT, e PM e HUM na MEXC. Em 24/12 às 19:00 (pregão reduzido) liquidam GE, MU e MO na Bitget (ex inferida 28/12).</li>
+        <li>Rend. est. "(calculado)" da Bitget = dividendo ÷ preço de marca do contrato (tickers da Bitget). Onde a MEXC ou a XT trouxe o rendimento, vale o deles ("ref."). STRC: MEXC ≈ 0,13%, XT ≈ 0,12%, Bitget 0,12% (calculado).</li>
         <li>OKX: paga alguns dividendos (grandes, com aviso: EWY e EWT); os pequenos sem aviso precisam de teste real. Sem linha no calendário enquanto não houver aviso de contrato.</li>
-        <li>Cruzamento por ticker: QLD só na Gate e Bitget; SQQQ na Gate, Bitget e XT; TQQQ, TBT e BITO em Gate, Bitget e XT; STXSTOCK (XT: STXXUSDT) em MEXC, XT e Bitget; PM e HUM só na MEXC (Bitget sem evento na API). Linha Bitget "não confirmado" = STRC de 24/12 (a API só traz o próximo evento de cada contrato). XT: cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
-        <li>BingX: sem aviso de ajuste na janela; sem linha. Aster: não lida hoje (403), sem linha.</li>
-        <li>Sem anúncio até hoje: Gate, MEXC e XT, datas ex depois de 24/12; Bitget traz GE, MU e MO (ex 28/12) e eventos até fevereiro. As marcações ficam só neste navegador (a numeração das linhas mudou: use "Limpar marcações").</li>
+        <li>Cruzamento por ticker: STRC em Gate, MEXC, Bitget e XT (sem BingX); PM e HUM só na MEXC (Bitget sem evento na API; Gate sem anúncio); GE, MU e MO só na Bitget (API e anúncios de GE e MO). Linha Bitget "não confirmado" = STRC de 24/12 (US$ 0,03, só no site do Giovanni). XT: cobra só em alguns contratos; sem anúncio não quer dizer que não cobra.</li>
+        <li>BingX: sem aviso de ajuste na janela; sem linha. Aster: lida, sem aviso de dividendo; sem linha.</li>
+        <li>Sem anúncio até hoje: Gate, MEXC e XT, datas ex depois de 24/12; Bitget traz GE, MU e MO (ex 28/12), DE e BIDU (liquidação 30/12) e eventos até fevereiro de 2027.</li>
       </ul>
     </details>
   </section>
@@ -252,25 +249,19 @@
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
 /* Gate: anúncios de 17 e 18/12; liquidação 01:00 UTC da data ex = 22:00 de Brasília da véspera */
-[["23/12/2026","22/12","22:00",[["STRC","0,04"],["MDT","0,72"],["DHR","0,40"],["PBR","0,42"],["TQQQ","0,15"],["SQQQ","0,47"],["QLD","0,02"],["TBT","0,22"],["BITO","0,03"]]],
- ["24/12/2026","23/12","22:00",[["STRC","0,12"]]]
+[["24/12/2026","23/12","22:00",[["STRC","0,12"]]]
 ].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[4]); }); });
-/* Bitget sem anúncio por contrato: Gate/MEXC/XT trazem o ativo; fila do app não lida */
-add("24/12/2026", "23/12 às 22:00 (inferido)", "STRC", "Bitget", "US$ 0,12", "—", "Valor só no site do Giovanni (anúncio da Bitget pede login)");
-add("28/12/2026", "24/12 às 22:00 (inferido)", "STRC", "Bitget", "US$ 0,03", "—", "Valor e horário só no site do Giovanni; ex inferida (anúncio da Bitget pede login)");
-/* Bitget pela API pública (cashDividend e cashDividendNextUpdate, lidos em 22/12 às 08:55 de Brasília); rendimento = dividendo ÷ preço de marca do contrato; data ex inferida = próximo pregão dos EUA depois da liquidação */
-var BGAPI = [["TQQQ","0,156","22/12","22:00","0,30","23/12/2026"],["SQQQ","0,4734","22/12","22:00","1,16","23/12/2026"],["STXSTOCK","0,76","22/12","22:00","0,13","23/12/2026"],["STRC","0,04","22/12","22:00","0,04","23/12/2026"],["TBT","0,227","22/12","22:00","0,58","23/12/2026","Observação do usuário (22/12): a Bitget anunciou US$ 0,227, mas pagou US$ 0,39 por ação, e o link do anúncio hoje mostra 0,39 (pode ter sido editado depois). A MEXC não teve anúncio nem FR especial na TBT."],["BITO","0,032","22/12","22:00","0,27","23/12/2026"],["QLD","0,027","22/12","22:00","0,04","23/12/2026"],["MDT","0,72","22/12","22:00","0,76","23/12/2026"],["DHR","0,40","22/12","22:00","0,17","23/12/2026"],["PBR","0,12","22/12","22:00","0,72","23/12/2026","Valor do anúncio oficial (a API ainda mostrava 0,128176)"],["QTUMETF","0,4646","22/12","22:00","0,35","23/12/2026"],["GE","0,47","24/12","19:00","0,14","28/12/2026"],["MU","0,15","24/12","19:00","0,02","28/12/2026"],["MO","1,11","24/12","19:00","1,45","28/12/2026"],["DE","1,70","30/12","22:00","0,27","31/12/2026"],["BIDU","0,44","30/12","22:00","0,70","31/12/2026"],["CSCO","0,42","31/12","22:00","0,32","04/01/2027"],["APD","1,81","31/12","22:00","0,62","04/01/2027"],["ITUB","0,003277","04/01","22:00","0,05","05/01/2027"],["CMCSA","0,33","05/01","22:00","1,25","06/01/2027"],["JPM","1,65","05/01","22:00","0,54","06/01/2027"],["ORCL","0,50","07/01","22:00","0,42","08/01/2027"],["MRVL","0,06","07/01","22:00","0,04","08/01/2027"],["MA","1,00","07/01","22:00","0,15","08/01/2027"],["NTAP","0,52","07/01","22:00","0,27","08/01/2027"],["ABBV","1,82","14/01","22:00","0,63","15/01/2027"],["DELL","0,63","15/01","22:00","0,19","19/01/2027"],["PFE","0,43","21/01","22:00","1,62","22/01/2027"],["LLY","1,99","11/02","22:00","0,15","12/02/2027"],["AMGN","2,64","11/02","22:00","0,56","12/02/2027"],["MSFT","0,98","17/02","22:00","0,21","18/02/2027"],["AMAT","0,53","24/02","22:00","0,18","25/02/2027"]];
+/* Bitget: STRC de 24/12 (US$ 0,03, ex 28/12) só no site do Giovanni (site pediu login em 23/12; não reverificado) */
+add("28/12/2026", "24/12 às 22:00 (inferido)", "STRC", "Bitget", "US$ 0,03", "—", "Valor e horário só no site do Giovanni (lido em 22/12; site pediu login em 23/12, não reverificado); anúncio da Bitget pede login e a API só traz o próximo evento");
+/* Bitget pela API pública (cashDividend e cashDividendNextUpdate, lidos em 23/12 por volta das 13:40 de Brasília); rendimento = dividendo ÷ preço de marca do contrato; data ex inferida = próximo pregão dos EUA depois da liquidação */
+var BGAPI = [["STRC","0,12","23/12","22:00","0,12","24/12/2026"],["GE","0,47","24/12","19:00","0,13","28/12/2026"],["MU","0,15","24/12","19:00","0,02","28/12/2026"],["MO","1,11","24/12","19:00","1,43","28/12/2026"],["DE","1,70","30/12","22:00","0,27","31/12/2026"],["BIDU","0,44","30/12","22:00","0,70","31/12/2026"],["CSCO","0,42","31/12","22:00","0,32","04/01/2027"],["APD","1,81","31/12","22:00","0,62","04/01/2027"],["ITUB","0,003277","04/01","22:00","0,05","05/01/2027"],["CMCSA","0,33","05/01","22:00","1,22","06/01/2027"],["JPM","1,65","05/01","22:00","0,53","06/01/2027"],["ORCL","0,50","07/01","22:00","0,43","08/01/2027"],["MRVL","0,06","07/01","22:00","0,04","08/01/2027"],["MA","1,00","07/01","22:00","0,15","08/01/2027"],["NTAP","0,52","07/01","22:00","0,26","08/01/2027"],["ABBV","1,82","14/01","22:00","0,63","15/01/2027"],["DELL","0,63","15/01","22:00","0,18","19/01/2027"],["PFE","0,43","21/01","22:00","1,63","22/01/2027"],["LLY","1,99","11/02","22:00","0,15","12/02/2027"],["AMGN","2,64","11/02","22:00","0,56","12/02/2027"],["MSFT","0,98","17/02","22:00","0,21","18/02/2027"],["AMAT","0,53","24/02","22:00","0,18","25/02/2027"]];
 BGAPI.forEach(function(e){ add(e[5], e[2]+" às "+e[3]+" (confirmado)", e[0]==="MU"?"MU (Micron)":e[0], "Bitget", "US$ "+e[1], "≈ "+e[4]+"% (calculado)", e[6]||"Via API da Bitget"); });
 /* MEXC: 22:00 de Brasília do dia anterior à data ex (avisos 442, 443 e 444 de 18/12) */
-[ ["23/12/2026","22/12",[["STXSTOCK","0,76","0,14"],["PBR","0,4195","2,56"],["MDT","0,72","0,77"],["STRC","0,04","0,04"],["DHR","0,40","0,17"]]],
-  ["24/12/2026","23/12",[["PM","1,6","0,9"],["STRC","0,12","0,13"],["HUM","0,885","0,22"]]]
+[ ["24/12/2026","23/12",[["PM","1,6","0,9"],["STRC","0,12","0,13"],["HUM","0,885","0,22"]]]
 ].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:00 (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", g[3]); }); });
-/* XT: avisos de 21/12 (liquidação 01:01 UTC da data ex = 22:01 de Brasília da véspera); contrato STXX = STXSTOCK nas outras */
-[ ["23/12/2026","22/12",[["BITO","0,03","0,25"],["TQQQ","0,15","0,28"],["TBT","0,22","0,56"],["STXSTOCK","0,76","0,12"],["MDT","0,72","0,77"]]]
-].forEach(function(g){ g[2].forEach(function(c){ add(g[0], g[1]+" às 22:01 (confirmado)", c[0], "XT", "US$ "+c[1], "≈ "+c[2]+"%", "Pendente"); }); });
-/* XT: avisos de 21 e 22/12 (STRC, PBR, SQQQ): liquidação 01:00 UTC de 23/12 = 22:00 de Brasília de 22/12 */
-[["STRC","0,04","0,04"],["PBR","0,42","—"],["SQQQ","0,47","—"]].forEach(function(c){ add("23/12/2026", "22/12 às 22:00 (confirmado)", c[0], "XT", "US$ "+c[1], c[2]==="—" ? "—" : "≈ "+c[2]+"%", "Pendente"); });
-/* BingX: sem aviso de contrato na janela. Aster: não lida (403) */
+/* XT: aviso de 23/12 (STRC): liquidação 24/12 às 01:00 UTC = 23/12 às 22:00 de Brasília */
+add("24/12/2026", "23/12 às 22:00 (confirmado)", "STRC", "XT", "US$ 0,12", "≈ 0,12%", "Pendente");
+/* BingX: sem aviso de contrato na janela. Aster: lida em 23/12, sem aviso de dividendo */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 var XTREF = {TQQQ:"0,28",TBT:"0,56",BITO:"0,25"};
 ROWS.forEach(function(r){ if (r[5]==="—" && XTREF[r[2]]) r[5] = "≈ "+XTREF[r[2]]+"% (ref. XT)"; });
@@ -287,21 +278,12 @@ var LINKS = [];
   var B = "https://www.bitget.com/support/articles/";
   var X = "https://xtsupport.zendesk.com/hc/en-us/articles/";
   var SRC = [
-    ["Gate","23/12","Anúncio de 17/12: STRC, MDT e DHR (liquidação 22/12 às 22:00 de Brasília)",G+"103368",["STRC","MDT","DHR"]],
-    ["Gate","23/12","Anúncio de 18/12: TQQQ, SQQQ, QLD, TBT e BITO (liquidação 22/12 às 22:00 de Brasília)",G+"103398",["TQQQ","SQQQ","QLD","TBT","BITO"]],
-    ["Gate","23/12","Anúncio de 18/12: PBR, US$ 0,42 (liquidação 22/12 às 22:00 de Brasília)",G+"103397",["PBR"]],
     ["Gate","24/12","Anúncio de 17/12: STRC (liquidação 23/12 às 22:00 de Brasília)",G+"103368",["STRC"]],
-    ["Bitget","23/12","Anúncio de 19/12: STRC, STXSTOCK, DHR, PBR e MDT (valor e horário pela API da Bitget)",B+"12560603903774",["STRC","STXSTOCK","DHR","PBR","MDT"]],
-    ["MEXC","23/12","Anúncio de 18/12: STXSTOCK, PBR, MDT, STRC e DHR (liquidação 22/12 às 22:00)",M+"stxstockusdt-pbrusdt-and-3-other-stock-futures-17827791540443",["STXSTOCK","PBR","MDT","STRC","DHR"]],
+    ["Bitget","24/12","Anúncios de 22/12 sobre STRC (pedem login; valor e horário pela API)",B+"12560603904036",["STRC"]],
+    ["Bitget","28/12","Anúncio de 22/12: GEUSDT (pede login; valor e horário pela API)",B+"12560603904034",["GE"]],
+    ["Bitget","28/12","Anúncio de 22/12: MOUSDT (pede login; valor e horário pela API)",B+"12560603904033",["MO"]],
     ["MEXC","24/12","Anúncio de 18/12: PM, STRC e HUM (liquidação 23/12 às 22:00)",M+"pmusdt-strcusdt-and-humusdt-stock-futures-17827791540444",["PM","STRC","HUM"]],
-    ["XT","23/12","Aviso de 21/12: BITOUSDT, US$ 0,03 (liquidação 22/12 às 22:01 de Brasília)",X+"65618283628697",["BITO"]],
-    ["XT","23/12","Aviso de 21/12: TQQQUSDT, US$ 0,15 (liquidação 22/12 às 22:01 de Brasília)",X+"65618089888153",["TQQQ"]],
-    ["XT","23/12","Aviso de 21/12: TBTUSDT, US$ 0,22 (liquidação 22/12 às 22:01 de Brasília)",X+"65617801658137",["TBT"]],
-    ["XT","23/12","Aviso de 21/12: STXXUSDT (= STXSTOCK), US$ 0,76 (liquidação 22/12 às 22:01 de Brasília)",X+"65617502572185",["STXSTOCK"]],
-    ["XT","23/12","Aviso de 21/12: MDTUSDT, US$ 0,72 (liquidação 22/12 às 22:01 de Brasília)",X+"65616903545113",["MDT"]],
-    ["XT","23/12","Aviso de 22/12: STRCUSDT, US$ 0,04 (liquidação 23/12 às 01:00 UTC = 22/12 às 22:00 de Brasília)",X+"65655052410137",["STRC"]],
-    ["XT","23/12","Aviso de 21/12: PBRUSDT, US$ 0,42 (liquidação 22/12 às 22:00 de Brasília)",X+"65639202115737",["PBR"]],
-    ["XT","23/12","Aviso de 21/12: SQQQUSDT, US$ 0,47 (liquidação 22/12 às 22:00 de Brasília)",X+"65639202115737",["SQQQ"]]
+    ["XT","24/12","Aviso de 23/12: STRCUSDT, US$ 0,12 (liquidação 24/12 às 01:00 UTC = 23/12 às 22:00 de Brasília)",X+"65695652458265",["STRC"]]
   ];
   BGAPI.forEach(function(e){ SRC.push(["Bitget", e[5].slice(0,5), "API da Bitget (cashDividend): US$ "+e[1]+" por ação, liquidação "+e[2]+" às "+e[3], "https://api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES", [e[0]==="MU"?"MU (Micron)":e[0]]]); });
   SRC.forEach(function(s){ s[4].forEach(function(c){
@@ -322,7 +304,7 @@ var LINKS = [];
 var XT_URL = "https://xtsupport.zendesk.com/hc/en-us/articles/64967087174425-XT-Announcement-on-the-Cash-Dividend-Adjustment-Mechanism-for-Stock-Perpetual-Futures";
 var XT_URL0 = "https://xtsupport.zendesk.com/hc/en-us/articles/64708008101529-XT-Announcement-on-Reduce-Only-Mode-and-Dividend-Settlement-for-SKHYNIXUSDT-and-SKHYUSDT-Perpetual-Futures";
 function L(u,t){ return "<a href='"+u+"' target='_blank' rel='noopener'>"+t+"</a>"; }
-var UPD = {"MEXC":"22/12","Gate":"22/12","Bitget":"22/12","Binance":"30/11","HTX":"30/11","BloFin":"01/12","Bybit":"22/12","KuCoin":"22/12","BingX":"22/12","OKX":"22/12","XT":"22/12","Aster":"14/12","Phemex":"22/12","trade.xyz / Hyperliquid":"30/11"};
+var UPD = {"MEXC":"23/12","Gate":"23/12","Bitget":"23/12","Binance":"30/11","HTX":"30/11","BloFin":"01/12","Bybit":"23/12","KuCoin":"23/12","BingX":"23/12","OKX":"23/12","XT":"23/12","Aster":"23/12","Phemex":"22/12","trade.xyz / Hyperliquid":"30/11"};
 var RES_DET = [
 ["MEXC","pay","Paga","22:00 da véspera","FR especial; pode antecipar (26/11 foi 20:00)",
  "Paga pelo FR especial (funding especial único) sobre a posição no horário da liquidação; comprado recebe, vendido paga. Valores aproximados (≈) e rendimento estimado nos anúncios.",
