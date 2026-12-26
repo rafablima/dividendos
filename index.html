@@ -123,7 +123,7 @@
 <div class="wrap">
   <header>
     <h1>DIVIDENDOS</h1>
-    <p class="sub" id="sub">24/12 a 31/12/2026 · horários de Brasília (UTC-3) · leitura de 24/12</p>
+    <p class="sub" id="sub">26/12/2026 a 02/01/2027 · horários de Brasília (UTC-3) · leitura de 26/12</p>
   </header>
 
   <div class="tabs" role="tablist">
@@ -135,7 +135,6 @@
 
   <section class="panel" id="p1">
 
-    <div class="alert" id="alerta"><strong>Fonte não lida hoje</strong><ul><li>Não acessei a Aster (403 Access Denied): verifique manualmente em <a href="https://www.asterdex.com/en/announcement" target="_blank" rel="noopener">asterdex.com/en/announcement</a></li></ul></div>
     <h2>Eventos</h2>
     <div class="bar"><span id="count"></span><span><label class="flt">Rend. mínimo (%) <input id="minr" type="text" inputmode="decimal" placeholder="ex.: 0,3" size="5" aria-label="Rendimento mínimo em porcentagem"></label><button class="btn" id="hide" type="button" aria-pressed="false">Mostrar ocultas</button><button class="btn" id="reset" type="button">Reexibir todas</button></span></div>
     <div id="days"></div>
@@ -153,20 +152,20 @@
 
     <details class="more"><summary>Notas da leitura</summary>
       <ul id="notes">
-        <li><strong>Comparação com o site do Giovanni (24/12, ~08:30): não feita.</strong> O site abriu em /login e não digitei credenciais. A Bitget STRC de 24/12 (US$ 0,03), que antes só existia no site dele, agora aparece na API da Bitget (liquidação 24/12 às 22:00), então saiu da condição "só no site do Giovanni". Conferência anterior completa: 22/12 (11:10), 52 eventos dele contra a nossa tabela, tudo batendo em Gate, MEXC e Bitget, exceto STRC da Bitget e PBR (0,12 no anúncio contra 0,128176 na API).</li>
+        <li><strong>Comparação com o site do Giovanni (26/12, ~08:10): não feita.</strong> O site abriu em /login (duas tentativas) e não digitei credenciais. Última conferência completa: 22/12 (11:10), tudo batendo em Gate, MEXC e Bitget, exceto STRC da Bitget e PBR (0,12 no anúncio contra 0,128176 na API).</li>
         <li><strong>Gate e Phemex (22/12, só observação):</strong> Gate PBR: o FR da tela e o histórico público de FR ficaram em 0 antes e depois das 22:00; a Gate lança o dividendo como funding fee no extrato da conta (snapshot das 01:00 UTC), então a tela não mostra o pagamento. Phemex SQQQ: sem posição real; só FR de 8 horas, sem linha às 22:00 no histórico público e sem aviso de dividendo. Nas duas, o que decide é o extrato.</li>
         <li><strong>BingX e valores da PBR (22/12):</strong> o histórico público de FR da BingX mostra FR normal de −0,0217% às 22:00:00 e FR especial de −1,0338% às 22:00:01 na PBR (≈ US$ 0,168 por ação). Segundo o usuário, o valor ficou perto do que a Bitget pagou, e a MEXC mostrava um FR parecido (−1,015%) até as 21:30, antes de passar para −2,525% (US$ 0,42) com o reduce-only. Ou seja: o valor cheio (0,42) e o valor menor (≈ 0,17) circularam no mesmo evento: conferir sempre o extrato. A BingX também aplicou FR especial na MDT (−0,5762%) e na DHR (−0,1684%, perto do valor cheio) às 22:00:01; na STXX não houve.</li>
         <li><strong>XT cobrou o dividendo em 22/12 (histórico do usuário):</strong> PBR −2,5688% às 22:00:36 (ciclo de 0,01 h, depois do FR normal de −0,1686% às 22:00:00), MDT −0,7693% às 22:00:00 e SQQQ −1,1809% às 22:00:36 (depois do FR normal de −1,8514%). Os três tinham aviso de contrato de 21/12, por isso a XT passou para "Paga" no resumo. BingX PBR (FR −0,02%), Gate PBR (FR 0) e Phemex SQQQ não mostraram FR especial na tela; Gate paga pelo extrato.</li>
-        <li><strong>Revisão de 24/12 (08:30): vigia, OKX e BingX.</strong> OKX: API (Trading Updates e Others, páginas 1 a 5; mais novo 23/12) só com EWY e EWT de 14/12; sem aviso de contrato novo. Bybit e KuCoin: <em>vigia não lido hoje</em> (o navegador embutido pediu aprovação dos sites e o Chrome não foi selecionado); nos testes anteriores não cobraram. BingX: Product Updates (mais novo 21/12) sem aviso de ajuste de ações desde 01/12; conferência do FR da noite de 23/12 (PM e HUM, só MEXC) não feita porque a API pública da BingX pediu aprovação. Phemex: nenhuma moeda dela com evento hoje.</li>
+        <li><strong>Revisão de 26/12 (08:10): vigia, OKX e BingX.</strong> OKX: API (Trading Updates e Others, páginas 1 a 6; mais novo 23/12) sem aviso de contrato novo (último: Samsung de 22/12, sem ajuste). Bybit: API lida, nenhum item de dividendo, mas o item mais novo da lista é de 18/12 (lista possivelmente defasada); nos testes não cobrou. KuCoin: Product Updates sem aviso de dividendo (itens de dezembro); nos testes não cobrou. BingX: Product Updates (mais novo 21/12) sem aviso de ajuste de ações desde 01/12; não houve liquidação de dividendo na noite de 25/12 (feriado nos EUA), então sem FR especial a conferir. Phemex: nenhuma moeda dela com evento hoje.</li>
         <li><strong>MEXC, PBR (observação do usuário, 22/12):</strong> até as 21:29 a MEXC já tinha passado o FR da PBR para 1 hora, mas a tela mostrava um valor menor (−1,015%). Depois das 21:30, já em modo somente redução, a MEXC corrigiu e aumentou o FR para −2,525%, que era o valor do anúncio. Ou seja: antes do horário a tela pode mostrar o FR antigo; o FR especial anunciado só aparece depois da atualização.</li>
         <li><strong>Bitget agora pela API pública</strong> (GET api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES, campos cashDividend e cashDividendNextUpdate; sem login): 32 contratos com dividendo em 22/12, até fevereiro de 2027. Rendimento = dividendo ÷ preço de marca (tickers da Bitget). A data ex é inferida (próximo pregão dos EUA depois da liquidação). MUUSDT na Bitget é a Micron (MU), não o ETF MUU da Gate. A API traz só o próximo evento de cada contrato.</li>
-        <li>Leitura de 24/12 (≈08:00 a 08:45 de Brasília). <strong>O Chrome tinha 2 navegadores conectados e nenhum selecionado; sem ninguém para escolher, usei o navegador embutido do app.</strong> Lidas: Gate (lista com anti-cache: novo anúncio 103478 de 24/12 com 7 contratos, de MU a BIDU; 103463 é de TokenStocks), MEXC (pt-BR páginas 1 a 3 e inglês página 1: nenhum aviso de dividendo depois do 444 de 18/12; nada novo na janela), Bitget (API pública: 22 contratos; lista de anúncios sem novidade desde 23/12), BingX (Product Updates, sem aviso de ajuste), XT (API da central: último aviso de dividendo é STRC de 23/12, já liquidado) e OKX. <strong>Aster: NÃO lida (403 "Access Denied" nas 2 tentativas).</strong></li>
-        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (24/12): Gate 103478 (24/12, 08:49 UTC) · XT STRC (23/12) · Bitget API (24/12) e anúncios QLD, BITO, TBT, QTUMETF, SQQQ, TQQQ (23/12) · MEXC 444 (18/12) · BingX ajuste de 01/12 · Aster não lida.</strong></li>
-        <li>Saíram da tabela os eventos que liquidaram antes de hoje (ex 24/12, liquidados em 23/12 às 22:00: STRC na Gate, MEXC e XT, e PM e HUM na MEXC). Hoje liquidam: Bitget GE, MU e MO às 19:00 (pregão reduzido; ex inferida 28/12) e Bitget STRC US$ 0,03 às 22:00. O STRC de 23/12 da Bitget (US$ 0,12) saiu da API. A Gate liquida os eventos de ex 28/12 já no domingo 27/12 às 22:00.</li>
+        <li>Leitura de 26/12 (≈08:00 a 08:20 de Brasília), pelo Chrome. Lidas: Gate (lista com anti-cache, relida no fim: novo anúncio 103495 de 25/12, SAMSUNG e SAMSUNGEM; 103478 já lido), MEXC (pt-BR páginas 1 a 3: cinco anúncios novos de 25/12, 549 a 553, abertos um a um), Bitget (API pública: 58 contratos, 31 com dividendo maior que zero; lista de anúncios: STRC de 25/12), BingX, XT (API da central: último aviso de dividendo é STRC de 23/12, já liquidado), Aster (anúncios 655 a 663, sem dividendo) e OKX. Segunda leitura da Gate sem novidade. Hoje (26/12) nada liquida.</li>
+        <li><strong>ÚLTIMA NOTÍCIA DE DIVIDENDOS LIDA (26/12): Gate 103495 (25/12) e 103478 (24/12) · MEXC 549 a 553 (25/12) · Bitget API (26/12) e anúncio STRC 12560603904337 (25/12) · XT STRC (23/12) · BingX ajuste de 01/12 · Aster sem aviso (último anúncio 663, 23/12) · OKX Samsung (22/12).</strong></li>
+        <li>Saíram da tabela os eventos que liquidaram antes de hoje (Bitget GE, MU, MO e STRC de 24/12). A API da Bitget já não traz GE, MU e MO: a Bitget liquidou esses três em 24/12 às 19:00, enquanto Gate e MEXC liquidam em 27/12 às 22:00 (ex 28/12); não há evento da Bitget a 27/12. A Gate liquida os eventos de ex 28/12 no domingo 27/12 às 22:00.</li>
         <li>Rend. est. "(calculado)" da Bitget = dividendo ÷ preço de marca do contrato (tickers da Bitget). Onde a MEXC ou a XT trouxe o rendimento, vale o deles ("ref."). STRC: MEXC ≈ 0,13%, XT ≈ 0,12%, Bitget 0,12% (calculado).</li>
         <li>OKX: paga alguns dividendos (grandes, com aviso: EWY e EWT); os pequenos sem aviso precisam de teste real. Sem linha no calendário enquanto não houver aviso de contrato.</li>
-        <li>Cruzamento por ticker: GE, MO, MU e STRC (ex 28/12) estão na Gate (anúncio 103478) e na Bitget (API: liquidam em 24/12; a Gate liquida em 27/12). BIDU está na Gate (ex 31/12, US$ 0,44) e na Bitget (US$ 0,44, liquidação 30/12). MPWR (US$ 2,00) e SYK (US$ 0,92) só na Gate, sem evento na API da Bitget. STRC de 29, 30 e 31/12 na Gate (US$ 0,03, 0,03 e 0,14): sem anúncio da Bitget lido (a API só mostra o próximo evento). DE, CSCO e APD só na Bitget (Gate sem anúncio ainda). MEXC e XT sem evento na janela.</li>
-        <li>BingX: sem aviso de ajuste na janela; sem linha. <strong>Aster: não lida hoje (403); sem linha</strong> (dado da leitura anterior: sem aviso de dividendo).</li>
+        <li>Cruzamento por ticker: SAMSUNG está na Gate (US$ 3,82 estimado, 28/12 às 21:00), MEXC (US$ 3,8211, 20:00) e Bitget (US$ 3,82, 20:00); SAMSUNGEM na Gate (valor não informado) e MEXC (US$ 1,7607); a OKX não ajusta a Samsung. LASERTEC só na MEXC e na Bitget (US$ 0,86 / 0,8685); RENESAS, AMT, MDLZ e BMY só na MEXC (sem anúncio da Gate/Bitget lido: não confirmado). MU, MO, GE e STRC (ex 28/12) na Gate e MEXC, não mais na Bitget. MPWR e SYK na Gate e MEXC. DE e BIDU: Gate (BIDU) e MEXC (DE) e Bitget (ambos, liquidação 30/12). JEPQ: Bitget US$ 0,62 (liquida 29/12) contra MEXC US$ 0,604 (liquida 30/12): datas diferentes. SOXS, MUU (ETF), TSLL, GGLL, AMZU, METU, AAPU, MSFU, TZA, TMF, VGTHKD e DIASTOCK só na Bitget (API; sem anúncio lido; MUUSDT na Bitget tem cotação ≈ US$ 13, portanto o ETF MUU, não a Micron). STRC de 29, 30 e 31/12 na Gate e MEXC (0,03, 0,03 e 0,14); XT sem evento.</li>
+        <li>BingX: sem aviso de ajuste na janela; sem linha. XT, Aster e OKX: sem aviso de contrato na janela; sem linha.</li>
         <li>Sem anúncio até hoje: MEXC e XT (nada na janela); Gate sem DE, CSCO e APD; Bitget traz GE, MU, MO e STRC (liquidam 24/12), DE e BIDU (liquidação 30/12), CSCO e APD (31/12) e eventos até fevereiro de 2027.</li>
       </ul>
     </details>
@@ -249,17 +248,24 @@
 <script>
 var ROWS = [];
 function add(ex, time, coin, br, div, rend, sit){ ROWS.push([ex, time, coin, br, div, rend, sit || "Pendente"]); }
-/* Gate: anúncio 103478 (24/12); liquidação 01:00 UTC da data ex = 22:00 de Brasília da véspera */
+/* Gate: anúncios 103478 (24/12) e 103495 (25/12, Samsung); liquidação 01:00 UTC da data ex = 22:00 de Brasília da véspera (Samsung 00:00 UTC = 21:00) */
 [["28/12/2026","27/12","22:00",[["STRC","0,03"],["MO","1,11"],["MU (Micron)","0,15"],["GE","0,47"]]],
  ["29/12/2026","28/12","22:00",[["STRC","0,03"]]],
+ ["29/12/2026","28/12","21:00",[["SAMSUNG","3,82 (estimado)"],["SAMSUNGEM","Não informado"]]],
  ["30/12/2026","29/12","22:00",[["STRC","0,03"]]],
  ["31/12/2026","30/12","22:00",[["STRC","0,14"],["MPWR","2,00"],["SYK","0,92"],["BIDU","0,44"]]]
-].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "Gate", "US$ "+c[1], "—", g[4]); }); });
-/* Bitget pela API pública (cashDividend e cashDividendNextUpdate, lidos em 24/12 por volta das 08:15 de Brasília); rendimento = dividendo ÷ preço de marca do contrato; data ex inferida = próximo pregão dos EUA depois da liquidação */
-var BGAPI = [["STRC","0,03","24/12","22:00","0,03","28/12/2026"],["GE","0,47","24/12","19:00","0,13","28/12/2026"],["MU","0,15","24/12","19:00","0,02","28/12/2026"],["MO","1,11","24/12","19:00","1,43","28/12/2026"],["DE","1,70","30/12","22:00","0,27","31/12/2026"],["BIDU","0,44","30/12","22:00","0,70","31/12/2026"],["CSCO","0,42","31/12","22:00","0,32","04/01/2027"],["APD","1,81","31/12","22:00","0,62","04/01/2027"],["ITUB","0,003277","04/01","22:00","0,05","05/01/2027"],["CMCSA","0,33","05/01","22:00","1,22","06/01/2027"],["JPM","1,65","05/01","22:00","0,53","06/01/2027"],["ORCL","0,50","07/01","22:00","0,43","08/01/2027"],["MRVL","0,06","07/01","22:00","0,04","08/01/2027"],["MA","1,00","07/01","22:00","0,15","08/01/2027"],["NTAP","0,52","07/01","22:00","0,26","08/01/2027"],["ABBV","1,82","14/01","22:00","0,63","15/01/2027"],["DELL","0,63","15/01","22:00","0,18","19/01/2027"],["PFE","0,43","21/01","22:00","1,63","22/01/2027"],["LLY","1,99","11/02","22:00","0,15","12/02/2027"],["AMGN","2,64","11/02","22:00","0,56","12/02/2027"],["MSFT","0,98","17/02","22:00","0,21","18/02/2027"],["AMAT","0,53","24/02","22:00","0,18","25/02/2027"]];
-BGAPI.forEach(function(e){ add(e[5], e[2]+" às "+e[3]+" (confirmado)", e[0]==="MU"?"MU (Micron)":e[0], "Bitget", "US$ "+e[1], "≈ "+e[4]+"% (calculado)", e[6]||"Via API da Bitget"); });
-/* MEXC e XT: sem evento na janela (lidos em 24/12) */
-/* BingX: sem aviso de contrato na janela. Aster: NÃO lida em 24/12 (403) */
+].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "Gate", (/^Não/.test(c[1])?c[1]:"US$ "+c[1]), "—", g[4]); }); });
+/* Bitget pela API pública (cashDividend e cashDividendNextUpdate, lidos em 26/12 às ~08:00 de Brasília); rendimento = dividendo ÷ preço de marca; data ex inferida = próximo pregão dos EUA depois da liquidação */
+var BGAPI = [["SAMSUNG","3,82","28/12","20:00","2,78","29/12/2026"],["LASERTEC","0,86","28/12","20:00","0,37","29/12/2026"],["SOXS","0,44","28/12","22:00","1,17","29/12/2026"],["MUU","0,09","28/12","22:00","0,67","29/12/2026","ETF MUU (cotação ≈ US$ 13), não a Micron"],["STRC","0,03","28/12","22:00","0,03","29/12/2026"],["TSLL","0,069","28/12","22:00","0,70","29/12/2026"],["GGLL","0,44","28/12","22:00","0,67","29/12/2026"],["AMZU","0,22","28/12","22:00","0,57","29/12/2026"],["METU","0,19","28/12","22:00","0,65","29/12/2026"],["AAPU","0,26","28/12","22:00","0,67","29/12/2026"],["MSFU","0,20","28/12","22:00","0,69","29/12/2026"],["TZA","0,48","28/12","22:00","0,94","29/12/2026"],["TMF","0,40","28/12","22:00","1,44","29/12/2026"],["VGTHKD","1,16781","28/12","22:00","1,23","29/12/2026"],["DIASTOCK","0,19","29/12","22:00","0,04","30/12/2026"],["JEPQ","0,62","29/12","22:00","1,12","30/12/2026","MEXC: US$ 0,604, liquidação 30/12 (ex 31/12)"],["DE","1,70","30/12","22:00","0,27","31/12/2026"],["BIDU","0,44","30/12","22:00","0,69","31/12/2026"],["CSCO","0,42","31/12","22:00","0,32","04/01/2027"],["APD","1,81","31/12","22:00","0,61","04/01/2027"],["ITUB","0,003277","04/01","22:00","0,05","05/01/2027"],["CMCSA","0,33","05/01","22:00","1,20","06/01/2027"],["JPM","1,65","05/01","22:00","0,53","06/01/2027"],["ORCL","0,50","07/01","22:00","0,42","08/01/2027"],["MRVL","0,06","07/01","22:00","0,04","08/01/2027"],["MA","1,00","07/01","22:00","0,15","08/01/2027"],["NTAP","0,52","07/01","22:00","0,25","08/01/2027"],["ABBV","1,82","14/01","22:00","0,61","15/01/2027"],["DELL","0,63","15/01","22:00","0,17","19/01/2027"],["PFE","0,43","21/01","22:00","1,59","22/01/2027"],["LLY","1,99","11/02","22:00","0,15","12/02/2027"],["AMGN","2,64","11/02","22:00","0,55","12/02/2027"],["MSFT","0,98","17/02","22:00","0,21","18/02/2027"],["AMAT","0,53","24/02","22:00","0,18","25/02/2027"]];
+BGAPI.forEach(function(e){ add(e[5], e[2]+" às "+e[3]+" (confirmado)", e[0], "Bitget", "US$ "+e[1], "≈ "+e[4]+"% (calculado)", e[6]||"Via API da Bitget"); });
+/* MEXC: anúncios 17827791540549 a 17827791540553 (25/12); liquidação 22:00 da véspera (Samsung 20:00) */
+[["28/12/2026","27/12","22:00",[["MU (Micron)","0,15","0,02"],["MO","1,11","1,44"],["GE","0,47","0,13"],["STRC","0,03","0,03"]]],
+ ["29/12/2026","28/12","22:00",[["AMT","1,79","0,89"],["STRC","0,03","0,03"]]],
+ ["29/12/2026","28/12","20:00",[["SAMSUNG","3,8211","2,75"],["SAMSUNGEM","1,7607","0,25"],["LASERTEC","0,8685","0,37"],["RENESAS","0,173","1,10"]]],
+ ["30/12/2026","29/12","22:00",[["STRC","0,03","0,03"]]],
+ ["31/12/2026","30/12","22:00",[["MPWR","2","0,14"],["MDLZ","0,52","0,82"],["BMY","0,635","1,13"],["DE","1,7","0,27"],["SYK","0,92","0,31"],["STRC","0,14","0,14"],["JEPQ","0,604","1,15"]]]
+].forEach(function(g){ g[3].forEach(function(c){ add(g[0], g[1]+" às "+g[2]+" (confirmado)", c[0], "MEXC", "US$ "+c[1], "≈ "+c[2]+"%", "Pendente"); }); });
+/* XT, BingX e Aster: sem aviso de contrato na janela (lidos em 26/12) */
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]!=="MEXC") { ROWS.forEach(function(m){ if (m[3]==="MEXC" && m[2]===r[2] && m[0]===r[0]) r[5] = m[5]+" (ref. MEXC)"; }); } });
 ROWS.forEach(function(r){ if (r[5]==="—" && r[3]==="Gate") { ROWS.forEach(function(m){ if (m[3]==="Bitget" && m[2]===r[2] && m[0]===r[0] && /calculado/.test(m[5])) r[5] = m[5]; }); } });
 var XTREF = {TQQQ:"0,28",TBT:"0,56",BITO:"0,25"};
@@ -281,10 +287,15 @@ var LINKS = [];
     ["Gate","29/12","Anúncio 103478 (24/12): STRC (liquidação 28/12 às 22:00)",G+"103478",["STRC"]],
     ["Gate","30/12","Anúncio 103478 (24/12): STRC (liquidação 29/12 às 22:00)",G+"103478",["STRC"]],
     ["Gate","31/12","Anúncio 103478 (24/12): STRC, MPWR, SYK e BIDU (liquidação 30/12 às 22:00)",G+"103478",["STRC","MPWR","SYK","BIDU"]],
-    ["Bitget","28/12","Anúncio de 22/12: GEUSDT (pede login; valor e horário pela API)",B+"12560603904034",["GE"]],
-    ["Bitget","28/12","Anúncio de 22/12: MOUSDT (pede login; valor e horário pela API)",B+"12560603904033",["MO"]]
+    ["Gate","29/12","Anúncio 103495 (25/12): SAMSUNG e SAMSUNGEM (liquidação 28/12 às 21:00)",G+"103495",["SAMSUNG","SAMSUNGEM"]],
+    ["MEXC","28/12","Anúncio de 25/12: MU, MO, GE e STRC (liquidação 27/12 às 22:00)",M+"mu-mo-and-2-other-stock-futures-17827791540550",["MU (Micron)","MO","GE","STRC"]],
+    ["MEXC","29/12","Anúncio de 25/12: AMT e STRC (liquidação 28/12 às 22:00)",M+"amt-and-strc-stock-futures-17827791540553",["AMT","STRC"]],
+    ["MEXC","29/12","Anúncio de 25/12: SAMSUNG, SAMSUNGEM, LASERTEC e RENESAS (liquidação 28/12 às 20:00)",M+"samsung-samsungem-and-2-other-stock-futures-17827791540551",["SAMSUNG","SAMSUNGEM","LASERTEC","RENESAS"]],
+    ["MEXC","30/12","Anúncio de 25/12: STRC série A (liquidação 29/12 às 22:00)",M+"strc-strategy-inc-series-a-preferred-stock-futures-17827791540549",["STRC"]],
+    ["MEXC","31/12","Anúncio de 25/12: MPWR, MDLZ, BMY, DE, SYK, STRC e JEPQ (liquidação 30/12 às 22:00)",M+"mpwrusdt-mdlzusdt-and-5-other-stock-futures-17827791540552",["MPWR","MDLZ","BMY","DE","SYK","STRC","JEPQ"]],
+    ["Bitget","29/12","Anúncio de 25/12: STRCUSDT (pede login; valor e horário pela API)",B+"12560603904337",["STRC"]]
   ];
-  BGAPI.forEach(function(e){ SRC.push(["Bitget", e[5].slice(0,5), "API da Bitget (cashDividend): US$ "+e[1]+" por ação, liquidação "+e[2]+" às "+e[3], "https://api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES", [e[0]==="MU"?"MU (Micron)":e[0]]]); });
+  BGAPI.forEach(function(e){ SRC.push(["Bitget", e[5].slice(0,5), "API da Bitget (cashDividend): US$ "+e[1]+" por ação, liquidação "+e[2]+" às "+e[3], "https://api.bitget.com/api/v3/market/current-fund-rate?category=USDT-FUTURES", [e[0]]]); });
   SRC.forEach(function(s){ s[4].forEach(function(c){
     var ex = s[1];
     var g = LINKS.filter(function(x){ return x[0]===c && x[1]===ex; })[0];
@@ -303,7 +314,7 @@ var LINKS = [];
 var XT_URL = "https://xtsupport.zendesk.com/hc/en-us/articles/64967087174425-XT-Announcement-on-the-Cash-Dividend-Adjustment-Mechanism-for-Stock-Perpetual-Futures";
 var XT_URL0 = "https://xtsupport.zendesk.com/hc/en-us/articles/64708008101529-XT-Announcement-on-Reduce-Only-Mode-and-Dividend-Settlement-for-SKHYNIXUSDT-and-SKHYUSDT-Perpetual-Futures";
 function L(u,t){ return "<a href='"+u+"' target='_blank' rel='noopener'>"+t+"</a>"; }
-var UPD = {"MEXC":"24/12","Gate":"24/12","Bitget":"24/12","Binance":"30/11","HTX":"30/11","BloFin":"01/12","Bybit":"23/12","KuCoin":"23/12","BingX":"24/12","OKX":"24/12","XT":"24/12","Aster":"23/12","Phemex":"22/12","trade.xyz / Hyperliquid":"30/11"};
+var UPD = {"MEXC":"26/12","Gate":"26/12","Bitget":"26/12","Binance":"30/11","HTX":"30/11","BloFin":"01/12","Bybit":"26/12","KuCoin":"26/12","BingX":"26/12","OKX":"26/12","XT":"26/12","Aster":"26/12","Phemex":"22/12","trade.xyz / Hyperliquid":"30/11"};
 var RES_DET = [
 ["MEXC","pay","Paga","22:00 da véspera","FR especial; pode antecipar (26/11 foi 20:00)",
  "Paga pelo FR especial (funding especial único) sobre a posição no horário da liquidação; comprado recebe, vendido paga. Valores aproximados (≈) e rendimento estimado nos anúncios.",
@@ -502,5 +513,3 @@ render();
 </script>
 </body>
 </html>
-
-</body></html>
